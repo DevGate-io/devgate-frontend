@@ -1,0 +1,88 @@
+.item {
+	display: grid;
+	grid-template-columns: 36px 1fr minmax(100px, auto) auto;
+	gap: 12px;
+	align-items: center;
+	padding-block: 8px;
+	padding-inline: 8px;
+	border-block-end: 1px solid var(--devgate-card-divider-color);
+	border-radius: var(--mantine-radius-sm);
+	transition: background-color var(--devgate-transition-fast);
+}
+
+.item:last-child {
+	border-block-end: none;
+}
+
+.item:hover {
+	background-color: light-dark(
+		var(--mantine-color-lavender-0),
+		var(--mantine-color-dark-6)
+	);
+}
+
+.avatar {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	inline-size: 36px;
+	block-size: 36px;
+	font-size: 12px;
+	font-weight: 600;
+	color: light-dark(
+		var(--mantine-color-lavender-7),
+		var(--mantine-color-lavender-1)
+	);
+	background-color: light-dark(
+		var(--mantine-color-lavender-0),
+		var(--mantine-color-dark-7)
+	);
+	border-radius: 50%;
+}
+
+.identity {
+	display: flex;
+	flex-direction: column;
+	gap: 2px;
+	min-inline-size: 0;
+}
+
+.name {
+	overflow: hidden;
+	text-overflow: ellipsis;
+	font-size: 14px;
+	font-weight: 500;
+	color: light-dark(var(--mantine-color-gray-9), var(--mantine-color-gray-0));
+	white-space: nowrap;
+}
+
+.email {
+	overflow: hidden;
+	text-overflow: ellipsis;
+	font-size: 12px;
+	color: light-dark(var(--mantine-color-gray-6), var(--mantine-color-gray-5));
+	white-space: nowrap;
+}
+
+.roleSelect {
+	inline-size: 100%;
+}
+
+.roleSelect input {
+	font-size: 12px;
+	font-weight: 500;
+	padding-block: 2px;
+	padding-inline: 6px;
+	min-block-size: auto;
+	height: auto;
+	border-radius: var(--mantine-radius-sm);
+	cursor: pointer;
+	text-align: center;
+}
+
+.roleSelect input:hover {
+	background-color: light-dark(
+		var(--mantine-color-lavender-0),
+		var(--mantine-color-dark-6)
+	);
+}

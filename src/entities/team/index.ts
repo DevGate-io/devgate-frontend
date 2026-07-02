@@ -1,11 +1,15 @@
 export enum TeamRole {
-	OWNER = 'owner',
-	MAINTAINER = 'maintainer',
-	MEMBER = 'member',
+	OWNER = 'OWNER',
+	MAINTAINER = 'MAINTAINER',
+	MEMBER = 'MEMBER',
 }
 
 export type TeamMemberType = {
+	id: string;
 	userId: string;
+	userEmail: string;
+	userName: string;
+	joinedAt: string;
 	role: TeamRole;
 };
 

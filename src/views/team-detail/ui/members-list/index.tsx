@@ -1,26 +1,33 @@
-import { Badge } from '@mantine/core';
+'use client';
+
+import { Button } from '@mantine/core';
+import { useDisclosure } from '@mantine/hooks';
 import type { FC } from 'react';
 import type { TeamMemberType } from '@/entities/team';
-import { findMockUserById } from '@/shared/lib/test-users';
-import {
-	ROLE_COLOR,
-	ROLE_LABEL,
-	ROLE_ORDER,
-	TEAM_DETAIL_LABELS,
-} from '@/views/team-detail/constants';
-import { getNameInitials } from '@/views/team-detail/lib/get-name-initials';
+import { ROLE_ORDER, TEAM_DETAIL_LABELS } from '@/views/team-detail/constants';
+import { MemberListItem } from '@/views/team-detail/ui/member-list-item';
+import { AddMemberForm } from '@/views/team-detail/ui/members-list/ui/add-member-form';
 import css from './index.module.css';
 
 type MembersListProps = {
+	teamId: string;
 	members: TeamMemberType[];
 };
 
-export const MembersList: FC<MembersListProps> = ({ members }) => {
+export const MembersList: FC<MembersListProps> = ({ teamId, members }) => {
+	const [addOpened, { open, close }] = useDisclosure(false);
+
 	if (members.length === 0) {
 		return (
 			<section className={css.root}>
-				<h2 className={css.title}>{TEAM_DETAIL_LABELS.membersTitle}</h2>
+				<div className={css.header}>
+					<h2 className={css.title}>{TEAM_DETAIL_LABELS.membersTitle}</h2>
+					<Button size='compact-sm' onClick={open}>
+						{TEAM_DETAIL_LABELS.addMember}
+					</Button>
+				</div>
 				<p className={css.empty}>{TEAM_DETAIL_LABELS.membersEmpty}</p>
+				<AddMemberForm teamId={teamId} opened={addOpened} onClose={close} />
 			</section>
 		);
 	}
@@ -31,32 +38,19 @@ export const MembersList: FC<MembersListProps> = ({ members }) => {
 
 	return (
 		<section className={css.root}>
-			<h2 className={css.title}>{TEAM_DETAIL_LABELS.membersTitle}</h2>
+			<div className={css.header}>
+				<h2 className={css.title}>{TEAM_DETAIL_LABELS.membersTitle}</h2>
+				<Button size='sm' onClick={open}>
+					{TEAM_DETAIL_LABELS.addMember}
+				</Button>
+			</div>
 			<ul className={css.list}>
-				{sorted.map((member) => {
-					const user = findMockUserById(member.userId);
-					const fullName = user?.fullName ?? member.userId;
-					return (
-						<li key={member.userId} className={css.item}>
-							<span className={css.avatar} aria-hidden='true'>
-								{getNameInitials(fullName)}
-							</span>
-							<div className={css.identity}>
-								<span className={css.name}>{fullName}</span>
-								{user?.email && <span className={css.email}>{user.email}</span>}
-							</div>
-							<Badge
-								variant='light'
-								color={ROLE_COLOR[member.role]}
-								radius='sm'
-								size='sm'
-							>
-								{ROLE_LABEL[member.role]}
-							</Badge>
-						</li>
-					);
-				})}
+				{sorted.map((member) => (
+					<MemberListItem key={member.id} member={member} teamId={teamId} />
+				))}
 			</ul>
+
+			<AddMemberForm teamId={teamId} opened={addOpened} onClose={close} />
 		</section>
 	);
 };

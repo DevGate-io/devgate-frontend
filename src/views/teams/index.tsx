@@ -1,6 +1,11 @@
+'use client';
+
+import { Button } from '@mantine/core';
+import { useRouter } from 'next/navigation';
 import type { FC } from 'react';
 import type { ServiceType } from '@/entities/service';
 import type { TeamType } from '@/entities/team';
+import { pageConfig } from '@/shared/config/page.config';
 import { EmptyState } from '@/shared/ui/empty-state';
 import { PageHeader } from '@/shared/ui/page-header';
 import { TEAMS_LABELS } from '@/views/teams/constants';
@@ -15,6 +20,7 @@ type TeamsViewProps = {
 };
 
 export const TeamsView: FC<TeamsViewProps> = ({ teams, services }) => {
+	const router = useRouter();
 	const servicesPerTeam = countServicesPerTeam(services);
 
 	return (
@@ -22,6 +28,11 @@ export const TeamsView: FC<TeamsViewProps> = ({ teams, services }) => {
 			<PageHeader
 				title={TEAMS_LABELS.title}
 				description={TEAMS_LABELS.description}
+				actions={
+					<Button onClick={() => router.push(`${pageConfig.teams}/new`)}>
+						{TEAMS_LABELS.createTeam}
+					</Button>
+				}
 			/>
 
 			<TeamsToolbar />

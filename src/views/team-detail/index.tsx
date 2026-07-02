@@ -24,7 +24,7 @@ export const TeamDetailView: FC<TeamDetailViewProps> = ({
 			<TeamHeaderSection team={team} />
 			<HealthSummaryPanel summary={summary} />
 			<div className={css.grid}>
-				<MembersList members={team.members} />
+				<MembersList teamId={team.id} members={team.members} />
 				<OwnedServicesList services={ownedServices} />
 			</div>
 		</div>

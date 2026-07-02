@@ -14,3 +14,8 @@ export type User = {
 	role: Role;
 	fullName: string;
 };
+
+export type TeamMemberUserType = Pick<
+	User,
+	'id' | 'fullName' | 'email' | 'role' | 'lastLogin'
+>;
