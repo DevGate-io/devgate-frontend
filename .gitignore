@@ -34,3 +34,5 @@ certificates
 tsconfig.tsbuildinfo
 **/tsconfig.tsbuildinfo
 jsconfig.json
+
+.claude/logs/*

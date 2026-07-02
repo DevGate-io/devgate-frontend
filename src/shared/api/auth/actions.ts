@@ -6,13 +6,7 @@ import { apiClient } from '@/shared/api/client';
 import { API_URLS } from '@/shared/config/api-urls';
 import { pageConfig } from '@/shared/config/page.config';
 import { ACCESS_TOKEN_KEY, REFRESH_TOKEN_KEY } from '@/shared/constants';
-
-const cookieOptions = {
-	httpOnly: true,
-	sameSite: 'lax' as const,
-	secure: process.env.NODE_ENV === 'production',
-	path: '/',
-};
+import { AUTH_COOKIE_OPTIONS } from '@/shared/lib/auth-cookies';
 
 export const setAuthCookies = async (
 	accessToken: string,
@@ -20,8 +14,8 @@ export const setAuthCookies = async (
 ) => {
 	const store = await cookies();
 
-	store.set(ACCESS_TOKEN_KEY, accessToken, cookieOptions);
-	store.set(REFRESH_TOKEN_KEY, refreshToken, cookieOptions);
+	store.set(ACCESS_TOKEN_KEY, accessToken, AUTH_COOKIE_OPTIONS);
+	store.set(REFRESH_TOKEN_KEY, refreshToken, AUTH_COOKIE_OPTIONS);
 };
 
 export const clearAuthCookies = async () => {
