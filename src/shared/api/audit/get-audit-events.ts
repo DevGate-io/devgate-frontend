@@ -3,8 +3,6 @@
 import type { AuditAction, AuditEventType } from '@/entities/audit-event';
 import { apiClient } from '@/shared/api/client';
 import { API_URLS } from '@/shared/config/api-urls';
-import { MOCK_API } from '@/shared/config/mock-api';
-import { MOCK_AUDIT_EVENTS } from '@/shared/lib/test-audit';
 
 export type AuditFiltersType = {
 	action?: AuditAction;
@@ -51,18 +49,6 @@ const matchesDateRange = (
 export const getAuditEvents = async (
 	filters: AuditFiltersType = {},
 ): Promise<AuditEventType[]> => {
-	if (MOCK_API.audit) {
-		return MOCK_AUDIT_EVENTS.filter(
-			(event) =>
-				matchesAction(event, filters.action) &&
-				matchesActor(event, filters.actorId) &&
-				matchesDateRange(event, filters.from, filters.to),
-		).sort(
-			(a, b) =>
-				new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime(),
-		);
-	}
-
 	try {
 		const response = await apiClient.get<AuditEventType[]>(
 			API_URLS.auditEvents,

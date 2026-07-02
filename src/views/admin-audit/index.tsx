@@ -1,6 +1,6 @@
 import type { FC } from 'react';
 import type { AuditEventType } from '@/entities/audit-event';
-import type { TeamMemberUserType } from '@/shared/lib/test-users';
+import type { TeamMemberUserType } from '@/entities/user';
 import { EmptyState } from '@/shared/ui/empty-state';
 import { PageHeader } from '@/shared/ui/page-header';
 import { ADMIN_AUDIT_LABELS } from '@/views/admin-audit/constants';
