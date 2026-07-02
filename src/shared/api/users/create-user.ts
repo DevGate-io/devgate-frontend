@@ -1,9 +1,5 @@
 import type { Role } from '@/entities/user';
-import { MOCK_API } from '@/shared/config/mock-api';
-import {
-	createMockUser,
-	type TeamMemberUserType,
-} from '@/shared/lib/test-users';
+import type { TeamMemberUserType } from '@/entities/user';
 
 export type CreateUserDtoType = {
 	fullName: string;
@@ -15,10 +11,6 @@ export type CreateUserDtoType = {
 export const createUser = async (
 	dto: CreateUserDtoType,
 ): Promise<TeamMemberUserType> => {
-	if (MOCK_API.users) {
-		return createMockUser(dto);
-	}
-
 	const response = await fetch('/api/users', {
 		method: 'POST',
 		headers: { 'Content-Type': 'application/json' },

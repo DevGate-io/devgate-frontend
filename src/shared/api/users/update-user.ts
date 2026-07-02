@@ -1,9 +1,5 @@
 import type { Role } from '@/entities/user';
-import { MOCK_API } from '@/shared/config/mock-api';
-import {
-	type TeamMemberUserType,
-	updateMockUser,
-} from '@/shared/lib/test-users';
+import type { TeamMemberUserType } from '@/entities/user';
 
 export type UpdateUserDtoType = {
 	fullName: string;
@@ -15,14 +11,6 @@ export type UpdateUserDtoType = {
 export const updateUser = async (
 	dto: UpdateUserDtoType,
 ): Promise<TeamMemberUserType> => {
-	if (MOCK_API.users) {
-		const updated = updateMockUser(dto);
-		if (!updated) {
-			throw new Error('Пользователь не найден');
-		}
-		return updated;
-	}
-
 	const response = await fetch('/api/users', {
 		method: 'PUT',
 		headers: { 'Content-Type': 'application/json' },

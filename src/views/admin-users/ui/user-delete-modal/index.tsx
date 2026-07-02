@@ -2,7 +2,7 @@
 
 import { Button, Modal, Text } from '@mantine/core';
 import type { FC } from 'react';
-import type { TeamMemberUserType } from '@/shared/lib/test-users';
+import type { TeamMemberUserType } from '@/entities/user';
 import { ADMIN_USERS_MODAL_LABELS } from '@/views/admin-users/constants';
 import css from './index.module.css';
 

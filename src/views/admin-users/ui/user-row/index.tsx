@@ -3,7 +3,7 @@
 import { Select } from '@mantine/core';
 import type { FC } from 'react';
 import { Role } from '@/entities/user';
-import type { TeamMemberUserType } from '@/shared/lib/test-users';
+import type { TeamMemberUserType } from '@/entities/user';
 import {
 	ADMIN_USERS_LABELS,
 	ROLE_OPTIONS,

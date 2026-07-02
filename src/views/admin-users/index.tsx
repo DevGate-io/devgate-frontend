@@ -1,7 +1,7 @@
 'use client';
 
 import { type FC, useState } from 'react';
-import type { TeamMemberUserType } from '@/shared/lib/test-users';
+import type { TeamMemberUserType } from '@/entities/user';
 import { EmptyState } from '@/shared/ui/empty-state';
 import { PageHeader } from '@/shared/ui/page-header';
 import {

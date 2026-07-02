@@ -1,12 +1,4 @@
-import { MOCK_API } from '@/shared/config/mock-api';
-import { deleteMockUser } from '@/shared/lib/test-users';
-
 export const deleteUser = async (id: string): Promise<void> => {
-	if (MOCK_API.users) {
-		deleteMockUser(id);
-		return;
-	}
-
 	const response = await fetch(`/api/users/${id}`, { method: 'DELETE' });
 
 	if (!response.ok) {
