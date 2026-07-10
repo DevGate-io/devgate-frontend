@@ -64,10 +64,7 @@ export const TeamCard: FC<TeamCardProps> = ({ team, servicesCount }) => {
 			<article className={css.root}>
 				<header className={css.head}>
 					<h2 className={css.name}>
-						<Link
-							className={css.nameLink}
-							href={`${pageConfig.teams}/${team.id}`}
-						>
+						<Link className={css.nameLink} href={pageConfig.team(team.id)}>
 							{team.name}
 						</Link>
 					</h2>
@@ -109,7 +106,7 @@ export const TeamCard: FC<TeamCardProps> = ({ team, servicesCount }) => {
 
 				<div className={css.actions}>
 					<Button
-						onClick={() => router.push(`${pageConfig.teams}/${team.id}/edit`)}
+						onClick={() => router.push(pageConfig.teamEdit(team.id))}
 						variant='subtle'
 						color='gray'
 						size='compact-sm'

@@ -19,6 +19,6 @@ export const addTeamMember = async (
 		`${API_URLS.teams}/${teamId}/members`,
 		dto,
 	);
-	revalidatePath(`${pageConfig.teams}/${teamId}`);
+	revalidatePath(pageConfig.team(teamId));
 	return response.data;
 };

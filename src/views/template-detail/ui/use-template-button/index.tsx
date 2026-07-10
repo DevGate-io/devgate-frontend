@@ -16,7 +16,7 @@ export const UseTemplateButton: FC<UseTemplateButtonProps> = ({
 	return (
 		<Button
 			component={Link}
-			href={`${pageConfig.templates}/${templateId}/run`}
+			href={pageConfig.templateRun(templateId)}
 			color='lavender'
 			size='sm'
 		>

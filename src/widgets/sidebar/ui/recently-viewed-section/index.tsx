@@ -23,10 +23,7 @@ export const RecentlyViewedSection = () => {
 			<ul className={css.list}>
 				{viewed.map((entry) => (
 					<li key={entry.id}>
-						<Link
-							className={css.item}
-							href={`${pageConfig.catalog}/${entry.id}`}
-						>
+						<Link className={css.item} href={pageConfig.service(entry.id)}>
 							<span className={css.dot} aria-hidden='true' />
 							{entry.name}
 						</Link>

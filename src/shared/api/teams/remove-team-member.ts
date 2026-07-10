@@ -10,5 +10,5 @@ export const removeTeamMember = async (
 	memberId: string,
 ): Promise<void> => {
 	await apiClient.delete(`${API_URLS.teams}/${teamId}/members/${memberId}`);
-	revalidatePath(`${pageConfig.teams}/${teamId}`);
+	revalidatePath(pageConfig.team(teamId));
 };

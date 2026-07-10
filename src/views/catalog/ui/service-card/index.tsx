@@ -35,7 +35,7 @@ export const ServiceCard: FC<ServiceCardProps> = ({ service }) => {
 					<h2 className={css.name}>
 						<Link
 							className={css.nameLink}
-							href={`${pageConfig.catalog}/${service.id}`}
+							href={pageConfig.service(service.id)}
 						>
 							{service.name}
 						</Link>

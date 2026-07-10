@@ -30,15 +30,12 @@ export const ServiceUsageItem: FC<ServiceUsageItemProps> = ({ service }) => {
 					aria-hidden='true'
 				/>
 				<div className={css.text}>
-					<Link
-						className={css.name}
-						href={`${pageConfig.catalog}/${service.id}`}
-					>
+					<Link className={css.name} href={pageConfig.service(service.id)}>
 						{service.name}
 					</Link>
 					<Link
 						className={css.owner}
-						href={`${pageConfig.teams}/${service.ownerTeamId}`}
+						href={pageConfig.team(service.ownerTeamId)}
 					>
 						{service.ownerTeamName}
 					</Link>

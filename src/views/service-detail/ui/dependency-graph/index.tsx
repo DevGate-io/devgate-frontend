@@ -78,7 +78,7 @@ export const DependencyGraphCanvas: FC<DependencyGraphCanvasProps> = ({
 	const handleNodeClick = useCallback(
 		(rawNode: object) => {
 			const node = rawNode as GraphNodeRuntimeType;
-			router.push(`${pageConfig.catalog}/${node.id}`);
+			router.push(pageConfig.service(node.id));
 		},
 		[router],
 	);

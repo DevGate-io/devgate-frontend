@@ -22,10 +22,7 @@ export const OwnedServicesList: FC<OwnedServicesListProps> = ({ services }) => {
 				<ul className={css.list}>
 					{services.map((service) => (
 						<li key={service.id} className={css.item}>
-							<Link
-								className={css.link}
-								href={`${pageConfig.catalog}/${service.id}`}
-							>
+							<Link className={css.link} href={pageConfig.service(service.id)}>
 								<span className={css.name}>{service.name}</span>
 								{service.description && (
 									<span className={css.description}>{service.description}</span>

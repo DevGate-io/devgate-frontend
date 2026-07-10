@@ -14,7 +14,7 @@ export const EditServiceLink: FC<EditServiceLinkProps> = ({ serviceId }) => {
 	return (
 		<Button
 			component={Link}
-			href={`${pageConfig.catalog}/${serviceId}/edit`}
+			href={pageConfig.serviceEdit(serviceId)}
 			variant='light'
 			color='lavender'
 			size='sm'

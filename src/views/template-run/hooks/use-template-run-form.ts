@@ -51,7 +51,7 @@ export const useTemplateRunForm = (template: TemplateType) => {
 					message: `«${created.name}» ${TEMPLATE_RUN_LABELS.successMessageSuffix} «${template.name}».`,
 				});
 				await queryClient.invalidateQueries([SERVICE_QUERY_KEYS.LIST]);
-				router.push(`${pageConfig.catalog}/${created.id}`);
+				router.push(pageConfig.service(created.id));
 				router.refresh();
 			},
 			onError: (error) => {
@@ -71,7 +71,7 @@ export const useTemplateRunForm = (template: TemplateType) => {
 		form,
 		handlers: {
 			handleSubmit: (state: TemplateRunFormStateType) => mutation.mutate(state),
-			handleCancel: () => router.push(`${pageConfig.templates}/${template.id}`),
+			handleCancel: () => router.push(pageConfig.template(template.id)),
 		},
 		state: {
 			isLoading: mutation.isLoading,

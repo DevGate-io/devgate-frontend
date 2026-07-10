@@ -18,6 +18,6 @@ export const updateTeam = async (
 		dto,
 	);
 	revalidatePath(pageConfig.teams);
-	revalidatePath(`${pageConfig.teams}/${id}`);
+	revalidatePath(pageConfig.team(id));
 	return response.data;
 };

@@ -37,7 +37,7 @@ export const updateService = async (
 		}
 
 		revalidatePath(pageConfig.catalog);
-		revalidatePath(`${pageConfig.catalog}/${id}`);
+		revalidatePath(pageConfig.service(id));
 		return updated;
 	}
 
@@ -46,6 +46,6 @@ export const updateService = async (
 		dto,
 	);
 	revalidatePath(pageConfig.catalog);
-	revalidatePath(`${pageConfig.catalog}/${id}`);
+	revalidatePath(pageConfig.service(id));
 	return response.data;
 };

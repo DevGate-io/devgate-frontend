@@ -9,7 +9,7 @@ export const CreateServiceButton = () => {
 	return (
 		<Button
 			component={Link}
-			href={`${pageConfig.catalog}/new`}
+			href={pageConfig.newService}
 			color='lavender'
 			size='sm'
 		>

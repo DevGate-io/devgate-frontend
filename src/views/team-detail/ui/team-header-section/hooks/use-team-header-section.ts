@@ -41,7 +41,7 @@ export const useTeamHeaderSection = (team: TeamType) => {
 
 	return {
 		handlers: {
-			handleEdit: () => router.push(`${pageConfig.teams}/${team.id}/edit`),
+			handleEdit: () => router.push(pageConfig.teamEdit(team.id)),
 			handleOpenDelete: openDelete,
 			handleCloseDelete: closeDelete,
 			handleConfirmDelete: () => {

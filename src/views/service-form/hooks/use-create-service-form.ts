@@ -50,7 +50,7 @@ export const useCreateServiceForm = () => {
 					message: SERVICE_FORM_LABELS.successMessage,
 				});
 				await queryClient.invalidateQueries([SERVICE_QUERY_KEYS.LIST]);
-				router.push(`${pageConfig.catalog}/${created.id}`);
+				router.push(pageConfig.service(created.id));
 				router.refresh();
 			},
 			onError: (error) => {

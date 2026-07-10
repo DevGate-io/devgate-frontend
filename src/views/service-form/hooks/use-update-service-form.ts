@@ -48,7 +48,7 @@ export const useUpdateServiceForm = (service: ServiceType) => {
 					SERVICE_QUERY_KEYS.DETAIL,
 					updated.id,
 				]);
-				router.push(`${pageConfig.catalog}/${updated.id}`);
+				router.push(pageConfig.service(updated.id));
 				router.refresh();
 			},
 			onError: (error) => {
@@ -68,7 +68,7 @@ export const useUpdateServiceForm = (service: ServiceType) => {
 		form,
 		handlers: {
 			handleSubmit: (state: ServiceFormStateType) => mutation.mutate(state),
-			handleCancel: () => router.push(`${pageConfig.catalog}/${service.id}`),
+			handleCancel: () => router.push(pageConfig.service(service.id)),
 		},
 		state: {
 			isLoading: mutation.isLoading,

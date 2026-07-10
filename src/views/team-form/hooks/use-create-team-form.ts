@@ -43,7 +43,7 @@ export const useCreateTeamForm = () => {
 					message: TEAM_FORM_LABELS.successMessage,
 				});
 				await queryClient.invalidateQueries([TEAM_QUERY_KEYS.LIST]);
-				router.push(`${pageConfig.teams}/${created.id}`);
+				router.push(pageConfig.team(created.id));
 				router.refresh();
 			},
 			onError: (error) => {

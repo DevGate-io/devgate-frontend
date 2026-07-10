@@ -1,9 +1,29 @@
+const CATALOG = '/catalog';
+const TEMPLATES = '/templates';
+const TEAMS = '/teams';
+const ADMIN = '/admin';
+
 export const pageConfig = {
 	base: '/',
 	auth: '/auth',
-	catalog: '/catalog',
-	templates: '/templates',
-	teams: '/teams',
-	admin: '/admin',
+	catalog: CATALOG,
+	templates: TEMPLATES,
+	teams: TEAMS,
+	admin: ADMIN,
 	profile: '/profile',
+
+	newService: `${CATALOG}/new`,
+	service: (id: string) => `${CATALOG}/${id}`,
+	serviceEdit: (id: string) => `${CATALOG}/${id}/edit`,
+
+	newTeam: `${TEAMS}/new`,
+	team: (id: string) => `${TEAMS}/${id}`,
+	teamEdit: (id: string) => `${TEAMS}/${id}/edit`,
+
+	template: (id: string) => `${TEMPLATES}/${id}`,
+	templateRun: (id: string) => `${TEMPLATES}/${id}/run`,
+
+	adminUsers: `${ADMIN}/users`,
+	adminIntegrations: `${ADMIN}/integrations`,
+	adminAudit: `${ADMIN}/audit`,
 } as const;

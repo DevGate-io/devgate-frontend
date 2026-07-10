@@ -19,6 +19,6 @@ export const updateTeamMemberRole = async (
 		`${API_URLS.teams}/${teamId}/members/${memberId}/role`,
 		dto,
 	);
-	revalidatePath(`${pageConfig.teams}/${teamId}`);
+	revalidatePath(pageConfig.team(teamId));
 	return response.data;
 };

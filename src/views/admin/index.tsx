@@ -11,7 +11,7 @@ const SECTIONS: AdminSectionType[] = [
 		title: 'Пользователи',
 		description:
 			'Список аккаунтов платформы и их роли. Меняйте роль участников напрямую из таблицы.',
-		href: `${pageConfig.admin}/users`,
+		href: pageConfig.adminUsers,
 		available: true,
 	},
 	{
@@ -19,7 +19,7 @@ const SECTIONS: AdminSectionType[] = [
 		title: 'Интеграции',
 		description:
 			'Подключение SCM, CI/CD и систем мониторинга. Конфиг управляется через бэк, UI — read-only.',
-		href: `${pageConfig.admin}/integrations`,
+		href: pageConfig.adminIntegrations,
 		available: true,
 	},
 	{
@@ -27,7 +27,7 @@ const SECTIONS: AdminSectionType[] = [
 		title: 'Audit-лог',
 		description:
 			'Просмотр критических действий с фильтрами по дате, актору и типу события. Экспорт в CSV.',
-		href: `${pageConfig.admin}/audit`,
+		href: pageConfig.adminAudit,
 		available: true,
 	},
 ];

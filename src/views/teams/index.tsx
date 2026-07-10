@@ -29,7 +29,7 @@ export const TeamsView: FC<TeamsViewProps> = ({ teams, services }) => {
 				title={TEAMS_LABELS.title}
 				description={TEAMS_LABELS.description}
 				actions={
-					<Button onClick={() => router.push(`${pageConfig.teams}/new`)}>
+					<Button onClick={() => router.push(pageConfig.newTeam)}>
 						{TEAMS_LABELS.createTeam}
 					</Button>
 				}
