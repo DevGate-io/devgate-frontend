@@ -14,7 +14,7 @@ export const ProfileMenu = () => {
 	const { user } = useCurrentUser();
 
 	const initials = getUserInitials(user);
-	const menuTitle = user?.fullName ?? HEADER_LABELS.menuTitle;
+	const menuTitle = user?.fullName ?? HEADER_LABELS.profileMenu.title;
 
 	return (
 		<Menu position='bottom-end' shadow='md' width={200}>
@@ -22,7 +22,7 @@ export const ProfileMenu = () => {
 				<button
 					type='button'
 					className={css.trigger}
-					aria-label={HEADER_LABELS.profileAriaLabel}
+					aria-label={HEADER_LABELS.profileMenu.trigger}
 				>
 					<Avatar size={28} radius='xl' color='lavender'>
 						{initials}
@@ -32,11 +32,11 @@ export const ProfileMenu = () => {
 			<Menu.Dropdown>
 				<Menu.Label>{menuTitle}</Menu.Label>
 				<Menu.Item component={Link} href={pageConfig.profile}>
-					{HEADER_LABELS.menuProfile}
+					{HEADER_LABELS.profileMenu.profile}
 				</Menu.Item>
 				<Menu.Divider />
 				<Menu.Item color='red' onClick={handleLogout}>
-					{HEADER_LABELS.menuLogout}
+					{HEADER_LABELS.profileMenu.logout}
 				</Menu.Item>
 			</Menu.Dropdown>
 		</Menu>

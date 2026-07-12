@@ -1,6 +1,6 @@
 'use client';
 
-import { useSidebarStore } from '@/shared/stores/use-sidebar-store';
+import { useSidebarStore } from '@/shared/stores/sidebar';
 import { SIDEBAR_LABELS, SIDEBAR_SECTIONS } from '@/widgets/sidebar/constants';
 import { Brand } from '@/widgets/sidebar/ui/brand';
 import { NavItem } from '@/widgets/sidebar/ui/nav-item';
@@ -8,7 +8,7 @@ import { RecentlyViewedSection } from '@/widgets/sidebar/ui/recently-viewed-sect
 import css from './index.module.css';
 
 export const Sidebar = () => {
-	const isCollapsed = useSidebarStore((state) => state.isCollapsed);
+	const isCollapsed = useSidebarStore((state) => state.navbar.isCollapsed);
 
 	return (
 		<nav

@@ -13,6 +13,10 @@
 	box-shadow: var(--devgate-shell-shadow);
 }
 
+.navbarShell {
+	transition: width 0.2s ease-in-out;
+}
+
 [data-mantine-color-scheme="dark"] .header {
 	background-color: var(--mantine-color-dark-8);
 }

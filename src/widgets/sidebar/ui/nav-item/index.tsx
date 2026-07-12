@@ -4,7 +4,7 @@ import clsx from 'clsx';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import type { FC } from 'react';
-import { useSidebarStore } from '@/shared/stores/use-sidebar-store';
+import { useSidebarStore } from '@/shared/stores/sidebar';
 import { iconForHref, SidebarIcon } from '@/widgets/sidebar/icon';
 import { isActiveHref } from '@/widgets/sidebar/lib/is-active';
 import css from './index.module.css';
@@ -17,7 +17,7 @@ type NavItemProps = {
 export const NavItem: FC<NavItemProps> = ({ href, label }) => {
 	const pathname = usePathname();
 	const isActive = isActiveHref(pathname, href);
-	const isCollapsed = useSidebarStore((state) => state.isCollapsed);
+	const isCollapsed = useSidebarStore((state) => state.navbar.isCollapsed);
 	const closeMobile = useSidebarStore((state) => state.closeMobile);
 
 	const handleClick = () => {

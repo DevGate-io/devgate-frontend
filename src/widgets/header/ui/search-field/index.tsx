@@ -12,11 +12,11 @@ export const SearchField = () => {
 	return (
 		<search className={css.root}>
 			<label htmlFor={inputId} className={css.label}>
-				{HEADER_LABELS.searchLabel}
+				{HEADER_LABELS.search.label}
 			</label>
 			<TextInput
 				id={inputId}
-				placeholder={HEADER_LABELS.searchPlaceholder}
+				placeholder={HEADER_LABELS.search.placeholder}
 				leftSection={<SearchIcon />}
 				radius='md'
 				size='sm'

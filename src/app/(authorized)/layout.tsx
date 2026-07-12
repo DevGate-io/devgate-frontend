@@ -2,7 +2,8 @@
 
 import { AppShell } from '@mantine/core';
 import type { FC, PropsWithChildren } from 'react';
-import { useSidebarStore } from '@/shared/stores/use-sidebar-store';
+import { APP_SHELL_BREAKPOINTS } from '@/shared/config/media-queries';
+import { useSidebarStore } from '@/shared/stores/sidebar';
 import { ActivityPanel } from '@/widgets/activity-panel';
 import { Header } from '@/widgets/header';
 import { Sidebar } from '@/widgets/sidebar';
@@ -12,8 +13,11 @@ const NAVBAR_WIDTH_EXPANDED = 248;
 const NAVBAR_WIDTH_COLLAPSED = 72;
 
 const AuthorizedLayout: FC<PropsWithChildren> = ({ children }) => {
-	const isCollapsed = useSidebarStore((state) => state.isCollapsed);
-	const mobileOpened = useSidebarStore((state) => state.mobileOpened);
+	const isCollapsed = useSidebarStore((state) => state.navbar.isCollapsed);
+	const isActivityPanelCollapsed = useSidebarStore(
+		(state) => state.activityPanel.isCollapsed,
+	);
+	const mobileOpenPanel = useSidebarStore((state) => state.mobileOpenPanel);
 	const navbarWidth = isCollapsed
 		? NAVBAR_WIDTH_COLLAPSED
 		: NAVBAR_WIDTH_EXPANDED;
@@ -23,13 +27,16 @@ const AuthorizedLayout: FC<PropsWithChildren> = ({ children }) => {
 			header={{ height: 60 }}
 			navbar={{
 				width: navbarWidth,
-				breakpoint: 'sm',
-				collapsed: { mobile: !mobileOpened },
+				breakpoint: APP_SHELL_BREAKPOINTS.navbar,
+				collapsed: { mobile: mobileOpenPanel !== 'navbar' },
 			}}
 			aside={{
 				width: 320,
-				breakpoint: 'lg',
-				collapsed: { mobile: true },
+				breakpoint: APP_SHELL_BREAKPOINTS.aside,
+				collapsed: {
+					desktop: isActivityPanelCollapsed,
+					mobile: mobileOpenPanel !== 'activityPanel',
+				},
 			}}
 			padding={24}
 			classNames={{
@@ -42,15 +49,19 @@ const AuthorizedLayout: FC<PropsWithChildren> = ({ children }) => {
 			<AppShell.Header>
 				<Header />
 			</AppShell.Header>
-			<AppShell.Navbar data-collapsed={isCollapsed || undefined}>
+
+			<AppShell.Navbar
+				className={css.navbarShell}
+				data-collapsed={isCollapsed || undefined}
+			>
 				<Sidebar />
 			</AppShell.Navbar>
+
 			<AppShell.Main>{children}</AppShell.Main>
 
-			{/*TODO: поправить панель с уведомлениями*/}
-			{/*<AppShell.Aside>*/}
-			{/*	<ActivityPanel />*/}
-			{/*</AppShell.Aside>*/}
+			<AppShell.Aside>
+				<ActivityPanel />
+			</AppShell.Aside>
 		</AppShell>
 	);
 };
