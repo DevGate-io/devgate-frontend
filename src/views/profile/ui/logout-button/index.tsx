@@ -9,7 +9,7 @@ export const LogoutButton = () => {
 
 	return (
 		<Button
-			color='red'
+			color='danger'
 			variant='light'
 			onClick={handleLogout}
 			loading={isPending}

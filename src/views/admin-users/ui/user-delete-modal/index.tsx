@@ -55,7 +55,7 @@ export const UserDeleteModal: FC<UserDeleteModalProps> = ({
 				</Button>
 				<Button
 					type='button'
-					color='red'
+					color='danger'
 					loading={loading}
 					onClick={onConfirm}
 					radius='md'

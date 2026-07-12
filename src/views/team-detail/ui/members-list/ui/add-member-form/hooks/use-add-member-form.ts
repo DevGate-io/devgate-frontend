@@ -60,7 +60,7 @@ export const useAddMemberForm = (
 			},
 			onError: (error) => {
 				notifications.show({
-					color: 'red',
+					color: 'danger',
 					title: TEAM_DETAIL_LABELS.memberAddErrorTitle,
 					message:
 						error instanceof Error

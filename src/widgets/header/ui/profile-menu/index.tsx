@@ -35,7 +35,7 @@ export const ProfileMenu = () => {
 					{HEADER_LABELS.profileMenu.profile}
 				</Menu.Item>
 				<Menu.Divider />
-				<Menu.Item color='red' onClick={handleLogout}>
+				<Menu.Item color='danger' onClick={handleLogout}>
 					{HEADER_LABELS.profileMenu.logout}
 				</Menu.Item>
 			</Menu.Dropdown>

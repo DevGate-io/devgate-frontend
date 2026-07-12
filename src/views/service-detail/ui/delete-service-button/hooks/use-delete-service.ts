@@ -25,7 +25,7 @@ export const useDeleteService = (serviceId: string) => {
 		},
 		onError: (error) => {
 			notifications.show({
-				color: 'red',
+				color: 'danger',
 				title: DELETE_SERVICE_LABELS.errorTitle,
 				message:
 					error instanceof Error

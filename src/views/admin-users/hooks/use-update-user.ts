@@ -26,7 +26,7 @@ export const useUpdateUser = () => {
 		},
 		onError: (error) => {
 			notifications.show({
-				color: 'red',
+				color: 'danger',
 				title: ADMIN_USERS_MODAL_LABELS.errorTitle,
 				message:
 					error instanceof Error

@@ -29,7 +29,7 @@ export const useTeamHeaderSection = (team: TeamType) => {
 		},
 		onError: (error) => {
 			notifications.show({
-				color: 'red',
+				color: 'danger',
 				title: TEAM_DETAIL_LABELS.deleteErrorTitle,
 				message:
 					error instanceof Error

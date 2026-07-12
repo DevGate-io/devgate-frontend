@@ -53,7 +53,7 @@ export const useUpdateServiceForm = (service: ServiceType) => {
 			},
 			onError: (error) => {
 				notifications.show({
-					color: 'red',
+					color: 'danger',
 					title: SERVICE_FORM_LABELS.editErrorTitle,
 					message:
 						error instanceof Error

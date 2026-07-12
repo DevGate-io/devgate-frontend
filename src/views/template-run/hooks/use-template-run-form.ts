@@ -56,7 +56,7 @@ export const useTemplateRunForm = (template: TemplateType) => {
 			},
 			onError: (error) => {
 				notifications.show({
-					color: 'red',
+					color: 'danger',
 					title: TEMPLATE_RUN_LABELS.errorTitle,
 					message:
 						error instanceof Error

@@ -32,7 +32,7 @@ export const useUpdateUserRole = () => {
 			},
 			onError: (error) => {
 				notifications.show({
-					color: 'red',
+					color: 'danger',
 					title: ADMIN_USERS_LABELS.updateErrorTitle,
 					message:
 						error instanceof Error

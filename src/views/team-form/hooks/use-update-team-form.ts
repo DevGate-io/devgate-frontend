@@ -48,7 +48,7 @@ export const useUpdateTeamForm = (team: TeamType) => {
 			},
 			onError: (error) => {
 				notifications.show({
-					color: 'red',
+					color: 'danger',
 					title: TEAM_FORM_LABELS.editErrorTitle,
 					message:
 						error instanceof Error

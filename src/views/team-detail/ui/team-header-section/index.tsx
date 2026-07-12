@@ -57,7 +57,7 @@ export const TeamHeaderSection: FC<TeamHeaderSectionProps> = ({ team }) => {
 
 					<Button
 						variant='light'
-						color='red'
+						color='danger'
 						size='sm'
 						onClick={handlers.handleOpenDelete}
 						loading={state.isLoading}
@@ -86,7 +86,7 @@ export const TeamHeaderSection: FC<TeamHeaderSectionProps> = ({ team }) => {
 						Отмена
 					</Button>
 					<Button
-						color='red'
+						color='danger'
 						onClick={handlers.handleConfirmDelete}
 						loading={state.isLoading}
 					>

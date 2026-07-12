@@ -23,7 +23,7 @@ export const DeleteServiceButton: FC<DeleteServiceButtonProps> = ({
 		<>
 			<Button
 				variant='light'
-				color='red'
+				color='danger'
 				size='sm'
 				onClick={open}
 				disabled={isLoading}
@@ -52,7 +52,7 @@ export const DeleteServiceButton: FC<DeleteServiceButtonProps> = ({
 						{DELETE_SERVICE_LABELS.cancel}
 					</Button>
 					<Button
-						color='red'
+						color='danger'
 						onClick={handleDelete}
 						loading={isLoading}
 						type='button'

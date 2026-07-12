@@ -10,8 +10,8 @@
 	);
 }
 
-.item[data-mantine-color="red"]:hover,
-.item[data-mantine-color="red"][data-hovered] {
+.item[data-mantine-color="danger"]:hover,
+.item[data-mantine-color="danger"][data-hovered] {
 	color: light-dark(
 		var(--mantine-color-danger-7),
 		var(--mantine-color-danger-2)

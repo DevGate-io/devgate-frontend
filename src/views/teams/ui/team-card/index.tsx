@@ -46,7 +46,7 @@ export const TeamCard: FC<TeamCardProps> = ({ team, servicesCount }) => {
 		},
 		onError: (error) => {
 			notifications.show({
-				color: 'red',
+				color: 'danger',
 				title: TEAMS_LABELS.deleteErrorTitle,
 				message:
 					error instanceof Error ? error.message : TEAMS_LABELS.deleteError,
@@ -117,7 +117,7 @@ export const TeamCard: FC<TeamCardProps> = ({ team, servicesCount }) => {
 
 					<ActionIcon
 						variant='subtle'
-						color='red'
+						color='danger'
 						aria-label={TEAMS_LABELS.deleteTeam}
 						onClick={open}
 						loading={deleteMutation.isLoading}
@@ -139,7 +139,7 @@ export const TeamCard: FC<TeamCardProps> = ({ team, servicesCount }) => {
 						Отмена
 					</Button>
 					<Button
-						color='red'
+						color='danger'
 						onClick={handleDelete}
 						loading={deleteMutation.isLoading}
 					>

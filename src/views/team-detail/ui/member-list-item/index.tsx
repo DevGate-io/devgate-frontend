@@ -50,7 +50,7 @@ export const MemberListItem: FC<MemberListItemProps> = ({ member, teamId }) => {
 			},
 			onError: (error) => {
 				notifications.show({
-					color: 'red',
+					color: 'danger',
 					title: TEAM_DETAIL_LABELS.memberRemoveErrorTitle,
 					message:
 						error instanceof Error
@@ -70,7 +70,7 @@ export const MemberListItem: FC<MemberListItemProps> = ({ member, teamId }) => {
 			},
 			onError: (error) => {
 				notifications.show({
-					color: 'red',
+					color: 'danger',
 					title: 'Не удалось изменить роль',
 					message:
 						error instanceof Error ? error.message : 'Попробуйте ещё раз.',
@@ -104,7 +104,7 @@ export const MemberListItem: FC<MemberListItemProps> = ({ member, teamId }) => {
 			/>
 			<ActionIcon
 				variant='subtle'
-				color='red'
+				color='danger'
 				size='sm'
 				aria-label={TEAM_DETAIL_LABELS.removeMember}
 				onClick={() => deleteMutation.mutate()}

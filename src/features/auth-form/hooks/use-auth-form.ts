@@ -36,7 +36,7 @@ export const useAuthForm = () => {
 			},
 			onError: (error) => {
 				notifications.show({
-					color: 'red',
+					color: 'danger',
 					title: 'Не удалось войти',
 					message:
 						error instanceof Error

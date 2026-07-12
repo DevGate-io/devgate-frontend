@@ -55,7 +55,7 @@ export const useCreateServiceForm = () => {
 			},
 			onError: (error) => {
 				notifications.show({
-					color: 'red',
+					color: 'danger',
 					title: SERVICE_FORM_LABELS.errorTitle,
 					message:
 						error instanceof Error
