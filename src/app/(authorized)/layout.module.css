@@ -14,7 +14,7 @@
 }
 
 .navbarShell {
-	transition: width 0.2s ease-in-out;
+	transition-property: width, transform, top, height;
 }
 
 [data-mantine-color-scheme="dark"] .header {
