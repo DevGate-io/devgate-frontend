@@ -20,8 +20,10 @@ export const TemplatesView: FC<TemplatesViewProps> = ({ templates }) => {
 
 			<ContentBuilder
 				data={templates}
-				emptyTitle={TEMPLATES_LABELS.emptyTitle}
-				emptyDescription={TEMPLATES_LABELS.emptyDescription}
+				emptyState={{
+					title: TEMPLATES_LABELS.emptyTitle,
+					description: TEMPLATES_LABELS.emptyDescription,
+				}}
 			>
 				{(items) => (
 					<ul className={css.grid}>

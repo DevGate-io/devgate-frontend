@@ -31,8 +31,10 @@ export const AdminAuditView: FC<AdminAuditViewProps> = ({ events, users }) => {
 
 			<ContentBuilder
 				data={events}
-				emptyTitle={ADMIN_AUDIT_LABELS.emptyTitle}
-				emptyDescription={ADMIN_AUDIT_LABELS.emptyDescription}
+				emptyState={{
+					title: ADMIN_AUDIT_LABELS.emptyTitle,
+					description: ADMIN_AUDIT_LABELS.emptyDescription,
+				}}
 			>
 				{(items) => (
 					<div className={css.tableWrap}>

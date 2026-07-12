@@ -39,8 +39,10 @@ export const TeamsView: FC<TeamsViewProps> = ({ teams, services }) => {
 
 			<ContentBuilder
 				data={teams}
-				emptyTitle={TEAMS_LABELS.emptyTitle}
-				emptyDescription={TEAMS_LABELS.emptyDescription}
+				emptyState={{
+					title: TEAMS_LABELS.emptyTitle,
+					description: TEAMS_LABELS.emptyDescription,
+				}}
 			>
 				{(items) => (
 					<ul className={css.grid}>

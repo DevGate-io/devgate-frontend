@@ -49,8 +49,10 @@ export const AdminUsersView: FC<AdminUsersViewProps> = ({ users }) => {
 
 			<ContentBuilder
 				data={users}
-				emptyTitle={ADMIN_USERS_LABELS.emptyTitle}
-				emptyDescription={ADMIN_USERS_LABELS.emptyDescription}
+				emptyState={{
+					title: ADMIN_USERS_LABELS.emptyTitle,
+					description: ADMIN_USERS_LABELS.emptyDescription,
+				}}
 			>
 				{(items) => (
 					<div className={css.tableWrap}>

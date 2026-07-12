@@ -22,8 +22,10 @@ export const AdminIntegrationsView: FC<AdminIntegrationsViewProps> = ({
 
 			<ContentBuilder
 				data={integrations}
-				emptyTitle={ADMIN_INTEGRATIONS_LABELS.emptyTitle}
-				emptyDescription={ADMIN_INTEGRATIONS_LABELS.emptyDescription}
+				emptyState={{
+					title: ADMIN_INTEGRATIONS_LABELS.emptyTitle,
+					description: ADMIN_INTEGRATIONS_LABELS.emptyDescription,
+				}}
 			>
 				{(items) => (
 					<ul className={css.grid}>

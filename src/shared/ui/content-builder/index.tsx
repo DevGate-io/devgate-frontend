@@ -5,6 +5,12 @@ import { ErrorState } from '@/shared/ui/error-state';
 import { CONTENT_BUILDER_LABELS } from './constants';
 import css from './index.module.css';
 
+export type EmptyStateContentType = {
+	title?: string;
+	description?: string;
+	actions?: ReactNode;
+};
+
 type ContentBuilderProps<TData> = {
 	data: TData | null | undefined;
 	isLoading?: boolean;
@@ -14,9 +20,7 @@ type ContentBuilderProps<TData> = {
 	loading?: ReactNode;
 	error?: ReactNode;
 	empty?: ReactNode;
-	emptyTitle?: string;
-	emptyDescription?: string;
-	emptyActions?: ReactNode;
+	emptyState?: EmptyStateContentType;
 	children: (data: NonNullable<TData>) => ReactNode;
 };
 
@@ -29,9 +33,7 @@ export const ContentBuilder = <TData,>({
 	loading,
 	error,
 	empty,
-	emptyTitle,
-	emptyDescription,
-	emptyActions,
+	emptyState,
 	children,
 }: ContentBuilderProps<TData>) => {
 	if (isLoading) {
@@ -53,9 +55,9 @@ export const ContentBuilder = <TData,>({
 
 	const emptyNode = empty ?? (
 		<EmptyState
-			title={emptyTitle ?? CONTENT_BUILDER_LABELS.emptyTitle}
-			description={emptyDescription}
-			actions={emptyActions}
+			title={emptyState?.title ?? CONTENT_BUILDER_LABELS.emptyTitle}
+			description={emptyState?.description}
+			actions={emptyState?.actions}
 		/>
 	);
 

@@ -29,8 +29,10 @@ export const CatalogView: FC<CatalogViewProps> = ({
 
 			<ContentBuilder
 				data={services}
-				emptyTitle={CATALOG_LABELS.emptyTitle}
-				emptyDescription={CATALOG_LABELS.emptyDescription}
+				emptyState={{
+					title: CATALOG_LABELS.emptyTitle,
+					description: CATALOG_LABELS.emptyDescription,
+				}}
 			>
 				{(items) => (
 					<ul className={css.grid}>
