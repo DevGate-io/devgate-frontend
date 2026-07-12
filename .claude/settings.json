@@ -37,6 +37,9 @@
 		"deny": [],
 		"defaultMode": "acceptEdits"
 	},
+	"env": {
+		"EXTRA_WRITE_ROOTS": "/home/progger/Projects/pets/devgate"
+	},
 	"hooks": {
 		"PreToolUse": [
 			{

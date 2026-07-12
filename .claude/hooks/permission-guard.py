@@ -15,6 +15,12 @@ import sys
 
 PROJECT_DIR = os.environ.get("CLAUDE_PROJECT_DIR", os.getcwd())
 
+# Sibling repos (devgate-user-service, the backend services, docker/) live outside
+# PROJECT_DIR. EXTRA_WRITE_ROOTS (os.pathsep-separated) opts them into writes.
+EXTRA_WRITE_ROOTS = [
+    root for root in os.environ.get("EXTRA_WRITE_ROOTS", "").split(os.pathsep) if root
+]
+
 DANGEROUS_GIT_PATTERNS = [
     r"git\s+push\b[^|;&]*--force\b",
     r"git\s+push\b[^|;&]*(\s|^)-f\b",
@@ -57,10 +63,18 @@ def is_path_in_project(path):
         return True
     try:
         real = os.path.realpath(expanded)
-        root = os.path.realpath(PROJECT_DIR)
-        return real == root or real.startswith(root + os.sep)
     except OSError:
         return False
+
+    for allowed in (PROJECT_DIR, *EXTRA_WRITE_ROOTS):
+        try:
+            root = os.path.realpath(os.path.expanduser(allowed))
+        except OSError:
+            continue
+        if real == root or real.startswith(root + os.sep):
+            return True
+
+    return False
 
 
 def deny(reason):
