@@ -11,7 +11,7 @@ export const createActivityPanelSlice: StateCreator<
 	ActivityPanelSliceType
 > = (set) => ({
 	activityPanel: {
-		isCollapsed: false,
+		isCollapsed: true,
 		toggle: () =>
 			set((state) => ({
 				activityPanel: {
