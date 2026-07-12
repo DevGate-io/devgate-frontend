@@ -2,6 +2,8 @@ import type { FC } from 'react';
 import type { AuditEventType } from '@/entities/audit-event';
 import type { ServiceType } from '@/entities/service';
 import type { TeamType } from '@/entities/team';
+import { ContentBuilder } from '@/shared/ui/content-builder';
+import { EmptyState } from '@/shared/ui/empty-state';
 import { PageHeader } from '@/shared/ui/page-header';
 import { HOME_LABELS } from '@/views/home/constants';
 import { computeHomeData } from '@/views/home/lib/compute-home-data';
@@ -51,17 +53,25 @@ export const HomeView: FC<HomeViewProps> = ({ services, events, teams }) => {
 					<h2 id={TOP_SERVICES_TITLE_ID} className={css.panelTitle}>
 						{HOME_LABELS.topServicesTitle}
 					</h2>
-					{topServices.length === 0 ? (
-						<p className={css.empty}>{HOME_LABELS.topServicesEmpty}</p>
-					) : (
-						<ul className={css.list}>
-							{topServices.map((service) => (
-								<li key={service.id}>
-									<ServiceUsageItem service={service} />
-								</li>
-							))}
-						</ul>
-					)}
+					<ContentBuilder
+						data={topServices}
+						empty={
+							<EmptyState
+								variant='inline'
+								title={HOME_LABELS.topServicesEmpty}
+							/>
+						}
+					>
+						{(items) => (
+							<ul className={css.list}>
+								{items.map((service) => (
+									<li key={service.id}>
+										<ServiceUsageItem service={service} />
+									</li>
+								))}
+							</ul>
+						)}
+					</ContentBuilder>
 				</section>
 
 				<section className={css.panel} aria-labelledby={ENVIRONMENTS_TITLE_ID}>

@@ -1,5 +1,6 @@
 import type { FC } from 'react';
 import { ServiceHealth } from '@/entities/service';
+import { EmptyState } from '@/shared/ui/empty-state';
 import { SERVICE_HEALTH_LABEL } from '@/views/catalog/constants';
 import { TEAM_DETAIL_LABELS } from '@/views/team-detail/constants';
 import type { HealthSummaryType } from '@/views/team-detail/lib/compute-health-summary';
@@ -23,7 +24,7 @@ export const HealthSummaryPanel: FC<HealthSummaryPanelProps> = ({
 		return (
 			<section className={css.root}>
 				<h2 className={css.title}>{TEAM_DETAIL_LABELS.healthTitle}</h2>
-				<p className={css.empty}>{TEAM_DETAIL_LABELS.healthEmpty}</p>
+				<EmptyState variant='inline' title={TEAM_DETAIL_LABELS.healthEmpty} />
 			</section>
 		);
 	}

@@ -1,7 +1,7 @@
 import type { FC } from 'react';
 import type { AuditEventType } from '@/entities/audit-event';
 import type { TeamMemberUserType } from '@/entities/user';
-import { EmptyState } from '@/shared/ui/empty-state';
+import { ContentBuilder } from '@/shared/ui/content-builder';
 import { PageHeader } from '@/shared/ui/page-header';
 import { ADMIN_AUDIT_LABELS } from '@/views/admin-audit/constants';
 import { AuditRow } from '@/views/admin-audit/ui/audit-row';
@@ -29,42 +29,43 @@ export const AdminAuditView: FC<AdminAuditViewProps> = ({ events, users }) => {
 
 			<AuditToolbar actorOptions={actorOptions} />
 
-			{events.length === 0 ? (
-				<EmptyState
-					title={ADMIN_AUDIT_LABELS.emptyTitle}
-					description={ADMIN_AUDIT_LABELS.emptyDescription}
-				/>
-			) : (
-				<div className={css.tableWrap}>
-					<table className={css.table}>
-						<thead>
-							<tr>
-								<th scope='col' className={css.th}>
-									{ADMIN_AUDIT_LABELS.headerWhen}
-								</th>
-								<th scope='col' className={css.th}>
-									{ADMIN_AUDIT_LABELS.headerActor}
-								</th>
-								<th scope='col' className={css.th}>
-									{ADMIN_AUDIT_LABELS.headerAction}
-								</th>
-								<th scope='col' className={css.th}>
-									{ADMIN_AUDIT_LABELS.headerTarget}
-								</th>
-							</tr>
-						</thead>
-						<tbody>
-							{events.map((event) => (
-								<AuditRow
-									key={event.id}
-									event={event}
-									actorName={userById.get(event.actorId)?.fullName ?? ''}
-								/>
-							))}
-						</tbody>
-					</table>
-				</div>
-			)}
+			<ContentBuilder
+				data={events}
+				emptyTitle={ADMIN_AUDIT_LABELS.emptyTitle}
+				emptyDescription={ADMIN_AUDIT_LABELS.emptyDescription}
+			>
+				{(items) => (
+					<div className={css.tableWrap}>
+						<table className={css.table}>
+							<thead>
+								<tr>
+									<th scope='col' className={css.th}>
+										{ADMIN_AUDIT_LABELS.headerWhen}
+									</th>
+									<th scope='col' className={css.th}>
+										{ADMIN_AUDIT_LABELS.headerActor}
+									</th>
+									<th scope='col' className={css.th}>
+										{ADMIN_AUDIT_LABELS.headerAction}
+									</th>
+									<th scope='col' className={css.th}>
+										{ADMIN_AUDIT_LABELS.headerTarget}
+									</th>
+								</tr>
+							</thead>
+							<tbody>
+								{items.map((event) => (
+									<AuditRow
+										key={event.id}
+										event={event}
+										actorName={userById.get(event.actorId)?.fullName ?? ''}
+									/>
+								))}
+							</tbody>
+						</table>
+					</div>
+				)}
+			</ContentBuilder>
 		</div>
 	);
 };

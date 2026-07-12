@@ -4,6 +4,7 @@ import dynamic from 'next/dynamic';
 import { useRouter } from 'next/navigation';
 import { type FC, useCallback, useRef } from 'react';
 import { pageConfig } from '@/shared/config/page.config';
+import { EmptyState } from '@/shared/ui/empty-state';
 import { SERVICE_DETAIL_LABELS } from '@/views/service-detail/constants';
 import type { ServiceGraphType } from '@/views/service-detail/lib/compute-service-graph';
 import {
@@ -98,7 +99,10 @@ export const DependencyGraphCanvas: FC<DependencyGraphCanvasProps> = ({
 						{SERVICE_DETAIL_LABELS.dependenciesTitle}
 					</h2>
 				</header>
-				<p className={css.empty}>{SERVICE_DETAIL_LABELS.dependenciesEmpty}</p>
+				<EmptyState
+					variant='inline'
+					title={SERVICE_DETAIL_LABELS.dependenciesEmpty}
+				/>
 			</section>
 		);
 	}

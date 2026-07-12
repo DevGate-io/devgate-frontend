@@ -1,6 +1,6 @@
 import type { FC } from 'react';
 import type { ServiceType } from '@/entities/service';
-import { EmptyState } from '@/shared/ui/empty-state';
+import { ContentBuilder } from '@/shared/ui/content-builder';
 import { PageHeader } from '@/shared/ui/page-header';
 import { CATALOG_LABELS } from '@/views/catalog/constants';
 import { CatalogToolbar } from '@/views/catalog/ui/catalog-toolbar';
@@ -27,20 +27,21 @@ export const CatalogView: FC<CatalogViewProps> = ({
 
 			<CatalogToolbar availableTags={availableTags} />
 
-			{services.length === 0 ? (
-				<EmptyState
-					title={CATALOG_LABELS.emptyTitle}
-					description={CATALOG_LABELS.emptyDescription}
-				/>
-			) : (
-				<ul className={css.grid}>
-					{services.map((service) => (
-						<li key={service.id}>
-							<ServiceCard service={service} />
-						</li>
-					))}
-				</ul>
-			)}
+			<ContentBuilder
+				data={services}
+				emptyTitle={CATALOG_LABELS.emptyTitle}
+				emptyDescription={CATALOG_LABELS.emptyDescription}
+			>
+				{(items) => (
+					<ul className={css.grid}>
+						{items.map((service) => (
+							<li key={service.id}>
+								<ServiceCard service={service} />
+							</li>
+						))}
+					</ul>
+				)}
+			</ContentBuilder>
 		</div>
 	);
 };

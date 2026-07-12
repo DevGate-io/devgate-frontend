@@ -6,7 +6,7 @@ import type { FC } from 'react';
 import type { ServiceType } from '@/entities/service';
 import type { TeamType } from '@/entities/team';
 import { pageConfig } from '@/shared/config/page.config';
-import { EmptyState } from '@/shared/ui/empty-state';
+import { ContentBuilder } from '@/shared/ui/content-builder';
 import { PageHeader } from '@/shared/ui/page-header';
 import { TEAMS_LABELS } from '@/views/teams/constants';
 import { countServicesPerTeam } from '@/views/teams/lib/count-services-per-team';
@@ -37,23 +37,24 @@ export const TeamsView: FC<TeamsViewProps> = ({ teams, services }) => {
 
 			<TeamsToolbar />
 
-			{teams.length === 0 ? (
-				<EmptyState
-					title={TEAMS_LABELS.emptyTitle}
-					description={TEAMS_LABELS.emptyDescription}
-				/>
-			) : (
-				<ul className={css.grid}>
-					{teams.map((team) => (
-						<li key={team.id}>
-							<TeamCard
-								team={team}
-								servicesCount={servicesPerTeam[team.id] ?? 0}
-							/>
-						</li>
-					))}
-				</ul>
-			)}
+			<ContentBuilder
+				data={teams}
+				emptyTitle={TEAMS_LABELS.emptyTitle}
+				emptyDescription={TEAMS_LABELS.emptyDescription}
+			>
+				{(items) => (
+					<ul className={css.grid}>
+						{items.map((team) => (
+							<li key={team.id}>
+								<TeamCard
+									team={team}
+									servicesCount={servicesPerTeam[team.id] ?? 0}
+								/>
+							</li>
+						))}
+					</ul>
+				)}
+			</ContentBuilder>
 		</div>
 	);
 };

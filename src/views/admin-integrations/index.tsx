@@ -1,6 +1,6 @@
 import type { FC } from 'react';
 import type { IntegrationType } from '@/entities/integration';
-import { EmptyState } from '@/shared/ui/empty-state';
+import { ContentBuilder } from '@/shared/ui/content-builder';
 import { PageHeader } from '@/shared/ui/page-header';
 import { ADMIN_INTEGRATIONS_LABELS } from '@/views/admin-integrations/constants';
 import { IntegrationCard } from '@/views/admin-integrations/ui/integration-card';
@@ -20,20 +20,21 @@ export const AdminIntegrationsView: FC<AdminIntegrationsViewProps> = ({
 				description={ADMIN_INTEGRATIONS_LABELS.description}
 			/>
 
-			{integrations.length === 0 ? (
-				<EmptyState
-					title={ADMIN_INTEGRATIONS_LABELS.emptyTitle}
-					description={ADMIN_INTEGRATIONS_LABELS.emptyDescription}
-				/>
-			) : (
-				<ul className={css.grid}>
-					{integrations.map((integration) => (
-						<li key={integration.id}>
-							<IntegrationCard integration={integration} />
-						</li>
-					))}
-				</ul>
-			)}
+			<ContentBuilder
+				data={integrations}
+				emptyTitle={ADMIN_INTEGRATIONS_LABELS.emptyTitle}
+				emptyDescription={ADMIN_INTEGRATIONS_LABELS.emptyDescription}
+			>
+				{(items) => (
+					<ul className={css.grid}>
+						{items.map((integration) => (
+							<li key={integration.id}>
+								<IntegrationCard integration={integration} />
+							</li>
+						))}
+					</ul>
+				)}
+			</ContentBuilder>
 		</div>
 	);
 };
