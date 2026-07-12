@@ -36,3 +36,8 @@ tsconfig.tsbuildinfo
 jsconfig.json
 
 **/.claude/logs/*
+
+# one-off agent plans; permanent docs are whitelisted below
+docs/plans/**
+!docs/plans/agent-rules.md
+!docs/plans/frontend-plan.md
