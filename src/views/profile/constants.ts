@@ -1,5 +1,3 @@
-import { Role, type User } from '@/entities/user';
-
 export const PROFILE_LABELS = {
 	title: 'Профиль',
 	description:
@@ -10,17 +8,14 @@ export const PROFILE_LABELS = {
 	neverLoggedIn: 'не входил',
 	myTeamsTitle: 'Мои команды',
 	myTeamsEmpty: 'Вы пока не состоите ни в одной команде.',
+	teamsTitle: 'Команды',
+	teamsEmpty: 'Пользователь пока не состоит ни в одной команде.',
 	myActivityTitle: 'Мои последние действия',
 	myActivityEmpty: 'Активности по вашему аккаунту ещё нет.',
+	activityTitle: 'Последние действия',
+	activityEmpty: 'Активности по этому аккаунту ещё нет.',
 	logoutButton: 'Выйти из аккаунта',
 	logoutConfirmTitle: 'Сессия закрыта',
 	logoutConfirmMessage: 'Перенаправляем на страницу входа.',
+	deleteUserButton: 'Удалить',
 } as const;
-
-export const ROLE_LABEL: Record<User['role'], string> = {
-	[Role.ADMIN]: 'Администратор',
-	[Role.MANAGER]: 'Менеджер',
-	[Role.DEVOPS]: 'DevOps',
-	[Role.QA]: 'QA',
-	[Role.MEMBER]: 'Участник',
-};

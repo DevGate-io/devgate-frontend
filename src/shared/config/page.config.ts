@@ -2,6 +2,7 @@ const CATALOG = '/catalog';
 const TEMPLATES = '/templates';
 const TEAMS = '/teams';
 const ADMIN = '/admin';
+const USERS = '/users';
 
 export const pageConfig = {
 	base: '/',
@@ -10,6 +11,7 @@ export const pageConfig = {
 	templates: TEMPLATES,
 	teams: TEAMS,
 	admin: ADMIN,
+	users: USERS,
 	profile: '/profile',
 
 	newService: `${CATALOG}/new`,
@@ -22,6 +24,8 @@ export const pageConfig = {
 
 	template: (id: string) => `${TEMPLATES}/${id}`,
 	templateRun: (id: string) => `${TEMPLATES}/${id}/run`,
+
+	user: (id: string) => `${USERS}/${id}`,
 
 	adminUsers: `${ADMIN}/users`,
 	adminIntegrations: `${ADMIN}/integrations`,

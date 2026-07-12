@@ -1,15 +1,9 @@
 import { redirect } from 'next/navigation';
-import type { TeamRole, TeamType } from '@/entities/team';
 import type { User } from '@/entities/user';
-import { getAuditEvents } from '@/shared/api/audit/get-audit-events';
 import { getCurrentUser } from '@/shared/api/auth/get-current-user';
-import { getTeams } from '@/shared/api/teams/get-teams';
 import { pageConfig } from '@/shared/config/page.config';
 import { ProfileView } from '@/views/profile';
-
-const ACTIVITY_LIMIT = 5;
-
-type TeamMembershipType = { team: TeamType; role: TeamRole };
+import { loadUserProfileData } from '@/views/profile/lib/load-user-profile-data';
 
 const ProfilePage = async () => {
 	let user: User;
@@ -21,24 +15,17 @@ const ProfilePage = async () => {
 		redirect(pageConfig.auth);
 	}
 
-	const [allTeams, allEvents] = await Promise.all([
-		getTeams(),
-		getAuditEvents(),
-	]);
+	const { teams, events } = await loadUserProfileData(user.id);
 
-	const teams: TeamMembershipType[] = [];
-	for (const team of allTeams) {
-		const membership = team.members.find((member) => member.userId === user.id);
-		if (membership) {
-			teams.push({ team, role: membership.role });
-		}
-	}
-
-	const events = allEvents
-		.filter((event) => event.actorId === user.id)
-		.slice(0, ACTIVITY_LIMIT);
-
-	return <ProfileView user={user} teams={teams} events={events} />;
+	return (
+		<ProfileView
+			user={user}
+			teams={teams}
+			events={events}
+			isCurrentUser={true}
+			canManage={false}
+		/>
+	);
 };
 
 export default ProfilePage;

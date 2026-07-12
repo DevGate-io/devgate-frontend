@@ -1,14 +1,14 @@
 'use client';
 
-import { Select } from '@mantine/core';
+import Link from 'next/link';
 import type { FC } from 'react';
-import { Role } from '@/entities/user';
 import type { TeamMemberUserType } from '@/entities/user';
+import { UserRoleSelect } from '@/features/user-management/ui/user-role-select';
+import { pageConfig } from '@/shared/config/page.config';
 import {
 	ADMIN_USERS_LABELS,
-	ROLE_OPTIONS,
+	ADMIN_USERS_MODAL_LABELS,
 } from '@/views/admin-users/constants';
-import { useUpdateUserRole } from '@/views/admin-users/hooks/use-update-user-role';
 import { PencilIcon, TrashIcon } from '@/views/admin-users/icons';
 import { formatLastLogin } from '@/views/admin-users/lib/format-last-login';
 import { getNameInitials } from '@/views/team-detail/lib/get-name-initials';
@@ -20,43 +20,20 @@ type UserRowProps = {
 	onDelete: (user: TeamMemberUserType) => void;
 };
 
-const isRole = (value: string): value is Role =>
-	(Object.values(Role) as string[]).includes(value);
-
 export const UserRow: FC<UserRowProps> = ({ user, onEdit, onDelete }) => {
-	const mutation = useUpdateUserRole();
-
-	const handleRoleChange = (value: string | null) => {
-		if (!value || !isRole(value) || value === user.role) {
-			return;
-		}
-		mutation.mutate({
-			userId: user.id,
-			role: value,
-			userLabel: user.fullName,
-		});
-	};
-
 	return (
 		<tr className={css.row}>
 			<td className={css.identityCell}>
 				<span className={css.avatar} aria-hidden='true'>
 					{getNameInitials(user.fullName)}
 				</span>
-				<span className={css.name}>{user.fullName}</span>
+				<Link className={css.name} href={pageConfig.user(user.id)}>
+					{user.fullName}
+				</Link>
 			</td>
 			<td className={css.emailCell}>{user.email}</td>
 			<td className={css.roleCell}>
-				<Select
-					aria-label={ADMIN_USERS_LABELS.roleLabel}
-					data={ROLE_OPTIONS}
-					value={user.role}
-					onChange={handleRoleChange}
-					disabled={mutation.isLoading}
-					allowDeselect={false}
-					radius='md'
-					size='sm'
-				/>
+				<UserRoleSelect user={user} />
 			</td>
 			<td className={css.lastLoginCell}>
 				{user.lastLogin ? (
@@ -71,7 +48,7 @@ export const UserRow: FC<UserRowProps> = ({ user, onEdit, onDelete }) => {
 				<button
 					type='button'
 					className={css.iconBtn}
-					aria-label='Редактировать пользователя'
+					aria-label={ADMIN_USERS_MODAL_LABELS.editUser}
 					onClick={() => onEdit(user)}
 				>
 					<PencilIcon />
@@ -79,7 +56,7 @@ export const UserRow: FC<UserRowProps> = ({ user, onEdit, onDelete }) => {
 				<button
 					type='button'
 					className={css.iconBtn}
-					aria-label='Удалить пользователя'
+					aria-label={ADMIN_USERS_MODAL_LABELS.deleteUser}
 					onClick={() => onDelete(user)}
 				>
 					<TrashIcon />

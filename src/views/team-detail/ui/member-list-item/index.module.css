@@ -48,12 +48,22 @@
 }
 
 .name {
+	display: block;
 	overflow: hidden;
 	text-overflow: ellipsis;
 	font-size: 14px;
 	font-weight: 500;
 	color: light-dark(var(--mantine-color-gray-9), var(--mantine-color-gray-0));
 	white-space: nowrap;
+	text-decoration: none;
+}
+
+.name:hover {
+	color: light-dark(
+		var(--mantine-color-lavender-7),
+		var(--mantine-color-lavender-2)
+	);
+	text-decoration: underline;
 }
 
 .email {
@@ -69,15 +79,15 @@
 }
 
 .roleSelect input {
-	font-size: 12px;
-	font-weight: 500;
-	padding-block: 2px;
-	padding-inline: 6px;
 	min-block-size: auto;
 	height: auto;
-	border-radius: var(--mantine-radius-sm);
-	cursor: pointer;
+	padding-block: 2px;
+	padding-inline: 6px;
+	font-size: 12px;
+	font-weight: 500;
 	text-align: center;
+	cursor: pointer;
+	border-radius: var(--mantine-radius-sm);
 }
 
 .roleSelect input:hover {

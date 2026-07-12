@@ -3,13 +3,15 @@
 import { ActionIcon, Select } from '@mantine/core';
 import { notifications } from '@mantine/notifications';
 import { IconTrash } from '@tabler/icons-react';
+import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import type { FC } from 'react';
 import { useMutation, useQueryClient } from 'react-query';
-import { TeamRole, type TeamMemberType } from '@/entities/team';
+import { type TeamMemberType, TeamRole } from '@/entities/team';
+import { TEAM_QUERY_KEYS } from '@/shared/api/teams/query-keys';
 import { removeTeamMember } from '@/shared/api/teams/remove-team-member';
 import { updateTeamMemberRole } from '@/shared/api/teams/update-team-member-role';
-import { TEAM_QUERY_KEYS } from '@/shared/api/teams/query-keys';
+import { pageConfig } from '@/shared/config/page.config';
 import {
 	ROLE_COLOR,
 	ROLE_LABEL,
@@ -85,7 +87,9 @@ export const MemberListItem: FC<MemberListItemProps> = ({ member, teamId }) => {
 				{getNameInitials(member.userName)}
 			</span>
 			<div className={css.identity}>
-				<span className={css.name}>{member.userName}</span>
+				<Link className={css.name} href={pageConfig.user(member.userId)}>
+					{member.userName}
+				</Link>
 				{member.userEmail && (
 					<span className={css.email}>{member.userEmail}</span>
 				)}

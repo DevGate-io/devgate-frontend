@@ -5,9 +5,10 @@ import { isEmail, useForm } from '@mantine/form';
 import type { FC } from 'react';
 import type { Role } from '@/entities/user';
 import {
-	ADMIN_USERS_MODAL_LABELS,
 	ROLE_OPTIONS,
-} from '@/views/admin-users/constants';
+	USER_MANAGEMENT_LABELS,
+} from '@/features/user-management/constants';
+import { ADMIN_USERS_MODAL_LABELS } from '@/views/admin-users/constants';
 import css from './index.module.css';
 
 type UserFormValues = {
@@ -131,7 +132,7 @@ export const UserFormModal: FC<UserFormModalProps> = ({
 						radius='md'
 						size='sm'
 					>
-						{ADMIN_USERS_MODAL_LABELS.cancel}
+						{USER_MANAGEMENT_LABELS.cancel}
 					</Button>
 					<Button type='submit' loading={loading} radius='md' size='sm'>
 						{submitLabel}

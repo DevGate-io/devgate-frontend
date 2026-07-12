@@ -16,6 +16,7 @@ const protectedPrefixes = [
 	pageConfig.templates,
 	pageConfig.teams,
 	pageConfig.admin,
+	pageConfig.users,
 	pageConfig.profile,
 ];
 
@@ -99,6 +100,7 @@ export const config = {
 		'/templates/:path*',
 		'/teams/:path*',
 		'/admin/:path*',
+		'/users/:path*',
 		'/profile/:path*',
 	],
 };

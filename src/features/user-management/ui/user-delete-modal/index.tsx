@@ -3,7 +3,7 @@
 import { Button, Modal, Text } from '@mantine/core';
 import type { FC } from 'react';
 import type { TeamMemberUserType } from '@/entities/user';
-import { ADMIN_USERS_MODAL_LABELS } from '@/views/admin-users/constants';
+import { USER_MANAGEMENT_LABELS } from '@/features/user-management/constants';
 import css from './index.module.css';
 
 type UserDeleteModalProps = {
@@ -29,17 +29,17 @@ export const UserDeleteModal: FC<UserDeleteModalProps> = ({
 		<Modal
 			opened={opened}
 			onClose={onClose}
-			title={ADMIN_USERS_MODAL_LABELS.deleteTitle}
+			title={USER_MANAGEMENT_LABELS.deleteTitle}
 			radius='xl'
 			size='sm'
 		>
 			<div className={css.body}>
 				<Text size='sm'>
-					{ADMIN_USERS_MODAL_LABELS.deleteConfirm}{' '}
+					{USER_MANAGEMENT_LABELS.deleteConfirm}{' '}
 					<strong>{user.fullName}</strong>?
 				</Text>
 				<Text size='sm' c='dimmed'>
-					{ADMIN_USERS_MODAL_LABELS.deleteConfirmDetail}
+					{USER_MANAGEMENT_LABELS.deleteConfirmDetail}
 				</Text>
 			</div>
 
@@ -51,7 +51,7 @@ export const UserDeleteModal: FC<UserDeleteModalProps> = ({
 					radius='md'
 					size='sm'
 				>
-					{ADMIN_USERS_MODAL_LABELS.cancel}
+					{USER_MANAGEMENT_LABELS.cancel}
 				</Button>
 				<Button
 					type='button'
@@ -61,7 +61,7 @@ export const UserDeleteModal: FC<UserDeleteModalProps> = ({
 					radius='md'
 					size='sm'
 				>
-					{ADMIN_USERS_MODAL_LABELS.delete}
+					{USER_MANAGEMENT_LABELS.delete}
 				</Button>
 			</div>
 		</Modal>

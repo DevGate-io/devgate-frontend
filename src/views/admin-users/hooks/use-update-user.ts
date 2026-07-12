@@ -3,6 +3,7 @@
 import { notifications } from '@mantine/notifications';
 import { useRouter } from 'next/navigation';
 import { useMutation, useQueryClient } from 'react-query';
+import { USER_MANAGEMENT_LABELS } from '@/features/user-management/constants';
 import { USER_QUERY_KEYS } from '@/shared/api/users/query-keys';
 import {
 	type UpdateUserDtoType,
@@ -27,11 +28,11 @@ export const useUpdateUser = () => {
 		onError: (error) => {
 			notifications.show({
 				color: 'danger',
-				title: ADMIN_USERS_MODAL_LABELS.errorTitle,
+				title: USER_MANAGEMENT_LABELS.errorTitle,
 				message:
 					error instanceof Error
 						? error.message
-						: ADMIN_USERS_MODAL_LABELS.errorMessage,
+						: USER_MANAGEMENT_LABELS.errorMessage,
 			});
 		},
 	});

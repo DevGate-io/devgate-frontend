@@ -2,16 +2,16 @@
 
 import { type FC, useState } from 'react';
 import type { TeamMemberUserType } from '@/entities/user';
-import { EmptyState } from '@/shared/ui/empty-state';
+import { useDeleteUser } from '@/features/user-management/hooks/use-delete-user';
+import { UserDeleteModal } from '@/features/user-management/ui/user-delete-modal';
+import { ContentBuilder } from '@/shared/ui/content-builder';
 import { PageHeader } from '@/shared/ui/page-header';
 import {
 	ADMIN_USERS_LABELS,
 	ADMIN_USERS_MODAL_LABELS,
 } from '@/views/admin-users/constants';
 import { useCreateUser } from '@/views/admin-users/hooks/use-create-user';
-import { useDeleteUser } from '@/views/admin-users/hooks/use-delete-user';
 import { useUpdateUser } from '@/views/admin-users/hooks/use-update-user';
-import { UserDeleteModal } from '@/views/admin-users/ui/user-delete-modal';
 import { UserFormModal } from '@/views/admin-users/ui/user-form-modal';
 import { UserRow } from '@/views/admin-users/ui/user-row';
 import { UsersToolbar } from '@/views/admin-users/ui/users-toolbar';
@@ -47,46 +47,47 @@ export const AdminUsersView: FC<AdminUsersViewProps> = ({ users }) => {
 
 			<UsersToolbar onAddUser={() => setCreateOpen(true)} />
 
-			{users.length === 0 ? (
-				<EmptyState
-					title={ADMIN_USERS_LABELS.emptyTitle}
-					description={ADMIN_USERS_LABELS.emptyDescription}
-				/>
-			) : (
-				<div className={css.tableWrap}>
-					<table className={css.table}>
-						<thead>
-							<tr>
-								<th scope='col' className={css.th}>
-									{ADMIN_USERS_LABELS.headerName}
-								</th>
-								<th scope='col' className={css.th}>
-									{ADMIN_USERS_LABELS.headerEmail}
-								</th>
-								<th scope='col' className={css.th}>
-									{ADMIN_USERS_LABELS.headerRole}
-								</th>
-								<th scope='col' className={css.th}>
-									{ADMIN_USERS_LABELS.headerLastLogin}
-								</th>
-								<th scope='col' className={css.th}>
-									{ADMIN_USERS_MODAL_LABELS.actions}
-								</th>
-							</tr>
-						</thead>
-						<tbody>
-							{users.map((user) => (
-								<UserRow
-									key={user.id}
-									user={user}
-									onEdit={handleEdit}
-									onDelete={handleDelete}
-								/>
-							))}
-						</tbody>
-					</table>
-				</div>
-			)}
+			<ContentBuilder
+				data={users}
+				emptyTitle={ADMIN_USERS_LABELS.emptyTitle}
+				emptyDescription={ADMIN_USERS_LABELS.emptyDescription}
+			>
+				{(items) => (
+					<div className={css.tableWrap}>
+						<table className={css.table}>
+							<thead>
+								<tr>
+									<th scope='col' className={css.th}>
+										{ADMIN_USERS_LABELS.headerName}
+									</th>
+									<th scope='col' className={css.th}>
+										{ADMIN_USERS_LABELS.headerEmail}
+									</th>
+									<th scope='col' className={css.th}>
+										{ADMIN_USERS_LABELS.headerRole}
+									</th>
+									<th scope='col' className={css.th}>
+										{ADMIN_USERS_LABELS.headerLastLogin}
+									</th>
+									<th scope='col' className={css.th}>
+										{ADMIN_USERS_MODAL_LABELS.actions}
+									</th>
+								</tr>
+							</thead>
+							<tbody>
+								{items.map((user) => (
+									<UserRow
+										key={user.id}
+										user={user}
+										onEdit={handleEdit}
+										onDelete={handleDelete}
+									/>
+								))}
+							</tbody>
+						</table>
+					</div>
+				)}
+			</ContentBuilder>
 
 			<UserFormModal
 				opened={createOpen}

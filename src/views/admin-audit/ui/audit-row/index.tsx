@@ -2,6 +2,7 @@ import { Badge } from '@mantine/core';
 import Link from 'next/link';
 import type { FC } from 'react';
 import type { AuditEventType } from '@/entities/audit-event';
+import { pageConfig } from '@/shared/config/page.config';
 import {
 	ADMIN_AUDIT_LABELS,
 	AUDIT_ACTION_COLOR,
@@ -28,7 +29,13 @@ export const AuditRow: FC<AuditRowProps> = ({ event, actorName }) => {
 				</time>
 			</td>
 			<td className={css.actorCell}>
-				{actorName || ADMIN_AUDIT_LABELS.unknownActor}
+				{actorName ? (
+					<Link className={css.actorLink} href={pageConfig.user(event.actorId)}>
+						{actorName}
+					</Link>
+				) : (
+					ADMIN_AUDIT_LABELS.unknownActor
+				)}
 			</td>
 			<td className={css.actionCell}>
 				<Badge

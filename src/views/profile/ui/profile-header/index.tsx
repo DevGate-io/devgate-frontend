@@ -1,10 +1,12 @@
 import { Badge } from '@mantine/core';
 import Link from 'next/link';
 import type { FC } from 'react';
-import type { User } from '@/entities/user';
+import type { TeamMemberUserType } from '@/entities/user';
+import { ROLE_LABEL } from '@/features/user-management/constants';
 import { getUserInitials } from '@/shared/lib/get-user-initials';
-import { PROFILE_LABELS, ROLE_LABEL } from '@/views/profile/constants';
+import { PROFILE_LABELS } from '@/views/profile/constants';
 import { LogoutButton } from '@/views/profile/ui/logout-button';
+import { AdminActions } from '@/views/profile/ui/profile-header/ui/admin-actions';
 import { MetaItem } from '@/views/profile/ui/profile-header/ui/meta-item';
 import css from './index.module.css';
 
@@ -22,10 +24,16 @@ const formatLastLogin = (iso: string | undefined): string => {
 };
 
 type ProfileHeaderProps = {
-	user: User;
+	user: TeamMemberUserType;
+	isCurrentUser: boolean;
+	canManage: boolean;
 };
 
-export const ProfileHeader: FC<ProfileHeaderProps> = ({ user }) => {
+export const ProfileHeader: FC<ProfileHeaderProps> = ({
+	user,
+	isCurrentUser,
+	canManage,
+}) => {
 	return (
 		<header className={css.root}>
 			<div className={css.identity}>
@@ -61,9 +69,12 @@ export const ProfileHeader: FC<ProfileHeaderProps> = ({ user }) => {
 				</div>
 			</div>
 
-			<div className={css.actions}>
-				<LogoutButton />
-			</div>
+			{(canManage || isCurrentUser) && (
+				<div className={css.actions}>
+					{canManage && <AdminActions user={user} />}
+					{isCurrentUser && <LogoutButton />}
+				</div>
+			)}
 		</header>
 	);
 };

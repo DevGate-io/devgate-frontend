@@ -22,6 +22,19 @@
 	color: light-dark(var(--mantine-color-gray-9), var(--mantine-color-gray-0));
 }
 
+.actorLink {
+	color: inherit;
+	text-decoration: none;
+}
+
+.actorLink:hover {
+	color: light-dark(
+		var(--mantine-color-lavender-7),
+		var(--mantine-color-lavender-2)
+	);
+	text-decoration: underline;
+}
+
 .actionCell {
 	padding-block: 12px;
 	padding-inline: 8px;
