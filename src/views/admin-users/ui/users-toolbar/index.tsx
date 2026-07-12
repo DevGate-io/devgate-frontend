@@ -24,6 +24,7 @@ export const UsersToolbar: FC<UsersToolbarProps> = ({ onAddUser }) => {
 			<label htmlFor={inputId} className={css.label}>
 				{ADMIN_USERS_LABELS.searchLabel}
 			</label>
+
 			<TextInput
 				id={inputId}
 				placeholder={ADMIN_USERS_LABELS.searchPlaceholder}
@@ -33,6 +34,7 @@ export const UsersToolbar: FC<UsersToolbarProps> = ({ onAddUser }) => {
 				size='sm'
 				className={css.input}
 			/>
+
 			<Button
 				type='button'
 				onClick={onAddUser}

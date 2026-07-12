@@ -54,11 +54,12 @@
 }
 
 .item:hover .dot {
-	transform: scale(1.4);
 	background-color: light-dark(
 		var(--mantine-color-lavender-6),
 		var(--mantine-color-lavender-3)
 	);
+
+	transform: scale(1.4);
 }
 
 .dot {

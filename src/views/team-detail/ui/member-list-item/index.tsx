@@ -62,8 +62,7 @@ export const MemberListItem: FC<MemberListItemProps> = ({ member, teamId }) => {
 	);
 
 	const roleMutation = useMutation(
-		(role: TeamRole) =>
-			updateTeamMemberRole(teamId, member.id, { role }),
+		(role: TeamRole) => updateTeamMemberRole(teamId, member.id, { role }),
 		{
 			onSuccess: async () => {
 				await queryClient.invalidateQueries([TEAM_QUERY_KEYS.DETAIL, teamId]);
@@ -74,9 +73,7 @@ export const MemberListItem: FC<MemberListItemProps> = ({ member, teamId }) => {
 					color: 'red',
 					title: 'Не удалось изменить роль',
 					message:
-						error instanceof Error
-							? error.message
-							: 'Попробуйте ещё раз.',
+						error instanceof Error ? error.message : 'Попробуйте ещё раз.',
 				});
 			},
 		},
