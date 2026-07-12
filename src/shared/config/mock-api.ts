@@ -3,6 +3,6 @@
 export const MOCK_API = {
 	services: true,
 	templates: true,
-	integrations: true,
+	integrations: false,
 	users: false,
 } as const;
