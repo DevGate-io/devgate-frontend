@@ -65,30 +65,9 @@
 	font-size: 12.5px;
 }
 
-.metaItem {
-	display: flex;
-	flex-direction: column;
-	gap: 2px;
-	margin: 0;
-}
-
-.metaLabel {
-	font-size: 11px;
-	font-weight: 600;
-	color: light-dark(var(--mantine-color-gray-6), var(--mantine-color-gray-5));
-	text-transform: uppercase;
-	letter-spacing: 0.04em;
-}
-
-.metaValue {
-	margin: 0;
-	font-weight: 500;
-	color: light-dark(var(--mantine-color-gray-8), var(--mantine-color-gray-2));
-}
-
 .muted {
-	color: light-dark(var(--mantine-color-gray-5), var(--mantine-color-gray-6));
 	font-style: italic;
+	color: light-dark(var(--mantine-color-gray-5), var(--mantine-color-gray-6));
 }
 
 .actions {
