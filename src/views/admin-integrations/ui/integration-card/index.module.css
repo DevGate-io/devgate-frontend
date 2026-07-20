@@ -85,15 +85,30 @@
 }
 
 .muted {
-	color: light-dark(var(--mantine-color-gray-5), var(--mantine-color-gray-6));
 	font-style: italic;
+	color: light-dark(var(--mantine-color-gray-5), var(--mantine-color-gray-6));
+}
+
+.footer {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 6px;
+	align-items: center;
+	justify-content: space-between;
+	margin-block-start: auto;
 }
 
 .actions {
 	display: flex;
 	flex-wrap: wrap;
 	gap: 6px;
-	margin-block-start: auto;
+}
+
+.manageActions {
+	display: flex;
+	flex-shrink: 0;
+	gap: 6px;
+	align-items: center;
 }
 
 .actionLink {
