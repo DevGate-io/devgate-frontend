@@ -1,7 +1,11 @@
 import { Badge } from '@mantine/core';
+import Link from 'next/link';
 import type { FC } from 'react';
 import type { AuditEventType } from '@/entities/audit-event';
+import type { ProjectType } from '@/entities/project';
 import type { ServiceType } from '@/entities/service';
+import type { TeamType } from '@/entities/team';
+import { pageConfig } from '@/shared/config/page.config';
 import { formatDate } from '@/shared/lib/format-date';
 import {
 	ENVIRONMENT_LABEL,
@@ -15,12 +19,16 @@ type OverviewTabProps = {
 	service: ServiceType;
 	events: AuditEventType[];
 	usersById: Record<string, string>;
+	ownerTeam: TeamType | undefined;
+	project: ProjectType | undefined;
 };
 
 export const OverviewTab: FC<OverviewTabProps> = ({
 	service,
 	events,
 	usersById,
+	ownerTeam,
+	project,
 }) => {
 	return (
 		<section className={css.root}>
@@ -46,11 +54,27 @@ export const OverviewTab: FC<OverviewTabProps> = ({
 				<dl className={`${css.meta} ${css.metaUnderTags}`}>
 					<div className={css.metaRow}>
 						<dt className={css.metaLabel}>{SERVICE_DETAIL_LABELS.owner}</dt>
-						<dd className={css.metaValue}>{service.ownerTeamId}</dd>
+						<dd className={css.metaValue}>
+							{ownerTeam ? (
+								<Link href={pageConfig.team(ownerTeam.id)}>
+									{ownerTeam.name}
+								</Link>
+							) : (
+								service.ownerTeamId
+							)}
+						</dd>
 					</div>
 					<div className={css.metaRow}>
 						<dt className={css.metaLabel}>{SERVICE_DETAIL_LABELS.project}</dt>
-						<dd className={css.metaValue}>{service.projectId}</dd>
+						<dd className={css.metaValue}>
+							{project ? (
+								<Link href={pageConfig.project(project.id)}>
+									{project.name}
+								</Link>
+							) : (
+								service.projectId
+							)}
+						</dd>
 					</div>
 					{service.language && (
 						<div className={css.metaRow}>

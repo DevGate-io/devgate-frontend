@@ -1,8 +1,10 @@
 import { notFound } from 'next/navigation';
 import { AuditTargetType } from '@/entities/audit-event';
 import { getAuditEvents } from '@/shared/api/audit/get-audit-events';
+import { getProjects } from '@/shared/api/projects/get-projects';
 import { getServiceById } from '@/shared/api/services/get-service-by-id';
 import { getServices } from '@/shared/api/services/get-services';
+import { getTeams } from '@/shared/api/teams/get-teams';
 import { getUsers } from '@/shared/api/users/get-users';
 import { ServiceDetailView } from '@/views/service-detail';
 import { computeServiceGraph } from '@/views/service-detail/lib/compute-service-graph';
@@ -21,13 +23,19 @@ const ServiceDetailPage = async ({ params }: ServiceDetailPageProps) => {
 		notFound();
 	}
 
-	const [allServices, allEvents, users] = await Promise.all([
+	const [allServices, allEvents, users, teams, projects] = await Promise.all([
 		getServices(),
 		getAuditEvents(),
 		getUsers(),
+		getTeams(),
+		getProjects(),
 	]);
 
 	const serviceGraph = computeServiceGraph(service.id, allServices);
+	const ownerTeam = teams.find((team) => team.id === service.ownerTeamId);
+	const project = projects.find(
+		(candidate) => candidate.id === service.projectId,
+	);
 
 	const events = allEvents
 		.filter(
@@ -47,6 +55,8 @@ const ServiceDetailPage = async ({ params }: ServiceDetailPageProps) => {
 			serviceGraph={serviceGraph}
 			events={events}
 			usersById={usersById}
+			ownerTeam={ownerTeam}
+			project={project}
 		/>
 	);
 };

@@ -3,7 +3,9 @@
 import { Tabs } from '@mantine/core';
 import { type FC, useEffect } from 'react';
 import type { AuditEventType } from '@/entities/audit-event';
+import type { ProjectType } from '@/entities/project';
 import type { ServiceType } from '@/entities/service';
+import type { TeamType } from '@/entities/team';
 import { useRecentlyViewedStore } from '@/shared/stores/use-recently-viewed-store';
 import {
 	SERVICE_DETAIL_LABELS,
@@ -21,6 +23,8 @@ type ServiceDetailViewProps = {
 	serviceGraph: ServiceGraphType;
 	events: AuditEventType[];
 	usersById: Record<string, string>;
+	ownerTeam: TeamType | undefined;
+	project: ProjectType | undefined;
 };
 
 export const ServiceDetailView: FC<ServiceDetailViewProps> = ({
@@ -28,6 +32,8 @@ export const ServiceDetailView: FC<ServiceDetailViewProps> = ({
 	serviceGraph,
 	events,
 	usersById,
+	ownerTeam,
+	project,
 }) => {
 	useEffect(() => {
 		useRecentlyViewedStore.getState().markViewed(service.id, service.name);
@@ -62,6 +68,8 @@ export const ServiceDetailView: FC<ServiceDetailViewProps> = ({
 						service={service}
 						events={events}
 						usersById={usersById}
+						ownerTeam={ownerTeam}
+						project={project}
 					/>
 				</Tabs.Panel>
 

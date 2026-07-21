@@ -1,7 +1,9 @@
 'use client';
 
 import type { FC } from 'react';
+import type { ProjectType } from '@/entities/project';
 import type { ServiceType } from '@/entities/service';
+import type { TeamType } from '@/entities/team';
 import { PageHeader } from '@/shared/ui/page-header';
 import { SERVICE_FORM_LABELS } from '@/views/service-form/constants';
 import { useUpdateServiceForm } from '@/views/service-form/hooks/use-update-service-form';
@@ -11,9 +13,15 @@ import { ServiceFormFields } from '@/views/service-form/ui/form-fields';
 
 type EditServiceViewProps = {
 	service: ServiceType;
+	teams: TeamType[];
+	projects: ProjectType[];
 };
 
-export const EditServiceView: FC<EditServiceViewProps> = ({ service }) => {
+export const EditServiceView: FC<EditServiceViewProps> = ({
+	service,
+	teams,
+	projects,
+}) => {
 	const { form, handlers, state } = useUpdateServiceForm(service);
 
 	return (
@@ -27,7 +35,7 @@ export const EditServiceView: FC<EditServiceViewProps> = ({ service }) => {
 				className={css.form}
 				onSubmit={form.onSubmit(handlers.handleSubmit)}
 			>
-				<ServiceFormFields form={form} />
+				<ServiceFormFields form={form} teams={teams} projects={projects} />
 
 				<FormActions
 					submitLabel={SERVICE_FORM_LABELS.editSubmit}

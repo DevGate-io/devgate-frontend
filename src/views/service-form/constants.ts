@@ -19,9 +19,9 @@ export const SERVICE_FORM_LABELS = {
 	descriptionPlaceholder: 'Зачем нужен этот сервис в одном предложении',
 
 	ownerTeamLabel: 'Команда-владелец',
-	ownerTeamPlaceholder: 'team-platform',
+	ownerTeamPlaceholder: 'Выбрать команду',
 	projectLabel: 'Проект',
-	projectPlaceholder: 'proj-payments',
+	projectPlaceholder: 'Выбрать проект',
 	languageLabel: 'Язык',
 	languagePlaceholder: 'Выбрать',
 
