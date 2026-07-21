@@ -20,7 +20,7 @@ export const loadUserProfileData = async (
 ): Promise<UserProfileDataType> => {
 	const [allTeams, actorEvents] = await Promise.all([
 		getTeams(),
-		getAuditEvents({ actorId: userId }),
+		getAuditEvents({ actorIds: [userId] }),
 	]);
 
 	const teams: TeamMembershipType[] = [];
@@ -33,10 +33,7 @@ export const loadUserProfileData = async (
 		}
 	}
 
-	// Re-filter locally: the backend may ignore the `actorId` param.
-	const events = actorEvents
-		.filter((event) => event.actorId === userId)
-		.slice(0, ACTIVITY_LIMIT);
+	const events = actorEvents.slice(0, ACTIVITY_LIMIT);
 
 	return { teams, events };
 };

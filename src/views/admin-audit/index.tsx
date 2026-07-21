@@ -4,6 +4,7 @@ import type { TeamMemberUserType } from '@/entities/user';
 import { ContentBuilder } from '@/shared/ui/content-builder';
 import { PageHeader } from '@/shared/ui/page-header';
 import { ADMIN_AUDIT_LABELS } from '@/views/admin-audit/constants';
+import { AuditPagination } from '@/views/admin-audit/ui/audit-pagination';
 import { AuditRow } from '@/views/admin-audit/ui/audit-row';
 import { AuditToolbar } from '@/views/admin-audit/ui/audit-toolbar';
 import css from './index.module.css';
@@ -11,9 +12,15 @@ import css from './index.module.css';
 type AdminAuditViewProps = {
 	events: AuditEventType[];
 	users: TeamMemberUserType[];
+	page: number;
+	totalPages: number;
 };
 
-export const AdminAuditView: FC<AdminAuditViewProps> = ({ events, users }) => {
+export const AdminAuditView: FC<AdminAuditViewProps> = ({
+	events,
+	users,
+	totalPages,
+}) => {
 	const userById = new Map(users.map((user) => [user.id, user]));
 	const actorOptions = users.map((user) => ({
 		value: user.id,
@@ -68,6 +75,8 @@ export const AdminAuditView: FC<AdminAuditViewProps> = ({ events, users }) => {
 					</div>
 				)}
 			</ContentBuilder>
+
+			<AuditPagination totalPages={totalPages} />
 		</div>
 	);
 };

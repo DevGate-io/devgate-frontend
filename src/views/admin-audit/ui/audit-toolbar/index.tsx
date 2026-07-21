@@ -1,6 +1,6 @@
 'use client';
 
-import { Button, Select, TextInput } from '@mantine/core';
+import { Button, MultiSelect, TextInput } from '@mantine/core';
 import { usePathname, useRouter, useSearchParams } from 'next/navigation';
 import { type FC, useId } from 'react';
 import {
@@ -16,6 +16,9 @@ type AuditToolbarProps = {
 	actorOptions: ActorOptionType[];
 };
 
+const parseList = (raw: string | null): string[] =>
+	raw ? raw.split(',').filter(Boolean) : [];
+
 export const AuditToolbar: FC<AuditToolbarProps> = ({ actorOptions }) => {
 	const router = useRouter();
 	const pathname = usePathname();
@@ -25,18 +28,25 @@ export const AuditToolbar: FC<AuditToolbarProps> = ({ actorOptions }) => {
 	const fromId = useId();
 	const toId = useId();
 
-	const action = searchParams.get(ADMIN_AUDIT_PARAM_KEYS.action) ?? '';
-	const actor = searchParams.get(ADMIN_AUDIT_PARAM_KEYS.actor) ?? '';
+	const action = parseList(searchParams.get(ADMIN_AUDIT_PARAM_KEYS.action));
+	const actor = parseList(searchParams.get(ADMIN_AUDIT_PARAM_KEYS.actor));
 	const from = searchParams.get(ADMIN_AUDIT_PARAM_KEYS.from) ?? '';
 	const to = searchParams.get(ADMIN_AUDIT_PARAM_KEYS.to) ?? '';
 
-	const updateParam = (key: string, value: string | null) => {
+	const updateParam = (key: string, value: string | string[] | null) => {
 		const next = new URLSearchParams(searchParams);
-		if (value && value.length > 0) {
+		if (Array.isArray(value)) {
+			if (value.length > 0) {
+				next.set(key, value.join(','));
+			} else {
+				next.delete(key);
+			}
+		} else if (value && value.length > 0) {
 			next.set(key, value);
 		} else {
 			next.delete(key);
 		}
+		next.delete(ADMIN_AUDIT_PARAM_KEYS.page);
 		const query = next.toString();
 		router.replace(query ? `${pathname}?${query}` : pathname);
 	};
@@ -54,11 +64,11 @@ export const AuditToolbar: FC<AuditToolbarProps> = ({ actorOptions }) => {
 				<label htmlFor={actionId} className={css.label}>
 					{ADMIN_AUDIT_LABELS.filterAction}
 				</label>
-				<Select
+				<MultiSelect
 					id={actionId}
 					placeholder={ADMIN_AUDIT_LABELS.allActions}
 					data={ACTION_OPTIONS}
-					value={action || null}
+					value={action}
 					onChange={(value) =>
 						updateParam(ADMIN_AUDIT_PARAM_KEYS.action, value)
 					}
@@ -73,11 +83,11 @@ export const AuditToolbar: FC<AuditToolbarProps> = ({ actorOptions }) => {
 				<label htmlFor={actorId} className={css.label}>
 					{ADMIN_AUDIT_LABELS.filterActor}
 				</label>
-				<Select
+				<MultiSelect
 					id={actorId}
 					placeholder={ADMIN_AUDIT_LABELS.allActors}
 					data={actorOptions}
-					value={actor || null}
+					value={actor}
 					onChange={(value) => updateParam(ADMIN_AUDIT_PARAM_KEYS.actor, value)}
 					radius='md'
 					size='sm'

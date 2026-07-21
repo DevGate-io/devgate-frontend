@@ -5,21 +5,23 @@ import { apiClient } from '@/shared/api/client';
 import { API_URLS } from '@/shared/config/api-urls';
 
 export type AuditFiltersType = {
-	action?: AuditAction;
-	actorId?: string;
+	action?: AuditAction[];
+	actorIds?: string[];
 	from?: string;
 	to?: string;
 };
 
 const matchesAction = (
 	event: AuditEventType,
-	action: AuditAction | undefined,
-): boolean => !action || event.action === action;
+	actions: AuditAction[] | undefined,
+): boolean =>
+	!actions || actions.length === 0 || actions.includes(event.action);
 
 const matchesActor = (
 	event: AuditEventType,
-	actorId: string | undefined,
-): boolean => !actorId || event.actorId === actorId;
+	actorIds: string[] | undefined,
+): boolean =>
+	!actorIds || actorIds.length === 0 || actorIds.includes(event.actorId);
 
 const matchesDateRange = (
 	event: AuditEventType,
@@ -46,18 +48,21 @@ const matchesDateRange = (
 	return true;
 };
 
+// GET /audit не принимает query-параметров, поэтому фильтрация выполняется на клиенте
 export const getAuditEvents = async (
 	filters: AuditFiltersType = {},
 ): Promise<AuditEventType[]> => {
 	try {
 		const response = await apiClient.get<AuditEventType[]>(
 			API_URLS.auditEvents,
-			{
-				params: filters,
-			},
 		);
 
-		return response.data;
+		return response.data.filter(
+			(event) =>
+				matchesAction(event, filters.action) &&
+				matchesActor(event, filters.actorIds) &&
+				matchesDateRange(event, filters.from, filters.to),
+		);
 	} catch (error) {
 		console.error(error);
 		return [];

@@ -18,6 +18,7 @@ export const ADMIN_AUDIT_LABELS = {
 	allActions: 'Все действия',
 	allActors: 'Все акторы',
 	unknownActor: 'Неизвестный актор',
+	paginationLabel: 'Пагинация audit-лога',
 } as const;
 
 export const AUDIT_ACTION_LABEL: Record<AuditAction, string> = {
@@ -71,7 +72,10 @@ export const ADMIN_AUDIT_PARAM_KEYS = {
 	actor: 'actor',
 	from: 'from',
 	to: 'to',
+	page: 'page',
 } as const;
+
+export const ADMIN_AUDIT_PAGE_SIZE = 20;
 
 export const ACTION_OPTIONS: Array<{ value: AuditAction; label: string }> =
 	Object.values(AuditAction).map((value) => ({
