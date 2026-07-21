@@ -1,4 +1,7 @@
 import { AuditAction, AuditTargetType } from '@/entities/audit-event';
+import { AUDIT_ACTION_LABEL } from '@/entities/audit-event/labels';
+
+export { AUDIT_ACTION_LABEL };
 
 export const ADMIN_AUDIT_LABELS = {
 	title: 'Audit-лог',
@@ -21,26 +24,10 @@ export const ADMIN_AUDIT_LABELS = {
 	paginationLabel: 'Пагинация audit-лога',
 } as const;
 
-export const AUDIT_ACTION_LABEL: Record<AuditAction, string> = {
-	[AuditAction.SERVICE_CREATED]: 'Создание сервиса',
-	[AuditAction.SERVICE_UPDATED]: 'Изменение сервиса',
-	[AuditAction.SERVICE_DELETED]: 'Удаление сервиса',
-	[AuditAction.TEMPLATE_USED]: 'Запуск шаблона',
-	[AuditAction.ROLE_CHANGED]: 'Смена роли',
-	[AuditAction.TEAM_MEMBER_ADDED]: 'Добавлен участник',
-	[AuditAction.TEAM_MEMBER_REMOVED]: 'Удалён участник',
-	[AuditAction.TEAM_MEMBER_UPDATED]: 'Изменён участник',
-	[AuditAction.TEAM_CREATED]: 'Создание команды',
-	[AuditAction.TEAM_UPDATED]: 'Изменение команды',
-	[AuditAction.TEAM_DELETED]: 'Удаление команды',
-	[AuditAction.INTEGRATION_CONNECTED]: 'Подключена интеграция',
-	[AuditAction.INTEGRATION_DISCONNECTED]: 'Отключена интеграция',
-	[AuditAction.USER_CREATED]: 'Создание пользователя',
-	[AuditAction.USER_DELETED]: 'Удаление пользователя',
-	[AuditAction.USER_UPDATED]: 'Изменение пользователя',
-};
-
 export const AUDIT_ACTION_COLOR: Record<AuditAction, string> = {
+	[AuditAction.PROJECT_CREATED]: 'mint',
+	[AuditAction.PROJECT_UPDATED]: 'sky',
+	[AuditAction.PROJECT_DELETED]: 'danger',
 	[AuditAction.SERVICE_CREATED]: 'mint',
 	[AuditAction.SERVICE_UPDATED]: 'sky',
 	[AuditAction.SERVICE_DELETED]: 'danger',
@@ -60,6 +47,7 @@ export const AUDIT_ACTION_COLOR: Record<AuditAction, string> = {
 };
 
 export const TARGET_TYPE_LABEL: Record<AuditTargetType, string> = {
+	[AuditTargetType.PROJECT]: 'Проект',
 	[AuditTargetType.SERVICE]: 'Сервис',
 	[AuditTargetType.TEMPLATE]: 'Шаблон',
 	[AuditTargetType.TEAM]: 'Команда',

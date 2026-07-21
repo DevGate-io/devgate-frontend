@@ -1,4 +1,8 @@
 export enum AuditAction {
+	PROJECT_CREATED = 'project.created',
+	PROJECT_UPDATED = 'project.updated',
+	PROJECT_DELETED = 'project.deleted',
+
 	SERVICE_CREATED = 'service.created',
 	SERVICE_UPDATED = 'service.updated',
 	SERVICE_DELETED = 'service.deleted',
@@ -23,6 +27,7 @@ export enum AuditAction {
 }
 
 export enum AuditTargetType {
+	PROJECT = 'project',
 	SERVICE = 'service',
 	TEMPLATE = 'template',
 	TEAM = 'team',
