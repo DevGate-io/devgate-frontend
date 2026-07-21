@@ -23,8 +23,8 @@
 
 .bar {
 	display: flex;
-	overflow: hidden;
 	block-size: 8px;
+	overflow: hidden;
 	background-color: light-dark(
 		var(--mantine-color-gray-2),
 		var(--mantine-color-dark-6)
@@ -70,12 +70,12 @@
 	gap: 4px;
 	padding-block: 10px;
 	padding-inline: 12px;
-	border-radius: var(--mantine-radius-md);
 	background-color: light-dark(
 		var(--mantine-color-gray-0),
 		var(--mantine-color-dark-7)
 	);
 	border-inline-start: 3px solid transparent;
+	border-radius: var(--mantine-radius-md);
 }
 
 .tile[data-health="healthy"] {

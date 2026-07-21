@@ -5,4 +5,5 @@ export type ServicesFiltersType = {
 	tags?: string[];
 	health?: ServiceHealth;
 	ownerTeamId?: string;
+	projectId?: string;
 };

@@ -1,8 +1,9 @@
 import type { FC } from 'react';
 import type { ServiceType } from '@/entities/service';
 import type { TeamType } from '@/entities/team';
-import { computeHealthSummary } from '@/views/team-detail/lib/compute-health-summary';
-import { HealthSummaryPanel } from '@/views/team-detail/ui/health-summary-panel';
+import { computeHealthSummary } from '@/shared/lib/compute-health-summary';
+import { HealthSummaryPanel } from '@/shared/ui/health-summary-panel';
+import { TEAM_DETAIL_LABELS } from '@/views/team-detail/constants';
 import { MembersList } from '@/views/team-detail/ui/members-list';
 import { OwnedServicesList } from '@/views/team-detail/ui/owned-services-list';
 import { TeamHeaderSection } from '@/views/team-detail/ui/team-header-section';
@@ -22,7 +23,10 @@ export const TeamDetailView: FC<TeamDetailViewProps> = ({
 	return (
 		<div className={css.root}>
 			<TeamHeaderSection team={team} />
-			<HealthSummaryPanel summary={summary} />
+			<HealthSummaryPanel
+				summary={summary}
+				emptyLabel={TEAM_DETAIL_LABELS.healthEmpty}
+			/>
 			<div className={css.grid}>
 				<MembersList teamId={team.id} members={team.members} />
 				<OwnedServicesList services={ownedServices} />

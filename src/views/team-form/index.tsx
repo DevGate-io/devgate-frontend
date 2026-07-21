@@ -1,9 +1,9 @@
 'use client';
 
+import { FormActions } from '@/shared/ui/form-actions';
 import { PageHeader } from '@/shared/ui/page-header';
 import { TEAM_FORM_LABELS } from '@/views/team-form/constants';
 import { useCreateTeamForm } from '@/views/team-form/hooks/use-create-team-form';
-import { FormActions } from '@/views/team-form/ui/form-actions';
 import { TeamFormFields } from '@/views/team-form/ui/team-form-fields';
 import css from './index.module.css';
 

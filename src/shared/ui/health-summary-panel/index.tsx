@@ -1,37 +1,36 @@
 import type { FC } from 'react';
-import { ServiceHealth } from '@/entities/service';
+import type { HealthSummaryType } from '@/shared/lib/compute-health-summary';
 import { EmptyState } from '@/shared/ui/empty-state';
-import { SERVICE_HEALTH_LABEL } from '@/views/catalog/constants';
-import { TEAM_DETAIL_LABELS } from '@/views/team-detail/constants';
-import type { HealthSummaryType } from '@/views/team-detail/lib/compute-health-summary';
+import {
+	HEALTH_ORDER,
+	HEALTH_SUMMARY_PANEL_LABELS,
+	HEALTH_TILE_LABEL,
+} from '@/shared/ui/health-summary-panel/constants';
 import css from './index.module.css';
 
 type HealthSummaryPanelProps = {
 	summary: HealthSummaryType;
+	title?: string;
+	emptyLabel?: string;
 };
-
-const HEALTH_ORDER: ServiceHealth[] = [
-	ServiceHealth.HEALTHY,
-	ServiceHealth.DEGRADED,
-	ServiceHealth.DOWN,
-	ServiceHealth.UNKNOWN,
-];
 
 export const HealthSummaryPanel: FC<HealthSummaryPanelProps> = ({
 	summary,
+	title = HEALTH_SUMMARY_PANEL_LABELS.title,
+	emptyLabel = HEALTH_SUMMARY_PANEL_LABELS.empty,
 }) => {
 	if (summary.total === 0) {
 		return (
 			<section className={css.root}>
-				<h2 className={css.title}>{TEAM_DETAIL_LABELS.healthTitle}</h2>
-				<EmptyState variant='inline' title={TEAM_DETAIL_LABELS.healthEmpty} />
+				<h2 className={css.title}>{title}</h2>
+				<EmptyState variant='inline' title={emptyLabel} />
 			</section>
 		);
 	}
 
 	return (
 		<section className={css.root}>
-			<h2 className={css.title}>{TEAM_DETAIL_LABELS.healthTitle}</h2>
+			<h2 className={css.title}>{title}</h2>
 
 			<div className={css.bar} aria-hidden='true'>
 				{HEALTH_ORDER.map((health) => {
@@ -52,7 +51,7 @@ export const HealthSummaryPanel: FC<HealthSummaryPanelProps> = ({
 			<dl className={css.tiles}>
 				{HEALTH_ORDER.map((health) => (
 					<div key={health} className={css.tile} data-health={health}>
-						<dt className={css.tileLabel}>{SERVICE_HEALTH_LABEL[health]}</dt>
+						<dt className={css.tileLabel}>{HEALTH_TILE_LABEL[health]}</dt>
 						<dd className={css.tileValue}>{summary.counts[health]}</dd>
 					</div>
 				))}

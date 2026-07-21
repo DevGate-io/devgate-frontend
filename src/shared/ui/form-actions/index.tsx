@@ -1,6 +1,6 @@
 import { Button } from '@mantine/core';
 import type { FC } from 'react';
-import { TEAM_FORM_LABELS } from '@/views/team-form/constants';
+import { FORM_ACTIONS_LABELS } from '@/shared/ui/form-actions/constants';
 import css from './index.module.css';
 
 type FormActionsProps = {
@@ -17,7 +17,7 @@ export const FormActions: FC<FormActionsProps> = ({
 	return (
 		<div className={css.root}>
 			<Button variant='subtle' onClick={onCancel} type='button'>
-				{TEAM_FORM_LABELS.cancel}
+				{FORM_ACTIONS_LABELS.cancel}
 			</Button>
 			<Button type='submit' loading={isLoading}>
 				{submitLabel}

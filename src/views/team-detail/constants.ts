@@ -10,7 +10,6 @@ export const TEAM_DETAIL_LABELS = {
 	memberMissing: 'Пользователь не найден',
 	openService: 'Открыть сервис',
 	memberEmail: 'Email',
-	healthTitle: 'Здоровье сервисов',
 	healthEmpty: 'У команды пока нет сервисов в каталоге.',
 	addMember: 'Добавить участника',
 	addMemberTitle: 'Добавление участника',

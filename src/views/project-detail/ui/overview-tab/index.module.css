@@ -1,0 +1,39 @@
+.root {
+	padding-block: 18px;
+	padding-inline: 20px;
+	background-color: light-dark(
+		var(--mantine-color-white),
+		var(--mantine-color-dark-8)
+	);
+	border: 1px solid var(--devgate-card-border-color);
+	border-radius: var(--mantine-radius-xl);
+	box-shadow: var(--devgate-card-shadow);
+}
+
+.meta {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+	gap: 12px;
+	margin: 0;
+}
+
+.metaRow {
+	display: flex;
+	flex-direction: column;
+	gap: 2px;
+}
+
+.metaLabel {
+	font-size: 11.5px;
+	font-weight: 600;
+	color: light-dark(var(--mantine-color-gray-6), var(--mantine-color-gray-5));
+	text-transform: uppercase;
+	letter-spacing: 0.06em;
+}
+
+.metaValue {
+	margin: 0;
+	font-size: 14px;
+	font-weight: 500;
+	color: light-dark(var(--mantine-color-gray-9), var(--mantine-color-gray-1));
+}

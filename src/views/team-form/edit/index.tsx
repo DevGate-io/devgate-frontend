@@ -2,11 +2,11 @@
 
 import type { FC } from 'react';
 import type { TeamType } from '@/entities/team';
+import { FormActions } from '@/shared/ui/form-actions';
 import { PageHeader } from '@/shared/ui/page-header';
 import { TEAM_FORM_LABELS } from '@/views/team-form/constants';
 import { useUpdateTeamForm } from '@/views/team-form/hooks/use-update-team-form';
 import css from '@/views/team-form/index.module.css';
-import { FormActions } from '@/views/team-form/ui/form-actions';
 import { TeamFormFields } from '@/views/team-form/ui/team-form-fields';
 
 type EditTeamViewProps = {

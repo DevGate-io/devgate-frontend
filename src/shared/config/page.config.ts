@@ -1,6 +1,7 @@
 const CATALOG = '/catalog';
 const TEMPLATES = '/templates';
 const TEAMS = '/teams';
+const PROJECTS = '/projects';
 const ADMIN = '/admin';
 const USERS = '/users';
 
@@ -10,6 +11,7 @@ export const pageConfig = {
 	catalog: CATALOG,
 	templates: TEMPLATES,
 	teams: TEAMS,
+	projects: PROJECTS,
 	admin: ADMIN,
 	users: USERS,
 	profile: '/profile',
@@ -21,6 +23,10 @@ export const pageConfig = {
 	newTeam: `${TEAMS}/new`,
 	team: (id: string) => `${TEAMS}/${id}`,
 	teamEdit: (id: string) => `${TEAMS}/${id}/edit`,
+
+	newProject: `${PROJECTS}/new`,
+	project: (id: string) => `${PROJECTS}/${id}`,
+	projectEdit: (id: string) => `${PROJECTS}/${id}/edit`,
 
 	template: (id: string) => `${TEMPLATES}/${id}`,
 	templateRun: (id: string) => `${TEMPLATES}/${id}/run`,

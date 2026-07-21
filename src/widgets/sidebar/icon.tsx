@@ -49,6 +49,14 @@ export const SidebarIcon: FC<{ name: string }> = ({ name }) => {
 					<path d='M14.5 16.5c.7-1 2-1.5 2.5-1.5 2.5 0 4 1.6 4 3.5' />
 				</svg>
 			);
+		case 'projects':
+			return (
+				<svg {...baseProps} aria-hidden='true'>
+					<title>Проекты</title>
+					<path d='M4 7a2 2 0 0 1 2-2h3.5l2 2H18a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V7z' />
+					<path d='M4 10h16' />
+				</svg>
+			);
 		case 'admin':
 			return (
 				<svg {...baseProps} aria-hidden='true'>
@@ -75,6 +83,7 @@ export const iconForHref = (href: string): string => {
 	if (href.startsWith('/catalog')) return 'catalog';
 	if (href.startsWith('/templates')) return 'templates';
 	if (href.startsWith('/teams')) return 'teams';
+	if (href.startsWith('/projects')) return 'projects';
 	if (href.startsWith('/admin')) return 'admin';
 	if (href.startsWith('/profile')) return 'profile';
 	return 'overview';

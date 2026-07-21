@@ -18,6 +18,7 @@ export const SIDEBAR_SECTIONS: SidebarSectionType[] = [
 			{ id: 'catalog', label: 'Каталог', href: pageConfig.catalog },
 			{ id: 'templates', label: 'Шаблоны', href: pageConfig.templates },
 			{ id: 'teams', label: 'Команды', href: pageConfig.teams },
+			{ id: 'projects', label: 'Проекты', href: pageConfig.projects },
 		],
 	},
 	{

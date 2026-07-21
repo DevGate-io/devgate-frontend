@@ -7,6 +7,7 @@ export const API_URLS = {
 	services: '/services',
 	templates: '/templates',
 	teams: '/teams',
+	projects: '/projects',
 	users: '/users',
 	integrations: '/integrations',
 	auditEvents: '/audit',
