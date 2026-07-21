@@ -14,7 +14,7 @@ export const TemplateDetailView: FC<TemplateDetailViewProps> = ({
 	return (
 		<div className={css.root}>
 			<TemplateHeaderSection template={template} />
-			<ParametersTable parameters={template.parameters} />
+			<ParametersTable parameters={template.parameters ?? []} />
 		</div>
 	);
 };

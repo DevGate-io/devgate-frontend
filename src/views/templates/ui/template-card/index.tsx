@@ -59,7 +59,7 @@ export const TemplateCard: FC<TemplateCardProps> = ({ template }) => {
 				<span className={css.metaIcon}>
 					<SparklesIcon />
 				</span>
-				{TEMPLATES_LABELS.parameterCount(template.parameters.length)}
+				{TEMPLATES_LABELS.parameterCount((template.parameters ?? []).length)}
 			</div>
 		</article>
 	);

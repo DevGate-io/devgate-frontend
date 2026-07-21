@@ -1,21 +1,37 @@
 'use client';
 
-import { Button, TextInput } from '@mantine/core';
+import { Button, Select, Switch, Textarea, TextInput } from '@mantine/core';
 import type { FC } from 'react';
+import type { ProjectType } from '@/entities/project';
+import type { TeamType } from '@/entities/team';
 import type { TemplateType } from '@/entities/template';
 import { PageHeader } from '@/shared/ui/page-header';
 import { TEMPLATE_RUN_LABELS } from '@/views/template-run/constants';
 import { useTemplateRunForm } from '@/views/template-run/hooks/use-template-run-form';
-import { ParameterField } from '@/views/template-run/ui/parameter-field';
 import { TemplateSummary } from '@/views/template-run/ui/template-summary';
 import css from './index.module.css';
 
 type TemplateRunViewProps = {
 	template: TemplateType;
+	teams: TeamType[];
+	projects: ProjectType[];
 };
 
-export const TemplateRunView: FC<TemplateRunViewProps> = ({ template }) => {
+export const TemplateRunView: FC<TemplateRunViewProps> = ({
+	template,
+	teams,
+	projects,
+}) => {
 	const { form, handlers, state } = useTemplateRunForm(template);
+
+	const teamOptions = teams.map((team) => ({
+		value: team.id,
+		label: team.name,
+	}));
+	const projectOptions = projects.map((project) => ({
+		value: project.id,
+		label: project.name,
+	}));
 
 	return (
 		<div className={css.root}>
@@ -32,16 +48,29 @@ export const TemplateRunView: FC<TemplateRunViewProps> = ({ template }) => {
 			>
 				<fieldset className={css.section}>
 					<legend className={css.legend}>
-						{TEMPLATE_RUN_LABELS.parametersTitle}
+						{TEMPLATE_RUN_LABELS.repoTitle}
 					</legend>
 					<div className={css.grid}>
-						{template.parameters.map((parameter) => (
-							<ParameterField
-								key={parameter.name}
-								parameter={parameter}
-								form={form}
-							/>
-						))}
+						<TextInput
+							{...form.getInputProps('newRepoName')}
+							label={TEMPLATE_RUN_LABELS.newRepoNameLabel}
+							placeholder={TEMPLATE_RUN_LABELS.newRepoNamePlaceholder}
+							required
+						/>
+						<Switch
+							{...form.getInputProps('private', { type: 'checkbox' })}
+							label={TEMPLATE_RUN_LABELS.privateLabel}
+							color='lavender'
+						/>
+						<Textarea
+							{...form.getInputProps('description')}
+							label={TEMPLATE_RUN_LABELS.repoDescriptionLabel}
+							placeholder={TEMPLATE_RUN_LABELS.repoDescriptionPlaceholder}
+							autosize
+							minRows={2}
+							maxRows={4}
+							className={css.fullWidth}
+						/>
 					</div>
 				</fieldset>
 
@@ -50,16 +79,20 @@ export const TemplateRunView: FC<TemplateRunViewProps> = ({ template }) => {
 						{TEMPLATE_RUN_LABELS.ownershipTitle}
 					</legend>
 					<div className={css.grid}>
-						<TextInput
+						<Select
 							{...form.getInputProps('ownerTeamId')}
 							label={TEMPLATE_RUN_LABELS.ownerTeamLabel}
 							placeholder={TEMPLATE_RUN_LABELS.ownerTeamPlaceholder}
+							data={teamOptions}
+							searchable
 							required
 						/>
-						<TextInput
+						<Select
 							{...form.getInputProps('projectId')}
 							label={TEMPLATE_RUN_LABELS.projectLabel}
 							placeholder={TEMPLATE_RUN_LABELS.projectPlaceholder}
+							data={projectOptions}
+							searchable
 							required
 						/>
 					</div>

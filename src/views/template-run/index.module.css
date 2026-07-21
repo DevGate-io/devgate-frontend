@@ -42,6 +42,10 @@
 	gap: 14px;
 }
 
+.fullWidth {
+	grid-column: 1 / -1;
+}
+
 .actions {
 	display: flex;
 	gap: 8px;

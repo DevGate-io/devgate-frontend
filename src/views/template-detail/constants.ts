@@ -13,6 +13,18 @@ export const TEMPLATE_DETAIL_LABELS = {
 	requiredYes: 'да',
 	requiredNo: 'нет',
 	noDefault: '—',
+
+	editTemplate: 'Редактировать',
+	deleteTemplate: 'Удалить шаблон',
+	deleteConfirmTitle: 'Удаление шаблона',
+	deleteConfirmMessage:
+		'Вы уверены, что хотите удалить шаблон «{name}»? Это действие нельзя отменить.',
+	deleteSuccessTitle: 'Шаблон удалён',
+	deleteSuccessMessage: 'Шаблон удалён из каталога.',
+	deleteErrorTitle: 'Не удалось удалить шаблон',
+	deleteError: 'Попробуйте ещё раз.',
+	cancel: 'Отмена',
+	confirmDelete: 'Удалить',
 } as const;
 
 export const PARAMETER_KIND_LABEL: Record<string, string> = {

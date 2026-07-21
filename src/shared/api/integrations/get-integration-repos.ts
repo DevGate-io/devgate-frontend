@@ -11,6 +11,7 @@ export type IntegrationRepositoryType = {
 	description?: string;
 	defaultBranch: string;
 	updatedAt?: string;
+	isTemplate: boolean;
 };
 
 export const getIntegrationRepos = async (

@@ -1,7 +1,7 @@
-export type TemplateParameterValueType = string | boolean;
-
 export type TemplateRunFormStateType = {
-	parameters: Record<string, TemplateParameterValueType>;
+	newRepoName: string;
+	private: boolean;
+	description: string;
 	ownerTeamId: string;
 	projectId: string;
 };

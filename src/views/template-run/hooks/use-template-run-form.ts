@@ -5,43 +5,38 @@ import { notifications } from '@mantine/notifications';
 import { useRouter } from 'next/navigation';
 import { useMutation, useQueryClient } from 'react-query';
 import type { TemplateType } from '@/entities/template';
-import {
-	type CreateServiceDtoType,
-	createService,
-} from '@/shared/api/services/create-service';
 import { SERVICE_QUERY_KEYS } from '@/shared/api/services/query-keys';
+import {
+	type RunTemplateDtoType,
+	runTemplate,
+} from '@/shared/api/templates/run-template';
 import { pageConfig } from '@/shared/config/page.config';
 import { TEMPLATE_RUN_LABELS } from '@/views/template-run/constants';
-import { buildCreateServiceDtoFromTemplate } from '@/views/template-run/lib/build-create-service-dto';
 import { buildFormDefaults } from '@/views/template-run/lib/build-form-defaults';
-import { buildParameterValidators } from '@/views/template-run/lib/build-form-validators';
+import { buildRunTemplateDto } from '@/views/template-run/lib/build-run-template-dto';
+import { TEMPLATE_RUN_FORM_VALIDATORS } from '@/views/template-run/models/template-run-form.constants';
 import type { TemplateRunFormStateType } from '@/views/template-run/types';
 
 export const useTemplateRunForm = (template: TemplateType) => {
 	const router = useRouter();
 	const queryClient = useQueryClient();
 
-	const requiredString = (message: string) => (value: string) =>
-		value.trim().length > 0 ? null : message;
-
 	const form = useForm<TemplateRunFormStateType>({
 		mode: 'uncontrolled',
 		validateInputOnBlur: true,
 		validate: {
-			...buildParameterValidators(template),
-			ownerTeamId: requiredString(TEMPLATE_RUN_LABELS.ownerTeamRequiredError),
-			projectId: requiredString(TEMPLATE_RUN_LABELS.projectRequiredError),
+			newRepoName: TEMPLATE_RUN_FORM_VALIDATORS.newRepoName.check,
+			ownerTeamId: TEMPLATE_RUN_FORM_VALIDATORS.ownerTeamId.check,
+			projectId: TEMPLATE_RUN_FORM_VALIDATORS.projectId.check,
 		},
 		initialValues: buildFormDefaults(template),
 	});
 
 	const mutation = useMutation(
 		(state: TemplateRunFormStateType) =>
-			createService(
-				buildCreateServiceDtoFromTemplate(
-					template,
-					state,
-				) satisfies CreateServiceDtoType,
+			runTemplate(
+				template.id,
+				buildRunTemplateDto(state) satisfies RunTemplateDtoType,
 			),
 		{
 			onSuccess: async (created) => {

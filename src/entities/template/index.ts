@@ -39,6 +39,11 @@ export type TemplateType = {
 	slug: string;
 	description: string;
 	tags: string[];
-	parameters: TemplateParameterType[];
+	// Real backend never returns this field yet (Phase 2+ templating) —
+	// kept optional for the existing display components (ParametersTable etc).
+	parameters?: TemplateParameterType[];
+	integrationId: string;
+	templateOwner: string;
+	templateRepo: string;
 	createdAt: string;
 };

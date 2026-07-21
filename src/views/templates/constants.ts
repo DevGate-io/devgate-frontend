@@ -2,6 +2,7 @@ export const TEMPLATES_LABELS = {
 	title: 'Шаблоны',
 	description:
 		'Готовые scaffolders для типовых сервисов: CI, Dockerfile, метрики, лог-формат — из коробки.',
+	createTemplate: 'Создать шаблон',
 	emptyTitle: 'Шаблоны не найдены',
 	emptyDescription:
 		'Платформенная команда ещё не опубликовала шаблоны. Свяжитесь с DevOps, если шаблон нужен прямо сейчас.',
