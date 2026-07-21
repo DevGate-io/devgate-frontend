@@ -399,11 +399,16 @@ shared/api/
 - Тесты: компонент-тесты на форму создания и фильтры списка.
 
 ### Phase 3 — Templates / Scaffolder
-**Цель:** §6.5 спеки.
+**Цель:** §6.5 спеки. Шаблон — реальный GitHub-репозиторий, помеченный как template-репозиторий
+(GitHub template repos). Запуск шаблона генерирует **новый** репозиторий через GitHub API
+`POST /repos/{owner}/{repo}/generate` (как кнопка «Use this template» на GitHub) — не PR в
+существующий репозиторий.
 - `/templates` — список доступных по ролям/командам.
 - `/templates/[id]` — карточка с описанием параметров.
-- `/templates/[id]/run` — динамическая форма по `parameters[]`. Превью diff-а (если бэк отдаст), submit → создание PR в выбранном репо.
-- `TemplateService.run(...)` → возвращает ссылку на созданный PR.
+- `/templates/new`, `/templates/[id]/edit` — admin CRUD: name/slug/description/tags + выбор
+  подключённой SCM-интеграции и repo-picker (только репозитории с `isTemplate === true`).
+- `/templates/[id]/run` — форма: имя нового репозитория, приватность, team/project. Submit →
+  `runTemplate(...)` создаёт репозиторий на GitHub и сервис в каталоге с реальным `repoUrl`.
 
 ### Phase 4 — Teams / Projects / Admin
 - `/teams`, `/teams/[id]` — список команд, members management (если RBAC позволяет).
