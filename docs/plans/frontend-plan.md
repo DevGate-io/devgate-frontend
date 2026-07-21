@@ -407,7 +407,12 @@ shared/api/
 
 ### Phase 4 — Teams / Projects / Admin
 - `/teams`, `/teams/[id]` — список команд, members management (если RBAC позволяет).
-- `/projects`, `/projects/[id]` — связки проект↔команды↔сервисы.
+- `/projects` — список проектов, привязанных к команде (`teamId`).
+- `/projects/[id]` — карточка проекта, табы:
+  - **Overview** — метаданные, команда-владелец, привязанные сервисы (список `Service` с `projectId === project.id`).
+  - **Repositories** — репозитории привязанных сервисов, агрегированные в разрезе проекта (репозиторий остаётся атрибутом `Service`, не отдельной сущностью проекта).
+  - **Metrics** — сводные метрики/health по всем сервисам проекта (агрегация поверх Phase 5 виджетов health/SLO).
+  - **Pipelines** — realtime-статусы пайплайнов сервисов проекта (см. открытый вопрос §15.7 — WebSocket/SSE/polling).
 - `/admin/users` — список пользователей, смена ролей.
 - `/admin/integrations` — список интеграций (SCM, CI/CD, monitoring) — read-only, конфиг через бэк.
 - `/admin/audit` — viewer лога с фильтрами по дате/действию/актору, экспорт CSV.
@@ -415,7 +420,10 @@ shared/api/
 ### Phase 5 — Метрики, дашборды, нотификации
 - `/` — дашборд: «My services», «Recent events», «Health summary».
 - Виджеты health/SLO на странице сервиса.
-- Подключение notifications (Slack/Teams/Email) — раздел в `/profile/notifications`.
+- Подключение notifications (Slack/Teams/Email) — раздел в `/profile/notifications`. Зависит от
+  бэкенда: отдельный `devgate-notification-service` (см. бэклог Идей §5 и спеку §6.10) — до его
+  появления раздел UI можно завести как заглушку с сохранением префов локально/через user-service,
+  без реальной доставки.
 - AI-саммари дня (см. бэклог Идей §1) — после появления API.
 
 ### Phase 6+ — продвинутые возможности
