@@ -3,10 +3,10 @@
 import { Badge, Button, Modal } from '@mantine/core';
 import type { FC } from 'react';
 import type { IntegrationType } from '@/entities/integration';
+import { formatRelativeTime } from '@/shared/lib/format-relative-time';
 import { ContentBuilder } from '@/shared/ui/content-builder';
 import { ADMIN_INTEGRATIONS_MODAL_LABELS } from '@/views/admin-integrations/constants';
 import { useIntegrationRepos } from '@/views/admin-integrations/hooks/use-integration-repos';
-import { formatRelativeTime } from '@/views/admin-integrations/lib/format-relative-time';
 import css from './index.module.css';
 
 type IntegrationReposModalProps = {

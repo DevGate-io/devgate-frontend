@@ -15,6 +15,7 @@ export const pageConfig = {
 	admin: ADMIN,
 	users: USERS,
 	profile: '/profile',
+	profileNotifications: '/profile/notifications',
 
 	newService: `${CATALOG}/new`,
 	service: (id: string) => `${CATALOG}/${id}`,
@@ -28,7 +29,9 @@ export const pageConfig = {
 	project: (id: string) => `${PROJECTS}/${id}`,
 	projectEdit: (id: string) => `${PROJECTS}/${id}/edit`,
 
+	newTemplate: `${TEMPLATES}/new`,
 	template: (id: string) => `${TEMPLATES}/${id}`,
+	templateEdit: (id: string) => `${TEMPLATES}/${id}/edit`,
 	templateRun: (id: string) => `${TEMPLATES}/${id}/run`,
 
 	user: (id: string) => `${USERS}/${id}`,

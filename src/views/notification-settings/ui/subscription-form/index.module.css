@@ -1,0 +1,33 @@
+.root {
+	display: flex;
+	flex-direction: column;
+	gap: 16px;
+	max-inline-size: 480px;
+	padding-block: 20px;
+	padding-inline: 20px;
+	background-color: light-dark(
+		var(--mantine-color-white),
+		var(--mantine-color-dark-8)
+	);
+	border: 1px solid var(--devgate-card-border-color);
+	border-radius: var(--mantine-radius-xl);
+	box-shadow: var(--devgate-card-shadow);
+}
+
+.title {
+	font-size: 16px;
+	font-weight: 600;
+	color: light-dark(var(--mantine-color-gray-9), var(--mantine-color-gray-0));
+}
+
+.option {
+	display: flex;
+	gap: 8px;
+	align-items: center;
+	justify-content: space-between;
+	inline-size: 100%;
+}
+
+.submit {
+	align-self: flex-start;
+}

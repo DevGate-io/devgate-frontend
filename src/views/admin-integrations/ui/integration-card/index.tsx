@@ -5,6 +5,7 @@ import {
 	IntegrationStatus,
 	type IntegrationType,
 } from '@/entities/integration';
+import { formatRelativeTime } from '@/shared/lib/format-relative-time';
 import {
 	ADMIN_INTEGRATIONS_LABELS,
 	ADMIN_INTEGRATIONS_MODAL_LABELS,
@@ -12,7 +13,6 @@ import {
 	STATUS_COLOR,
 	STATUS_LABEL,
 } from '@/views/admin-integrations/constants';
-import { formatRelativeTime } from '@/views/admin-integrations/lib/format-relative-time';
 import css from './index.module.css';
 
 type IntegrationCardProps = {

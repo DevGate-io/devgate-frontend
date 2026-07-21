@@ -8,6 +8,7 @@ import { PROFILE_LABELS } from '@/views/profile/constants';
 import { LogoutButton } from '@/views/profile/ui/logout-button';
 import { AdminActions } from '@/views/profile/ui/profile-header/ui/admin-actions';
 import { MetaItem } from '@/views/profile/ui/profile-header/ui/meta-item';
+import { NotificationsLink } from '@/views/profile/ui/profile-header/ui/notifications-link';
 import css from './index.module.css';
 
 const FORMATTER = new Intl.DateTimeFormat('ru-RU', {
@@ -72,6 +73,7 @@ export const ProfileHeader: FC<ProfileHeaderProps> = ({
 			{(canManage || isCurrentUser) && (
 				<div className={css.actions}>
 					{canManage && <AdminActions user={user} />}
+					{isCurrentUser && <NotificationsLink />}
 					{isCurrentUser && <LogoutButton />}
 				</div>
 			)}

@@ -1,0 +1,27 @@
+.root {
+	display: flex;
+	flex-direction: column;
+	gap: 22px;
+	max-inline-size: 640px;
+}
+
+.section {
+	display: flex;
+	flex-direction: column;
+	gap: 12px;
+}
+
+.sectionTitle {
+	font-size: 15px;
+	font-weight: 600;
+	color: light-dark(var(--mantine-color-gray-8), var(--mantine-color-gray-2));
+}
+
+.list {
+	display: flex;
+	flex-direction: column;
+	gap: 12px;
+	padding: 0;
+	margin: 0;
+	list-style: none;
+}

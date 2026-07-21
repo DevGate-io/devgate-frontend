@@ -1,13 +1,5 @@
 export type ActivityToneType = 'lavender' | 'sky' | 'mint' | 'peach';
 
-export type NotificationItemType = {
-	id: string;
-	text: string;
-	occurredAt: string;
-	occurredAtLabel: string;
-	tone: ActivityToneType;
-};
-
 export type ActivityItemType = {
 	id: string;
 	text: string;

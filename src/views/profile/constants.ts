@@ -14,6 +14,7 @@ export const PROFILE_LABELS = {
 	myActivityEmpty: 'Активности по вашему аккаунту ещё нет.',
 	activityTitle: 'Последние действия',
 	activityEmpty: 'Активности по этому аккаунту ещё нет.',
+	notificationsLink: 'Уведомления',
 	logoutButton: 'Выйти из аккаунта',
 	logoutConfirmTitle: 'Сессия закрыта',
 	logoutConfirmMessage: 'Перенаправляем на страницу входа.',

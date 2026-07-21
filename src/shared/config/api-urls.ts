@@ -11,4 +11,6 @@ export const API_URLS = {
 	users: '/users',
 	integrations: '/integrations',
 	auditEvents: '/audit',
+	notifications: '/notifications',
+	subscriptions: '/subscriptions',
 } as const;
