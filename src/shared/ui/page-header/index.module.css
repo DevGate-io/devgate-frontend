@@ -1,7 +1,7 @@
 .root {
 	display: flex;
 	gap: 16px;
-	align-items: flex-end;
+	align-items: center;
 	justify-content: space-between;
 	margin-block-end: 4px;
 }
