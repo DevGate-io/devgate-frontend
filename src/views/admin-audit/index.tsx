@@ -48,18 +48,11 @@ export const AdminAuditView: FC<AdminAuditViewProps> = ({
 						<table className={css.table}>
 							<thead>
 								<tr>
-									<th scope='col' className={css.th}>
-										{ADMIN_AUDIT_LABELS.headerWhen}
-									</th>
-									<th scope='col' className={css.th}>
-										{ADMIN_AUDIT_LABELS.headerActor}
-									</th>
-									<th scope='col' className={css.th}>
-										{ADMIN_AUDIT_LABELS.headerAction}
-									</th>
-									<th scope='col' className={css.th}>
-										{ADMIN_AUDIT_LABELS.headerTarget}
-									</th>
+									{ADMIN_AUDIT_LABELS.headers.map((header, index) => (
+										<th key={index} scope='col' className={css.th}>
+											{header}
+										</th>
+									))}
 								</tr>
 							</thead>
 							<tbody>
