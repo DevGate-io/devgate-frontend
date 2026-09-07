@@ -76,16 +76,30 @@ export const ADMIN_INTEGRATIONS_MODAL_LABELS = {
 	create: 'Создать',
 	save: 'Сохранить',
 	delete: 'Удалить',
-	fieldName: 'Название',
-	fieldProvider: 'Провайдер',
-	fieldKind: 'Тип',
-	fieldStatus: 'Статус',
-	fieldDescription: 'Описание',
-	fieldConfigUrl: 'Ссылка на настройку',
-	fieldDocsUrl: 'Ссылка на документацию',
-	nameRequired: 'Введите название',
-	providerRequired: 'Введите провайдера',
-	descriptionRequired: 'Введите описание',
+	name: {
+		field: 'Название',
+		required: 'Введите название',
+	},
+	provider: {
+		field: 'Провайдер',
+		required: 'Введите провайдера',
+	},
+	kind: {
+		field: 'Тип',
+	},
+	status: {
+		field: 'Статус',
+	},
+	description: {
+		field: 'Описание',
+		required: 'Введите описание',
+	},
+	configUrl: {
+		field: 'Ссылка на настройку',
+	},
+	docsUrl: {
+		field: 'Ссылка на документацию',
+	},
 	createSuccessTitle: 'Интеграция создана',
 	createSuccessMessage: 'Новая интеграция добавлена в систему.',
 	updateSuccessTitle: 'Интеграция обновлена',
@@ -100,9 +114,11 @@ export const ADMIN_INTEGRATIONS_MODAL_LABELS = {
 	tokenScopeHint:
 		'Нужен Personal Access Token с правами repo (или public_repo для публичных репозиториев).',
 	createTokenLink: 'Создать токен на GitHub',
-	tokenLabel: 'GitHub-токен',
-	tokenPlaceholder: 'ghp_...',
-	tokenRequired: 'Введите токен',
+	token: {
+		label: 'GitHub-токен',
+		placeholder: 'ghp_...',
+		required: 'Введите токен',
+	},
 	connectSubmit: 'Проверить и подключить',
 	webhookTitle: 'Интеграция подключена',
 	webhookInstructions:
@@ -111,12 +127,38 @@ export const ADMIN_INTEGRATIONS_MODAL_LABELS = {
 	webhookSecretLabel: 'Secret',
 	copyLabel: 'Скопировать',
 	done: 'Готово',
-	reposTitle: 'Репозитории GitHub',
+	reposTitle: 'Репозитории',
 	reposEmptyTitle: 'Репозиториев не найдено',
-	reposEmptyDescription: 'На этом GitHub-аккаунте нет доступных репозиториев.',
+	reposEmptyDescription: 'На подключённом аккаунте нет доступных репозиториев.',
 	reposPrivateLabel: 'Приватный',
 	reposPublicLabel: 'Публичный',
 	reposDefaultBranchLabel: 'ветка по умолчанию',
 	reposUpdatedLabel: 'обновлён',
 	close: 'Закрыть',
+} as const;
+
+export const GITHUB_TOKEN_CREATE_URL =
+	'https://github.com/settings/tokens/new?scopes=repo&description=DevGate';
+
+export const PROVIDER_CONNECT_LABELS = {
+	github: {
+		title: ADMIN_INTEGRATIONS_MODAL_LABELS.connectTitle,
+		scopeHint: ADMIN_INTEGRATIONS_MODAL_LABELS.tokenScopeHint,
+		createTokenLink: ADMIN_INTEGRATIONS_MODAL_LABELS.createTokenLink,
+		tokenLabel: ADMIN_INTEGRATIONS_MODAL_LABELS.token.label,
+		tokenPlaceholder: ADMIN_INTEGRATIONS_MODAL_LABELS.token.placeholder,
+		webhookInstructions: ADMIN_INTEGRATIONS_MODAL_LABELS.webhookInstructions,
+		webhookSecretLabel: ADMIN_INTEGRATIONS_MODAL_LABELS.webhookSecretLabel,
+	},
+	gitlab: {
+		title: 'Подключить GitLab',
+		scopeHint:
+			'Нужен Personal Access Token со scopes api, read_api и read_repository.',
+		createTokenLink: 'Создать токен в GitLab',
+		tokenLabel: 'GitLab-токен',
+		tokenPlaceholder: 'glpat-...',
+		webhookInstructions:
+			'Добавьте webhook в проект или группу GitLab: Settings → Webhooks. URL — значение Payload URL, Secret Token — значение ниже. События — Push events и Merge request events.',
+		webhookSecretLabel: 'Secret Token',
+	},
 } as const;

@@ -15,7 +15,15 @@ import { useRouter } from 'next/navigation';
 import { type FC, type FormEvent, useState } from 'react';
 import type { IntegrationType } from '@/entities/integration';
 import type { ConnectIntegrationResponseType } from '@/shared/api/integrations/connect-integration';
-import { ADMIN_INTEGRATIONS_MODAL_LABELS } from '@/views/admin-integrations/constants';
+import {
+	gitlabTokenCreateUrl,
+	isGitlabProvider,
+} from '@/shared/lib/scm-provider';
+import {
+	ADMIN_INTEGRATIONS_MODAL_LABELS,
+	GITHUB_TOKEN_CREATE_URL,
+	PROVIDER_CONNECT_LABELS,
+} from '@/views/admin-integrations/constants';
 import { useConnectIntegration } from '@/views/admin-integrations/hooks/use-connect-integration';
 import css from './index.module.css';
 
@@ -48,12 +56,19 @@ export const IntegrationConnectModal: FC<IntegrationConnectModalProps> = ({
 		return null;
 	}
 
+	const isGitlab = isGitlabProvider(integration.provider);
+	const providerLabels =
+		PROVIDER_CONNECT_LABELS[isGitlab ? 'gitlab' : 'github'];
+	const tokenCreateUrl = isGitlab
+		? gitlabTokenCreateUrl(integration.provider)
+		: GITHUB_TOKEN_CREATE_URL;
+
 	const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
 		event.preventDefault();
 
 		const accessToken = token.trim();
 		if (accessToken.length === 0) {
-			setTokenError(ADMIN_INTEGRATIONS_MODAL_LABELS.tokenRequired);
+			setTokenError(ADMIN_INTEGRATIONS_MODAL_LABELS.token.required);
 			return;
 		}
 		setTokenError(null);
@@ -81,7 +96,7 @@ export const IntegrationConnectModal: FC<IntegrationConnectModalProps> = ({
 
 	const title =
 		stage === 'token'
-			? ADMIN_INTEGRATIONS_MODAL_LABELS.connectTitle
+			? providerLabels.title
 			: ADMIN_INTEGRATIONS_MODAL_LABELS.webhookTitle;
 
 	return (
@@ -96,23 +111,23 @@ export const IntegrationConnectModal: FC<IntegrationConnectModalProps> = ({
 				<form onSubmit={handleSubmit}>
 					<div className={css.fields}>
 						<Text size='sm' c='dimmed'>
-							{ADMIN_INTEGRATIONS_MODAL_LABELS.tokenScopeHint}
+							{providerLabels.scopeHint}
 						</Text>
 
 						<Anchor
-							href='https://github.com/settings/tokens/new?scopes=repo&description=DevGate'
+							href={tokenCreateUrl}
 							target='_blank'
 							rel='noopener noreferrer'
 							size='sm'
 						>
-							{ADMIN_INTEGRATIONS_MODAL_LABELS.createTokenLink}
+							{providerLabels.createTokenLink}
 						</Anchor>
 
 						<PasswordInput
 							value={token}
 							onChange={(event) => setToken(event.currentTarget.value)}
-							label={ADMIN_INTEGRATIONS_MODAL_LABELS.tokenLabel}
-							placeholder={ADMIN_INTEGRATIONS_MODAL_LABELS.tokenPlaceholder}
+							label={providerLabels.tokenLabel}
+							placeholder={providerLabels.tokenPlaceholder}
 							error={tokenError}
 							radius='md'
 							size='sm'
@@ -150,7 +165,7 @@ export const IntegrationConnectModal: FC<IntegrationConnectModalProps> = ({
 			{stage === 'webhook' && webhookData && (
 				<div className={css.webhookBody}>
 					<Text size='sm' c='dimmed'>
-						{ADMIN_INTEGRATIONS_MODAL_LABELS.webhookInstructions}
+						{providerLabels.webhookInstructions}
 					</Text>
 
 					<div className={css.copyRow}>
@@ -185,7 +200,7 @@ export const IntegrationConnectModal: FC<IntegrationConnectModalProps> = ({
 						<TextInput
 							className={css.copyField}
 							classNames={{ input: css.mono }}
-							label={ADMIN_INTEGRATIONS_MODAL_LABELS.webhookSecretLabel}
+							label={providerLabels.webhookSecretLabel}
 							value={webhookData.webhookSecret ?? ''}
 							readOnly
 							radius='md'

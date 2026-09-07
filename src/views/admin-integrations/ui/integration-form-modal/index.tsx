@@ -54,15 +54,15 @@ export const IntegrationFormModal: FC<IntegrationFormModalProps> = ({
 			name: (value) =>
 				value.trim().length > 0
 					? null
-					: ADMIN_INTEGRATIONS_MODAL_LABELS.nameRequired,
+					: ADMIN_INTEGRATIONS_MODAL_LABELS.name.required,
 			provider: (value) =>
 				value.trim().length > 0
 					? null
-					: ADMIN_INTEGRATIONS_MODAL_LABELS.providerRequired,
+					: ADMIN_INTEGRATIONS_MODAL_LABELS.provider.required,
 			description: (value) =>
 				value.trim().length > 0
 					? null
-					: ADMIN_INTEGRATIONS_MODAL_LABELS.descriptionRequired,
+					: ADMIN_INTEGRATIONS_MODAL_LABELS.description.required,
 		},
 	});
 
@@ -93,21 +93,21 @@ export const IntegrationFormModal: FC<IntegrationFormModalProps> = ({
 				<div className={css.fields}>
 					<TextInput
 						{...form.getInputProps('name')}
-						label={ADMIN_INTEGRATIONS_MODAL_LABELS.fieldName}
+						label={ADMIN_INTEGRATIONS_MODAL_LABELS.name.field}
 						radius='md'
 						size='sm'
 					/>
 
 					<TextInput
 						{...form.getInputProps('provider')}
-						label={ADMIN_INTEGRATIONS_MODAL_LABELS.fieldProvider}
+						label={ADMIN_INTEGRATIONS_MODAL_LABELS.provider.field}
 						radius='md'
 						size='sm'
 					/>
 
 					<Select
 						{...form.getInputProps('kind')}
-						label={ADMIN_INTEGRATIONS_MODAL_LABELS.fieldKind}
+						label={ADMIN_INTEGRATIONS_MODAL_LABELS.kind.field}
 						data={KIND_OPTIONS}
 						radius='md'
 						size='sm'
@@ -116,7 +116,7 @@ export const IntegrationFormModal: FC<IntegrationFormModalProps> = ({
 
 					<Select
 						{...form.getInputProps('status')}
-						label={ADMIN_INTEGRATIONS_MODAL_LABELS.fieldStatus}
+						label={ADMIN_INTEGRATIONS_MODAL_LABELS.status.field}
 						data={STATUS_OPTIONS}
 						radius='md'
 						size='sm'
@@ -125,7 +125,7 @@ export const IntegrationFormModal: FC<IntegrationFormModalProps> = ({
 
 					<Textarea
 						{...form.getInputProps('description')}
-						label={ADMIN_INTEGRATIONS_MODAL_LABELS.fieldDescription}
+						label={ADMIN_INTEGRATIONS_MODAL_LABELS.description.field}
 						minRows={2}
 						radius='md'
 						size='sm'
@@ -133,14 +133,14 @@ export const IntegrationFormModal: FC<IntegrationFormModalProps> = ({
 
 					<TextInput
 						{...form.getInputProps('configUrl')}
-						label={ADMIN_INTEGRATIONS_MODAL_LABELS.fieldConfigUrl}
+						label={ADMIN_INTEGRATIONS_MODAL_LABELS.configUrl.field}
 						radius='md'
 						size='sm'
 					/>
 
 					<TextInput
 						{...form.getInputProps('docsUrl')}
-						label={ADMIN_INTEGRATIONS_MODAL_LABELS.fieldDocsUrl}
+						label={ADMIN_INTEGRATIONS_MODAL_LABELS.docsUrl.field}
 						radius='md'
 						size='sm'
 					/>

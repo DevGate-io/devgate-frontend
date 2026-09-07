@@ -6,6 +6,7 @@ import {
 	type IntegrationType,
 } from '@/entities/integration';
 import { formatRelativeTime } from '@/shared/lib/format-relative-time';
+import { isGithubProvider, isGitlabProvider } from '@/shared/lib/scm-provider';
 import {
 	ADMIN_INTEGRATIONS_LABELS,
 	ADMIN_INTEGRATIONS_MODAL_LABELS,
@@ -30,7 +31,9 @@ export const IntegrationCard: FC<IntegrationCardProps> = ({
 	onConnect,
 	onShowRepos,
 }) => {
-	const isGithub = integration.provider.toLowerCase() === 'github.com';
+	const supportsTokenConnect =
+		isGithubProvider(integration.provider) ||
+		isGitlabProvider(integration.provider);
 	return (
 		<article className={css.root}>
 			<header className={css.head}>
@@ -105,7 +108,7 @@ export const IntegrationCard: FC<IntegrationCardProps> = ({
 				</nav>
 
 				<div className={css.manageActions}>
-					{isGithub && (
+					{supportsTokenConnect && (
 						<Button
 							variant='light'
 							size='compact-sm'
@@ -115,15 +118,16 @@ export const IntegrationCard: FC<IntegrationCardProps> = ({
 						</Button>
 					)}
 
-					{isGithub && integration.status === IntegrationStatus.CONNECTED && (
-						<Button
-							variant='light'
-							size='compact-sm'
-							onClick={() => onShowRepos(integration)}
-						>
-							{ADMIN_INTEGRATIONS_LABELS.reposButton}
-						</Button>
-					)}
+					{supportsTokenConnect &&
+						integration.status === IntegrationStatus.CONNECTED && (
+							<Button
+								variant='light'
+								size='compact-sm'
+								onClick={() => onShowRepos(integration)}
+							>
+								{ADMIN_INTEGRATIONS_LABELS.reposButton}
+							</Button>
+						)}
 
 					<ActionIcon
 						variant='subtle'
