@@ -1,5 +1,5 @@
 import { notFound } from 'next/navigation';
-import { getTeamById } from '@/shared/api/teams/get-team-by-id';
+import { getTeamById } from '@/shared/api/teams/get-team-by-id.server';
 import { EditTeamView } from '@/views/team-form/edit';
 
 type EditTeamPageProps = {

@@ -1,6 +1,6 @@
 import { AuditAction } from '@/entities/audit-event';
-import { getAuditEvents } from '@/shared/api/audit/get-audit-events';
-import { getUsers } from '@/shared/api/users/get-users';
+import { getAuditEvents } from '@/shared/api/audit/get-audit-events.server';
+import { getUsers } from '@/shared/api/users/get-users.server';
 import { AdminAuditView } from '@/views/admin-audit';
 import { ADMIN_AUDIT_PAGE_SIZE } from '@/views/admin-audit/constants';
 

@@ -1,11 +1,11 @@
 import { notFound } from 'next/navigation';
 import { AuditTargetType } from '@/entities/audit-event';
-import { getAuditEvents } from '@/shared/api/audit/get-audit-events';
-import { getProjects } from '@/shared/api/projects/get-projects';
-import { getServiceById } from '@/shared/api/services/get-service-by-id';
-import { getServices } from '@/shared/api/services/get-services';
-import { getTeams } from '@/shared/api/teams/get-teams';
-import { getUsers } from '@/shared/api/users/get-users';
+import { getAuditEvents } from '@/shared/api/audit/get-audit-events.server';
+import { getProjects } from '@/shared/api/projects/get-projects.server';
+import { getServiceById } from '@/shared/api/services/get-service-by-id.server';
+import { getServices } from '@/shared/api/services/get-services.server';
+import { getTeams } from '@/shared/api/teams/get-teams.server';
+import { getUsers } from '@/shared/api/users/get-users.server';
 import { ServiceDetailView } from '@/views/service-detail';
 import { computeServiceGraph } from '@/views/service-detail/lib/compute-service-graph';
 

@@ -1,5 +1,5 @@
 import { IntegrationKind } from '@/entities/integration';
-import { getIntegrations } from '@/shared/api/integrations/get-integrations';
+import { getIntegrations } from '@/shared/api/integrations/get-integrations.server';
 import { CreateTemplateView } from '@/views/template-form';
 
 const TemplatesNewPage = async () => {

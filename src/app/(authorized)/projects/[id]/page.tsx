@@ -1,7 +1,7 @@
 import { notFound } from 'next/navigation';
-import { getProjectById } from '@/shared/api/projects/get-project-by-id';
-import { getServices } from '@/shared/api/services/get-services';
-import { getTeams } from '@/shared/api/teams/get-teams';
+import { getProjectById } from '@/shared/api/projects/get-project-by-id.server';
+import { getServices } from '@/shared/api/services/get-services.server';
+import { getTeams } from '@/shared/api/teams/get-teams.server';
 import { ProjectDetailView } from '@/views/project-detail';
 
 type ProjectDetailPageProps = {

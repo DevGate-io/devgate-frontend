@@ -1,4 +1,4 @@
-import { getUsers } from '@/shared/api/users/get-users';
+import { getUsers } from '@/shared/api/users/get-users.server';
 import { AdminUsersView } from '@/views/admin-users';
 
 type AdminUsersPageProps = {

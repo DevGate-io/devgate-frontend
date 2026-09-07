@@ -1,5 +1,5 @@
-import { getServices } from '@/shared/api/services/get-services';
-import { getTeams } from '@/shared/api/teams/get-teams';
+import { getServices } from '@/shared/api/services/get-services.server';
+import { getTeams } from '@/shared/api/teams/get-teams.server';
 import { TeamsView } from '@/views/teams';
 
 type TeamsSearchParamsType = {

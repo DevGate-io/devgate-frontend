@@ -1,6 +1,6 @@
 import { notFound } from 'next/navigation';
-import { getProjectById } from '@/shared/api/projects/get-project-by-id';
-import { getTeams } from '@/shared/api/teams/get-teams';
+import { getProjectById } from '@/shared/api/projects/get-project-by-id.server';
+import { getTeams } from '@/shared/api/teams/get-teams.server';
 import { EditProjectView } from '@/views/project-form/edit';
 
 type EditProjectPageProps = {

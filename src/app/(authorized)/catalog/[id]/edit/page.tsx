@@ -1,7 +1,7 @@
 import { notFound } from 'next/navigation';
-import { getProjects } from '@/shared/api/projects/get-projects';
-import { getServiceById } from '@/shared/api/services/get-service-by-id';
-import { getTeams } from '@/shared/api/teams/get-teams';
+import { getProjects } from '@/shared/api/projects/get-projects.server';
+import { getServiceById } from '@/shared/api/services/get-service-by-id.server';
+import { getTeams } from '@/shared/api/teams/get-teams.server';
 import { EditServiceView } from '@/views/service-form/edit';
 
 type EditServicePageProps = {

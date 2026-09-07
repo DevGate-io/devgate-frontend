@@ -1,5 +1,5 @@
 import { notFound } from 'next/navigation';
-import { getTemplateById } from '@/shared/api/templates/get-template-by-id';
+import { getTemplateById } from '@/shared/api/templates/get-template-by-id.server';
 import { TemplateDetailView } from '@/views/template-detail';
 
 type TemplateDetailPageProps = {

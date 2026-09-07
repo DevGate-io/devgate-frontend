@@ -1,7 +1,7 @@
 import { notFound } from 'next/navigation';
-import { getProjects } from '@/shared/api/projects/get-projects';
-import { getTeams } from '@/shared/api/teams/get-teams';
-import { getTemplateById } from '@/shared/api/templates/get-template-by-id';
+import { getProjects } from '@/shared/api/projects/get-projects.server';
+import { getTeams } from '@/shared/api/teams/get-teams.server';
+import { getTemplateById } from '@/shared/api/templates/get-template-by-id.server';
 import { TemplateRunView } from '@/views/template-run';
 
 type TemplateRunPageProps = {

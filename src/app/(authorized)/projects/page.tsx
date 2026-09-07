@@ -1,6 +1,6 @@
-import { getProjects } from '@/shared/api/projects/get-projects';
-import { getServices } from '@/shared/api/services/get-services';
-import { getTeams } from '@/shared/api/teams/get-teams';
+import { getProjects } from '@/shared/api/projects/get-projects.server';
+import { getServices } from '@/shared/api/services/get-services.server';
+import { getTeams } from '@/shared/api/teams/get-teams.server';
 import { ProjectsView } from '@/views/projects';
 
 type ProjectsSearchParamsType = {

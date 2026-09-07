@@ -1,7 +1,7 @@
 import { notFound } from 'next/navigation';
 import { IntegrationKind } from '@/entities/integration';
-import { getIntegrations } from '@/shared/api/integrations/get-integrations';
-import { getTemplateById } from '@/shared/api/templates/get-template-by-id';
+import { getIntegrations } from '@/shared/api/integrations/get-integrations.server';
+import { getTemplateById } from '@/shared/api/templates/get-template-by-id.server';
 import { EditTemplateView } from '@/views/template-form/edit';
 
 type TemplateEditPageProps = {

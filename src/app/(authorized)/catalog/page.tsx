@@ -1,5 +1,5 @@
-import { getServiceTags } from '@/shared/api/services/get-service-tags';
-import { getServices } from '@/shared/api/services/get-services';
+import { getServiceTags } from '@/shared/api/services/get-service-tags.server';
+import { getServices } from '@/shared/api/services/get-services.server';
 import { parseHealthFilter } from '@/shared/api/services/lib/parse-health-filter';
 import { CatalogView } from '@/views/catalog';
 

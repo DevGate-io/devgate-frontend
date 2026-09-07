@@ -1,6 +1,6 @@
 import { notFound } from 'next/navigation';
-import { getServices } from '@/shared/api/services/get-services';
-import { getTeamById } from '@/shared/api/teams/get-team-by-id';
+import { getServices } from '@/shared/api/services/get-services.server';
+import { getTeamById } from '@/shared/api/teams/get-team-by-id.server';
 import { TeamDetailView } from '@/views/team-detail';
 
 type TeamDetailPageProps = {

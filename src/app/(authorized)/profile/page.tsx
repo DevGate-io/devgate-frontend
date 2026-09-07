@@ -1,6 +1,6 @@
 import { redirect } from 'next/navigation';
 import type { User } from '@/entities/user';
-import { getCurrentUser } from '@/shared/api/auth/get-current-user';
+import { getCurrentUser } from '@/shared/api/auth/get-current-user.server';
 import { pageConfig } from '@/shared/config/page.config';
 import { ProfileView } from '@/views/profile';
 import { loadUserProfileData } from '@/views/profile/lib/load-user-profile-data';
