@@ -1,5 +1,3 @@
-'use server';
-
 import type { TemplateType } from '@/entities/template';
 import { apiClient } from '@/shared/api/client';
 import type { TemplatesFiltersType } from '@/shared/api/templates/types';

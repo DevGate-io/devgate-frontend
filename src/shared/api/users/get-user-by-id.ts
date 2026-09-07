@@ -1,5 +1,3 @@
-'use server';
-
 import { isAxiosError } from 'axios';
 import type { TeamMemberUserType } from '@/entities/user';
 import { apiClient } from '@/shared/api/client';

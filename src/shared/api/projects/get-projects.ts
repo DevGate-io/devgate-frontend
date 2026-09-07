@@ -1,5 +1,3 @@
-'use server';
-
 import type { ProjectType } from '@/entities/project';
 import { apiClient } from '@/shared/api/client';
 import type { ProjectsFiltersType } from '@/shared/api/projects/types';

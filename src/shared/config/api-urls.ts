@@ -1,5 +1,6 @@
 export const API_URLS = {
 	login: '/auth/login',
+	needRegister: '/auth/need-register',
 	register: '/auth/register',
 	refresh: '/auth/refresh',
 	logout: '/auth/logout',

@@ -1,13 +1,9 @@
 import axios from 'axios';
-import {
-	onRequestSuccess,
-	onResponseError,
-} from '@/shared/api/interceptors/server';
+import { onResponseError } from '@/shared/api/interceptors/browser';
 
 export const apiClient = axios.create({
-	baseURL: process.env.NEXT_PUBLIC_API_URL,
+	baseURL: '/api',
 	withCredentials: true,
 });
 
-apiClient.interceptors.request.use(onRequestSuccess);
 apiClient.interceptors.response.use(undefined, onResponseError);

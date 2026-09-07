@@ -1,5 +1,3 @@
-'use server';
-
 import type { ServiceType } from '@/entities/service';
 import { apiClient } from '@/shared/api/client';
 import type { ServicesFiltersType } from '@/shared/api/services/types';

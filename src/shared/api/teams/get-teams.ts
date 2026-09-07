@@ -1,5 +1,3 @@
-'use server';
-
 import type { TeamType } from '@/entities/team';
 import { apiClient } from '@/shared/api/client';
 import { API_URLS } from '@/shared/config/api-urls';

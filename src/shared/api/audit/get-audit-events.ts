@@ -1,5 +1,3 @@
-'use server';
-
 import type { AuditAction, AuditEventType } from '@/entities/audit-event';
 import { apiClient } from '@/shared/api/client';
 import { API_URLS } from '@/shared/config/api-urls';
@@ -11,19 +9,19 @@ export type AuditFiltersType = {
 	to?: string;
 };
 
-const matchesAction = (
+export const matchesAction = (
 	event: AuditEventType,
 	actions: AuditAction[] | undefined,
 ): boolean =>
 	!actions || actions.length === 0 || actions.includes(event.action);
 
-const matchesActor = (
+export const matchesActor = (
 	event: AuditEventType,
 	actorIds: string[] | undefined,
 ): boolean =>
 	!actorIds || actorIds.length === 0 || actorIds.includes(event.actorId);
 
-const matchesDateRange = (
+export const matchesDateRange = (
 	event: AuditEventType,
 	from: string | undefined,
 	to: string | undefined,

@@ -1,7 +1,7 @@
 'use client';
 
 import { useTransition } from 'react';
-import { logout } from '@/shared/api/auth/actions';
+import { logout } from '@/shared/api/auth/logout';
 
 export const useLogout = () => {
 	const [isPending, startTransition] = useTransition();

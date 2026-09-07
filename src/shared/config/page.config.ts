@@ -8,6 +8,7 @@ const USERS = '/users';
 export const pageConfig = {
 	base: '/',
 	auth: '/auth',
+	register: '/register',
 	catalog: CATALOG,
 	templates: TEMPLATES,
 	teams: TEAMS,

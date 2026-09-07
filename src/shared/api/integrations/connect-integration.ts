@@ -1,5 +1,3 @@
-'use server';
-
 import type { IntegrationType } from '@/entities/integration';
 import { apiClient } from '@/shared/api/client';
 import { API_URLS } from '@/shared/config/api-urls';

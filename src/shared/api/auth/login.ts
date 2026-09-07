@@ -1,5 +1,3 @@
-'use server';
-
 import type { AuthDto, AuthenticatedResponse } from '@/shared/api/auth/types';
 import { apiClient } from '@/shared/api/client';
 import { API_URLS } from '@/shared/config/api-urls';

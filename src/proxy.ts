@@ -1,5 +1,6 @@
 import { type NextRequest, NextResponse } from 'next/server';
 import { fetchRefreshedTokens } from '@/shared/api/auth/fetch-refreshed-tokens';
+import { isNeedRegister } from '@/shared/api/auth/is-need-register';
 import type { AccessTokenResponse } from '@/shared/api/auth/types';
 import { pageConfig } from '@/shared/config/page.config';
 import { ACCESS_TOKEN_KEY, REFRESH_TOKEN_KEY } from '@/shared/constants';
@@ -79,6 +80,10 @@ export const proxy = async (request: NextRequest) => {
 	}
 
 	if (isProtected(path) && !isAuthorized) {
+		const needRegister = await isNeedRegister();
+
+		// const url = needRegister ? pageConfig.register : pageConfig.admin
+
 		return withAuthCookies(
 			NextResponse.redirect(new URL(pageConfig.auth, request.nextUrl)),
 			refreshedTokens,

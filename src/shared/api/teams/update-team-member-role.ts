@@ -1,10 +1,6 @@
-'use server';
-
-import { revalidatePath } from 'next/cache';
 import type { TeamMemberType, TeamRole } from '@/entities/team';
 import { apiClient } from '@/shared/api/client';
 import { API_URLS } from '@/shared/config/api-urls';
-import { pageConfig } from '@/shared/config/page.config';
 
 export type UpdateTeamMemberRoleDtoType = {
 	role: TeamRole;
@@ -19,6 +15,5 @@ export const updateTeamMemberRole = async (
 		`${API_URLS.teams}/${teamId}/members/${memberId}/role`,
 		dto,
 	);
-	revalidatePath(pageConfig.team(teamId));
 	return response.data;
 };
