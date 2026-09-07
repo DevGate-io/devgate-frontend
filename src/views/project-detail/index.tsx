@@ -5,8 +5,8 @@ import type { FC } from 'react';
 import type { ProjectType } from '@/entities/project';
 import type { ServiceType } from '@/entities/service';
 import type { TeamType } from '@/entities/team';
+import { ProjectPipelines } from '@/features/project-pipelines';
 import { computeHealthSummary } from '@/shared/lib/compute-health-summary';
-import { EmptyState } from '@/shared/ui/empty-state';
 import { HealthSummaryPanel } from '@/shared/ui/health-summary-panel';
 import {
 	PROJECT_DETAIL_LABELS,
@@ -70,10 +70,7 @@ export const ProjectDetailView: FC<ProjectDetailViewProps> = ({
 				</Tabs.Panel>
 
 				<Tabs.Panel value={PROJECT_DETAIL_TABS.pipelines} pt='md'>
-					<EmptyState
-						title={PROJECT_DETAIL_LABELS.pipelinesTitle}
-						description={PROJECT_DETAIL_LABELS.pipelinesEmpty}
-					/>
+					<ProjectPipelines services={services} />
 				</Tabs.Panel>
 			</Tabs>
 		</div>

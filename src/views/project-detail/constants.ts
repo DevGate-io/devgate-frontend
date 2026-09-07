@@ -26,10 +26,6 @@ export const PROJECT_DETAIL_LABELS = {
 	openRepo: 'Репозиторий',
 
 	metricsEmpty: 'У проекта пока нет сервисов в каталоге.',
-
-	pipelinesTitle: 'Пайплайны',
-	pipelinesEmpty:
-		'Realtime-данные по пайплайнам ещё не подключены. Раздел появится, когда источник данных будет выбран.',
 } as const;
 
 export const PROJECT_DETAIL_TABS = {

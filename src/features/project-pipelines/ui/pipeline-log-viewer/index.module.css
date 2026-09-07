@@ -1,0 +1,105 @@
+.root {
+	display: flex;
+	flex-direction: column;
+	gap: 12px;
+	min-inline-size: 0;
+	padding-block: 16px;
+	padding-inline: 16px;
+	background-color: light-dark(
+		var(--mantine-color-white),
+		var(--mantine-color-dark-8)
+	);
+	border: 1px solid var(--devgate-card-border-color);
+	border-radius: var(--mantine-radius-lg);
+	box-shadow: var(--devgate-card-shadow);
+}
+
+.header {
+	display: flex;
+	gap: 12px;
+	align-items: center;
+	justify-content: space-between;
+}
+
+.headerGroup {
+	display: flex;
+	gap: 10px;
+	align-items: center;
+}
+
+.title {
+	margin: 0;
+	font-size: 14px;
+	font-weight: 600;
+}
+
+.lineCount {
+	font-size: 12px;
+	color: light-dark(var(--mantine-color-gray-6), var(--mantine-color-gray-5));
+}
+
+.log {
+	max-block-size: 480px;
+	padding-block: 14px;
+	padding-inline: 16px;
+	margin: 0;
+	overflow: auto;
+	overscroll-behavior: contain;
+	font-family: var(--mantine-font-family-monospace);
+	font-size: 12.5px;
+	line-height: 1.55;
+	color: light-dark(var(--mantine-color-gray-1), var(--mantine-color-gray-3));
+	word-break: break-word;
+	white-space: pre-wrap;
+	background-color: light-dark(
+		var(--mantine-color-gray-9),
+		var(--mantine-color-dark-9)
+	);
+	border-radius: var(--mantine-radius-md);
+}
+
+.loading {
+	padding-block: 24px;
+	margin: 0;
+	font-size: 13px;
+	color: light-dark(var(--mantine-color-gray-6), var(--mantine-color-gray-5));
+	text-align: center;
+}
+
+.empty {
+	padding-block: 24px;
+	margin: 0;
+	font-size: 13px;
+	color: light-dark(var(--mantine-color-gray-6), var(--mantine-color-gray-5));
+	text-align: center;
+}
+
+.footer {
+	display: flex;
+	gap: 8px;
+	align-items: center;
+	font-size: 12.5px;
+	color: light-dark(var(--mantine-color-gray-6), var(--mantine-color-gray-5));
+}
+
+.footerDot {
+	inline-size: 7px;
+	block-size: 7px;
+	background-color: var(--mantine-color-lavender-5);
+	border-radius: 50%;
+	animation: pulse 1.2s ease-in-out infinite;
+}
+
+.footerError {
+	font-size: 12.5px;
+	color: light-dark(
+		var(--mantine-color-danger-7),
+		var(--mantine-color-danger-4)
+	);
+}
+
+@keyframes pulse {
+	50% {
+		opacity: 0.4;
+	}
+}

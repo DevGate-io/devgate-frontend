@@ -1,0 +1,148 @@
+.root {
+	display: flex;
+	flex-direction: column;
+	gap: 12px;
+	min-inline-size: 0;
+	padding-block: 16px;
+	padding-inline: 16px;
+	background-color: light-dark(
+		var(--mantine-color-white),
+		var(--mantine-color-dark-8)
+	);
+	border: 1px solid var(--devgate-card-border-color);
+	border-radius: var(--mantine-radius-lg);
+	box-shadow: var(--devgate-card-shadow);
+}
+
+.title {
+	margin: 0;
+	font-size: 14px;
+	font-weight: 600;
+}
+
+.empty {
+	margin: 0;
+	font-size: 13px;
+	color: light-dark(var(--mantine-color-gray-6), var(--mantine-color-gray-5));
+}
+
+.jobs {
+	display: flex;
+	flex-direction: column;
+	gap: 12px;
+	padding: 0;
+	margin: 0;
+	list-style: none;
+}
+
+.job {
+	display: flex;
+	flex-direction: column;
+	gap: 6px;
+}
+
+.jobButton {
+	display: flex;
+	gap: 8px;
+	align-items: center;
+	justify-content: space-between;
+	padding-block: 8px;
+	padding-inline: 10px;
+	text-align: start;
+	cursor: pointer;
+	background-color: transparent;
+	border: 1px solid transparent;
+	border-radius: var(--mantine-radius-md);
+
+	&:hover {
+		background-color: light-dark(
+			var(--mantine-color-gray-0),
+			var(--mantine-color-dark-7)
+		);
+	}
+}
+
+.jobButtonActive {
+	background-color: light-dark(
+		var(--mantine-color-lavender-0),
+		var(--mantine-color-dark-6)
+	);
+	border-color: light-dark(
+		var(--mantine-color-lavender-3),
+		var(--mantine-color-lavender-8)
+	);
+
+	&:hover {
+		background-color: light-dark(
+			var(--mantine-color-lavender-1),
+			var(--mantine-color-dark-6)
+		);
+	}
+}
+
+.jobName {
+	font-size: 13px;
+	font-weight: 500;
+}
+
+.steps {
+	display: flex;
+	flex-direction: column;
+	gap: 4px;
+	padding-block-start: 4px;
+	padding-block-end: 2px;
+	padding-inline: 12px;
+	margin: 0;
+	margin-inline-start: 10px;
+	list-style: none;
+	border-inline-start: 1px solid
+		light-dark(var(--mantine-color-gray-3), var(--mantine-color-dark-5));
+}
+
+.step {
+	display: flex;
+	gap: 8px;
+	align-items: center;
+}
+
+.stepDot {
+	flex-shrink: 0;
+	inline-size: 7px;
+	block-size: 7px;
+	background-color: light-dark(
+		var(--mantine-color-gray-4),
+		var(--mantine-color-dark-4)
+	);
+	border-radius: 50%;
+}
+
+.toneSuccess {
+	background-color: var(--mantine-color-mint-5);
+}
+
+.toneFailure {
+	background-color: var(--mantine-color-danger-5);
+}
+
+.toneProgress {
+	background-color: var(--mantine-color-lavender-5);
+	animation: pulse 1.2s ease-in-out infinite;
+}
+
+.toneIdle {
+	background-color: light-dark(
+		var(--mantine-color-gray-4),
+		var(--mantine-color-dark-4)
+	);
+}
+
+.stepName {
+	font-size: 12.5px;
+	color: light-dark(var(--mantine-color-gray-7), var(--mantine-color-gray-4));
+}
+
+@keyframes pulse {
+	50% {
+		opacity: 0.4;
+	}
+}
