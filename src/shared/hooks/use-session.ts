@@ -40,12 +40,12 @@ export const useSession = () => {
 		if (wasAuthenticated.current && !query.isLoading) {
 			if (!hasTriedRefetch.current) {
 				hasTriedRefetch.current = true;
-				query.refetch();
+				void query.refetch();
 			} else {
 				window.location.href = pageConfig.auth;
 			}
 		}
-	}, [query.data, query.isLoading]);
+	}, [query]);
 
 	return query;
 };
