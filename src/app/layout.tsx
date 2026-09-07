@@ -6,12 +6,13 @@ import '@/shared/styles/global.css';
 import { ColorSchemeScript, mantineHtmlProps } from '@mantine/core';
 import type { Metadata } from 'next';
 import { AppProviders } from '@/shared/config/app-providers';
-import { Favicons } from '@/shared/config/favicons';
 import { InterFont } from '@/shared/config/fonts';
 import { readColorScheme } from '@/shared/lib/color-scheme';
+import {FAVICONS_CONFIG} from "@/shared/config/favicons/constants";
 
 export const metadata: Metadata = {
 	title: 'DevGate',
+	icons: FAVICONS_CONFIG
 };
 
 const RootLayout = async ({ children }: Readonly<PropsWithChildren>) => {
@@ -24,8 +25,10 @@ const RootLayout = async ({ children }: Readonly<PropsWithChildren>) => {
 			data-mantine-color-scheme={colorScheme}
 		>
 			<head>
-				<Favicons />
-				<ColorSchemeScript defaultColorScheme={colorScheme} />
+				<ColorSchemeScript
+					defaultColorScheme={colorScheme}
+					suppressHydrationWarning
+				/>
 			</head>
 
 			<body className={InterFont.className}>
