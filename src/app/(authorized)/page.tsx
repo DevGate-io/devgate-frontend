@@ -1,6 +1,6 @@
-import { getAuditEvents } from '@/shared/api/audit/get-audit-events';
-import { getServices } from '@/shared/api/services/get-services';
-import { getTeams } from '@/shared/api/teams/get-teams';
+import { getAuditEvents } from '@/shared/api/audit/get-audit-events.server';
+import { getServices } from '@/shared/api/services/get-services.server';
+import { getTeams } from '@/shared/api/teams/get-teams.server';
 import { HomeView } from '@/views/home';
 
 const HomePage = async () => {
