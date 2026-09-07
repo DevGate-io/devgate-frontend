@@ -32,6 +32,7 @@ export const CatalogView: FC<CatalogViewProps> = ({
 				emptyState={{
 					title: CATALOG_LABELS.emptyTitle,
 					description: CATALOG_LABELS.emptyDescription,
+					actions: <CreateServiceButton />,
 				}}
 			>
 				{(items) => (
