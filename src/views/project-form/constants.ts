@@ -3,15 +3,23 @@ export const PROJECT_FORM_LABELS = {
 	description:
 		'Зарегистрируйте новый проект в DevGate. Сервисы можно добавить позже.',
 
-	nameLabel: 'Название проекта',
-	namePlaceholder: 'Payments',
-	slugLabel: 'Слаг',
-	slugPlaceholder: 'proj-payments',
-	slugDescription: 'Только латинские буквы в нижнем регистре, цифры и дефис.',
-	descriptionLabel: 'Описание',
-	descriptionPlaceholder: 'Чем занимается проект',
-	teamLabel: 'Команда-владелец',
-	teamPlaceholder: 'Выберите команду',
+	name: {
+		label: 'Название проекта',
+		placeholder: 'Payments',
+	},
+	slug: {
+		label: 'Слаг',
+		placeholder: 'proj-payments',
+		description: 'Только латинские буквы в нижнем регистре, цифры и дефис.',
+	},
+	descriptionField: {
+		label: 'Описание',
+		placeholder: 'Чем занимается проект',
+	},
+	team: {
+		label: 'Команда-владелец',
+		placeholder: 'Выберите команду',
+	},
 
 	cancel: 'Отмена',
 	submit: 'Создать проект',

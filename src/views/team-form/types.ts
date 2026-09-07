@@ -1,5 +1,3 @@
-export type TeamFormStateType = {
-	name: string;
-	slug: string;
-	description: string;
-};
+import type { BaseFormFieldsType } from '@/shared/types/form';
+
+export type TeamFormStateType = BaseFormFieldsType;

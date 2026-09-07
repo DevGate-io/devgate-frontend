@@ -28,16 +28,16 @@ export const SubscriptionForm: FC = () => {
 				{...form.getInputProps('channel')}
 				value={channel}
 				onChange={handlers.handleChannelChange}
-				label={NOTIFICATION_SETTINGS_LABELS.channelLabel}
-				placeholder={NOTIFICATION_SETTINGS_LABELS.channelPlaceholder}
-				description={NOTIFICATION_SETTINGS_LABELS.channelComingSoonDescription}
+				label={NOTIFICATION_SETTINGS_LABELS.channel.label}
+				placeholder={NOTIFICATION_SETTINGS_LABELS.channel.placeholder}
+				description={NOTIFICATION_SETTINGS_LABELS.channel.comingSoonDescription}
 				data={CHANNEL_OPTIONS}
 				renderOption={({ option }) => (
 					<span className={css.option}>
 						<span>{option.label}</span>
 						{option.disabled && (
 							<Badge variant='light' color='gray' size='xs' radius='sm'>
-								{NOTIFICATION_SETTINGS_LABELS.channelComingSoon}
+								{NOTIFICATION_SETTINGS_LABELS.channel.comingSoon}
 							</Badge>
 						)}
 					</span>
@@ -48,8 +48,8 @@ export const SubscriptionForm: FC = () => {
 
 			<MultiSelect
 				{...form.getInputProps('actionTypes')}
-				label={NOTIFICATION_SETTINGS_LABELS.actionTypesLabel}
-				placeholder={NOTIFICATION_SETTINGS_LABELS.actionTypesPlaceholder}
+				label={NOTIFICATION_SETTINGS_LABELS.actionTypes.label}
+				placeholder={NOTIFICATION_SETTINGS_LABELS.actionTypes.placeholder}
 				data={ACTION_TYPE_OPTIONS}
 				searchable
 				clearable
@@ -59,15 +59,15 @@ export const SubscriptionForm: FC = () => {
 				<>
 					<TextInput
 						{...form.getInputProps('webhookUrl')}
-						label={NOTIFICATION_SETTINGS_LABELS.webhookUrlLabel}
-						placeholder={NOTIFICATION_SETTINGS_LABELS.webhookUrlPlaceholder}
+						label={NOTIFICATION_SETTINGS_LABELS.webhook.urlLabel}
+						placeholder={NOTIFICATION_SETTINGS_LABELS.webhook.urlPlaceholder}
 						type='url'
 						required
 					/>
 					<TextInput
 						{...form.getInputProps('webhookSecret')}
-						label={NOTIFICATION_SETTINGS_LABELS.webhookSecretLabel}
-						placeholder={NOTIFICATION_SETTINGS_LABELS.webhookSecretPlaceholder}
+						label={NOTIFICATION_SETTINGS_LABELS.webhook.secretLabel}
+						placeholder={NOTIFICATION_SETTINGS_LABELS.webhook.secretPlaceholder}
 					/>
 				</>
 			)}
@@ -75,9 +75,9 @@ export const SubscriptionForm: FC = () => {
 			{channel === NotificationChannel.TELEGRAM && (
 				<TextInput
 					{...form.getInputProps('telegramChatId')}
-					label={NOTIFICATION_SETTINGS_LABELS.telegramChatIdLabel}
-					placeholder={NOTIFICATION_SETTINGS_LABELS.telegramChatIdPlaceholder}
-					description={NOTIFICATION_SETTINGS_LABELS.telegramChatIdDescription}
+					label={NOTIFICATION_SETTINGS_LABELS.telegram.chatIdLabel}
+					placeholder={NOTIFICATION_SETTINGS_LABELS.telegram.chatIdPlaceholder}
+					description={NOTIFICATION_SETTINGS_LABELS.telegram.chatIdDescription}
 					required
 				/>
 			)}

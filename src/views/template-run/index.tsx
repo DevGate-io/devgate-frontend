@@ -53,19 +53,19 @@ export const TemplateRunView: FC<TemplateRunViewProps> = ({
 					<div className={css.grid}>
 						<TextInput
 							{...form.getInputProps('newRepoName')}
-							label={TEMPLATE_RUN_LABELS.newRepoNameLabel}
-							placeholder={TEMPLATE_RUN_LABELS.newRepoNamePlaceholder}
+							label={TEMPLATE_RUN_LABELS.newRepoName.label}
+							placeholder={TEMPLATE_RUN_LABELS.newRepoName.placeholder}
 							required
 						/>
 						<Switch
 							{...form.getInputProps('private', { type: 'checkbox' })}
-							label={TEMPLATE_RUN_LABELS.privateLabel}
+							label={TEMPLATE_RUN_LABELS.private.label}
 							color='lavender'
 						/>
 						<Textarea
 							{...form.getInputProps('description')}
-							label={TEMPLATE_RUN_LABELS.repoDescriptionLabel}
-							placeholder={TEMPLATE_RUN_LABELS.repoDescriptionPlaceholder}
+							label={TEMPLATE_RUN_LABELS.repoDescription.label}
+							placeholder={TEMPLATE_RUN_LABELS.repoDescription.placeholder}
 							autosize
 							minRows={2}
 							maxRows={4}
@@ -81,16 +81,16 @@ export const TemplateRunView: FC<TemplateRunViewProps> = ({
 					<div className={css.grid}>
 						<Select
 							{...form.getInputProps('ownerTeamId')}
-							label={TEMPLATE_RUN_LABELS.ownerTeamLabel}
-							placeholder={TEMPLATE_RUN_LABELS.ownerTeamPlaceholder}
+							label={TEMPLATE_RUN_LABELS.ownerTeam.label}
+							placeholder={TEMPLATE_RUN_LABELS.ownerTeam.placeholder}
 							data={teamOptions}
 							searchable
 							required
 						/>
 						<Select
 							{...form.getInputProps('projectId')}
-							label={TEMPLATE_RUN_LABELS.projectLabel}
-							placeholder={TEMPLATE_RUN_LABELS.projectPlaceholder}
+							label={TEMPLATE_RUN_LABELS.project.label}
+							placeholder={TEMPLATE_RUN_LABELS.project.placeholder}
 							data={projectOptions}
 							searchable
 							required

@@ -1,6 +1,8 @@
 export const TEAMS_TOOLBAR_LABELS = {
-	searchLabel: 'Поиск',
-	searchPlaceholder: 'Имя, slug или описание',
+	search: {
+		label: 'Поиск',
+		placeholder: 'Имя, slug или описание',
+	},
 } as const;
 
 export const TEAMS_SEARCH_PARAM_KEYS = {

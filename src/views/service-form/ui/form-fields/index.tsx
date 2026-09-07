@@ -1,14 +1,9 @@
-import {
-	MultiSelect,
-	Select,
-	TagsInput,
-	Textarea,
-	TextInput,
-} from '@mantine/core';
+import { MultiSelect, Select, TagsInput, TextInput } from '@mantine/core';
 import type { UseFormReturnType } from '@mantine/form';
 import type { FC } from 'react';
 import type { ProjectType } from '@/entities/project';
 import type { TeamType } from '@/entities/team';
+import { BaseFormFields } from '@/shared/ui/base-form-fields';
 import {
 	ENVIRONMENT_OPTIONS,
 	LANGUAGE_OPTIONS,
@@ -41,51 +36,34 @@ export const ServiceFormFields: FC<ServiceFormFieldsProps> = ({
 	return (
 		<>
 			<FormSection title={SERVICE_FORM_LABELS.identificationTitle}>
-				<TextInput
-					{...form.getInputProps('name')}
-					label={SERVICE_FORM_LABELS.nameLabel}
-					placeholder={SERVICE_FORM_LABELS.namePlaceholder}
-					required
-				/>
-				<TextInput
-					{...form.getInputProps('slug')}
-					label={SERVICE_FORM_LABELS.slugLabel}
-					placeholder={SERVICE_FORM_LABELS.slugPlaceholder}
-					description={SERVICE_FORM_LABELS.slugDescription}
-					required
-				/>
-				<Textarea
-					{...form.getInputProps('description')}
-					label={SERVICE_FORM_LABELS.descriptionLabel}
-					placeholder={SERVICE_FORM_LABELS.descriptionPlaceholder}
-					autosize
-					minRows={2}
-					maxRows={4}
-					className={css.fullWidth}
+				<BaseFormFields
+					form={form}
+					labels={SERVICE_FORM_LABELS}
+					descriptionClassName={css.fullWidth}
 				/>
 			</FormSection>
 
 			<FormSection title={SERVICE_FORM_LABELS.ownershipTitle}>
 				<Select
 					{...form.getInputProps('ownerTeamId')}
-					label={SERVICE_FORM_LABELS.ownerTeamLabel}
-					placeholder={SERVICE_FORM_LABELS.ownerTeamPlaceholder}
+					label={SERVICE_FORM_LABELS.ownerTeam.label}
+					placeholder={SERVICE_FORM_LABELS.ownerTeam.placeholder}
 					data={teamOptions}
 					searchable
 					required
 				/>
 				<Select
 					{...form.getInputProps('projectId')}
-					label={SERVICE_FORM_LABELS.projectLabel}
-					placeholder={SERVICE_FORM_LABELS.projectPlaceholder}
+					label={SERVICE_FORM_LABELS.project.label}
+					placeholder={SERVICE_FORM_LABELS.project.placeholder}
 					data={projectOptions}
 					searchable
 					required
 				/>
 				<Select
 					{...form.getInputProps('language')}
-					label={SERVICE_FORM_LABELS.languageLabel}
-					placeholder={SERVICE_FORM_LABELS.languagePlaceholder}
+					label={SERVICE_FORM_LABELS.language.label}
+					placeholder={SERVICE_FORM_LABELS.language.placeholder}
 					data={LANGUAGE_OPTIONS}
 					clearable
 					searchable
@@ -95,20 +73,20 @@ export const ServiceFormFields: FC<ServiceFormFieldsProps> = ({
 			<FormSection title={SERVICE_FORM_LABELS.linksTitle}>
 				<TextInput
 					{...form.getInputProps('repoUrl')}
-					label={SERVICE_FORM_LABELS.repoUrlLabel}
-					placeholder={SERVICE_FORM_LABELS.repoUrlPlaceholder}
+					label={SERVICE_FORM_LABELS.repoUrl.label}
+					placeholder={SERVICE_FORM_LABELS.repoUrl.placeholder}
 					type='url'
 				/>
 				<TextInput
 					{...form.getInputProps('pipelineUrl')}
-					label={SERVICE_FORM_LABELS.pipelineUrlLabel}
-					placeholder={SERVICE_FORM_LABELS.pipelineUrlPlaceholder}
+					label={SERVICE_FORM_LABELS.pipelineUrl.label}
+					placeholder={SERVICE_FORM_LABELS.pipelineUrl.placeholder}
 					type='url'
 				/>
 				<TextInput
 					{...form.getInputProps('docsUrl')}
-					label={SERVICE_FORM_LABELS.docsUrlLabel}
-					placeholder={SERVICE_FORM_LABELS.docsUrlPlaceholder}
+					label={SERVICE_FORM_LABELS.docsUrl.label}
+					placeholder={SERVICE_FORM_LABELS.docsUrl.placeholder}
 					type='url'
 				/>
 			</FormSection>
@@ -116,14 +94,14 @@ export const ServiceFormFields: FC<ServiceFormFieldsProps> = ({
 			<FormSection title={SERVICE_FORM_LABELS.metadataTitle}>
 				<TagsInput
 					{...form.getInputProps('tags')}
-					label={SERVICE_FORM_LABELS.tagsLabel}
-					placeholder={SERVICE_FORM_LABELS.tagsPlaceholder}
+					label={SERVICE_FORM_LABELS.tags.label}
+					placeholder={SERVICE_FORM_LABELS.tags.placeholder}
 					className={css.fullWidth}
 				/>
 				<MultiSelect
 					{...form.getInputProps('environmentNames')}
-					label={SERVICE_FORM_LABELS.environmentsLabel}
-					placeholder={SERVICE_FORM_LABELS.environmentsPlaceholder}
+					label={SERVICE_FORM_LABELS.environments.label}
+					placeholder={SERVICE_FORM_LABELS.environments.placeholder}
 					data={ENVIRONMENT_OPTIONS}
 					className={css.fullWidth}
 				/>

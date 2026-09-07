@@ -45,11 +45,11 @@ export const CatalogToolbar: FC<CatalogToolbarProps> = ({ availableTags }) => {
 		<search className={css.root}>
 			<div className={css.search}>
 				<label htmlFor={searchInputId} className={css.label}>
-					{TOOLBAR_LABELS.searchLabel}
+					{TOOLBAR_LABELS.search.label}
 				</label>
 				<TextInput
 					id={searchInputId}
-					placeholder={TOOLBAR_LABELS.searchPlaceholder}
+					placeholder={TOOLBAR_LABELS.search.placeholder}
 					value={searchDraft}
 					onChange={handleSearchChange}
 					radius='md'
@@ -59,11 +59,11 @@ export const CatalogToolbar: FC<CatalogToolbarProps> = ({ availableTags }) => {
 
 			<div className={css.health}>
 				<label htmlFor={healthInputId} className={css.label}>
-					{TOOLBAR_LABELS.healthLabel}
+					{TOOLBAR_LABELS.health.label}
 				</label>
 				<Select
 					id={healthInputId}
-					placeholder={TOOLBAR_LABELS.healthPlaceholder}
+					placeholder={TOOLBAR_LABELS.health.placeholder}
 					data={HEALTH_FILTER_OPTIONS}
 					value={filters.health || null}
 					onChange={handleHealthChange}
@@ -75,11 +75,11 @@ export const CatalogToolbar: FC<CatalogToolbarProps> = ({ availableTags }) => {
 
 			<div className={css.tags}>
 				<label htmlFor={tagsInputId} className={css.label}>
-					{TOOLBAR_LABELS.tagsLabel}
+					{TOOLBAR_LABELS.tags.label}
 				</label>
 				<MultiSelect
 					id={tagsInputId}
-					placeholder={TOOLBAR_LABELS.tagsPlaceholder}
+					placeholder={TOOLBAR_LABELS.tags.placeholder}
 					data={availableTags}
 					value={filters.tags}
 					onChange={handleTagsChange}

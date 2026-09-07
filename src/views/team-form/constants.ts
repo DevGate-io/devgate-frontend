@@ -3,13 +3,19 @@ export const TEAM_FORM_LABELS = {
 	description:
 		'Зарегистрируйте новую команду в DevGate. Участников можно добавить позже.',
 
-	nameLabel: 'Название команды',
-	namePlaceholder: 'Platform',
-	slugLabel: 'Слаг',
-	slugPlaceholder: 'team-platform',
-	slugDescription: 'Только латинские буквы в нижнем регистре, цифры и дефис.',
-	descriptionLabel: 'Описание',
-	descriptionPlaceholder: 'Чем занимается команда',
+	name: {
+		label: 'Название команды',
+		placeholder: 'Platform',
+	},
+	slug: {
+		label: 'Слаг',
+		placeholder: 'team-platform',
+		description: 'Только латинские буквы в нижнем регистре, цифры и дефис.',
+	},
+	descriptionField: {
+		label: 'Описание',
+		placeholder: 'Чем занимается команда',
+	},
 
 	cancel: 'Отмена',
 	submit: 'Создать команду',

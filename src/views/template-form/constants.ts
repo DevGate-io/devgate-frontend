@@ -3,30 +3,42 @@ export const TEMPLATE_FORM_LABELS = {
 	description:
 		'Зарегистрируйте GitHub-репозиторий, помеченный как template, чтобы им можно было пользоваться в Scaffolder.',
 
-	nameLabel: 'Название шаблона',
-	namePlaceholder: 'Node.js Service',
-	slugLabel: 'Слаг',
-	slugPlaceholder: 'nodejs-service',
-	slugDescription: 'Только латинские буквы в нижнем регистре, цифры и дефис.',
-	descriptionLabel: 'Описание',
-	descriptionPlaceholder: 'Что генерирует шаблон',
-	tagsLabel: 'Теги',
-	tagsPlaceholder: 'typescript, docker, api',
+	name: {
+		label: 'Название шаблона',
+		placeholder: 'Node.js Service',
+	},
+	slug: {
+		label: 'Слаг',
+		placeholder: 'nodejs-service',
+		description: 'Только латинские буквы в нижнем регистре, цифры и дефис.',
+	},
+	descriptionField: {
+		label: 'Описание',
+		placeholder: 'Что генерирует шаблон',
+	},
+	tags: {
+		label: 'Теги',
+		placeholder: 'typescript, docker, api',
+	},
 
-	integrationLabel: 'SCM-интеграция',
-	integrationPlaceholder: 'Выберите интеграцию',
-	integrationRequiredError: 'Выберите интеграцию',
+	integration: {
+		label: 'SCM-интеграция',
+		placeholder: 'Выберите интеграцию',
+		requiredError: 'Выберите интеграцию',
+	},
 
-	repoLabel: 'Template-репозиторий',
-	repoDescription:
-		'Только репозитории, помеченные на GitHub как template, можно использовать для генерации.',
-	repoRequiredError: 'Выберите репозиторий-шаблон',
-	repoPickerHint: 'Сначала выберите SCM-интеграцию — покажем её репозитории.',
-	repoPickerEmptyTitle: 'Репозиториев не найдено',
-	repoPickerEmptyDescription:
-		'На этом GitHub-аккаунте нет доступных репозиториев.',
-	repoTemplateBadge: 'Template',
-	repoNotTemplateBadge: 'Не template',
+	repo: {
+		label: 'Template-репозиторий',
+		description:
+			'Только репозитории, помеченные на GitHub как template, можно использовать для генерации.',
+		requiredError: 'Выберите репозиторий-шаблон',
+		pickerHint: 'Сначала выберите SCM-интеграцию — покажем её репозитории.',
+		pickerEmptyTitle: 'Репозиториев не найдено',
+		pickerEmptyDescription:
+			'На этом GitHub-аккаунте нет доступных репозиториев.',
+		templateBadge: 'Template',
+		notTemplateBadge: 'Не template',
+	},
 
 	cancel: 'Отмена',
 	submit: 'Создать шаблон',

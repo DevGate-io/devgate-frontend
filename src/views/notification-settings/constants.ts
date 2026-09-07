@@ -11,21 +11,29 @@ export const NOTIFICATION_SETTINGS_LABELS = {
 		'Добавьте подписку ниже, чтобы начать получать уведомления.',
 
 	formTitle: 'Новая подписка',
-	channelLabel: 'Канал',
-	channelPlaceholder: 'Выберите канал',
-	channelComingSoon: 'скоро',
-	channelComingSoonDescription:
-		'Email, Slack и MS Teams заявлены в модели, но доставка по ним пока не реализована.',
-	actionTypesLabel: 'Типы событий',
-	actionTypesPlaceholder: 'Все события (по умолчанию)',
-	webhookUrlLabel: 'Webhook URL',
-	webhookUrlPlaceholder: 'https://example.com/hooks/devgate',
-	webhookSecretLabel: 'Секрет (опционально)',
-	webhookSecretPlaceholder: 'Общий секрет для подписи запроса',
-	telegramChatIdLabel: 'Telegram chat id',
-	telegramChatIdPlaceholder: '123456789',
-	telegramChatIdDescription:
-		'Напишите боту @userinfobot в Telegram, чтобы узнать свой chat id.',
+	channel: {
+		label: 'Канал',
+		placeholder: 'Выберите канал',
+		comingSoon: 'скоро',
+		comingSoonDescription:
+			'Email, Slack и MS Teams заявлены в модели, но доставка по ним пока не реализована.',
+	},
+	actionTypes: {
+		label: 'Типы событий',
+		placeholder: 'Все события (по умолчанию)',
+	},
+	webhook: {
+		urlLabel: 'Webhook URL',
+		urlPlaceholder: 'https://example.com/hooks/devgate',
+		secretLabel: 'Секрет (опционально)',
+		secretPlaceholder: 'Общий секрет для подписи запроса',
+	},
+	telegram: {
+		chatIdLabel: 'Telegram chat id',
+		chatIdPlaceholder: '123456789',
+		chatIdDescription:
+			'Напишите боту @userinfobot в Telegram, чтобы узнать свой chat id.',
+	},
 
 	submit: 'Добавить подписку',
 	successTitle: 'Подписка создана',

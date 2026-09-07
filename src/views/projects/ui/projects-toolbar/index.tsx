@@ -44,11 +44,11 @@ export const ProjectsToolbar: FC<ProjectsToolbarProps> = ({ teams }) => {
 		<search className={css.root}>
 			<div className={css.search}>
 				<label htmlFor={searchInputId} className={css.label}>
-					{PROJECTS_TOOLBAR_LABELS.searchLabel}
+					{PROJECTS_TOOLBAR_LABELS.search.label}
 				</label>
 				<TextInput
 					id={searchInputId}
-					placeholder={PROJECTS_TOOLBAR_LABELS.searchPlaceholder}
+					placeholder={PROJECTS_TOOLBAR_LABELS.search.placeholder}
 					value={searchDraft}
 					onChange={handleSearchChange}
 					radius='md'
@@ -58,11 +58,11 @@ export const ProjectsToolbar: FC<ProjectsToolbarProps> = ({ teams }) => {
 
 			<div className={css.team}>
 				<label htmlFor={teamInputId} className={css.label}>
-					{PROJECTS_TOOLBAR_LABELS.teamLabel}
+					{PROJECTS_TOOLBAR_LABELS.team.label}
 				</label>
 				<Select
 					id={teamInputId}
-					placeholder={PROJECTS_TOOLBAR_LABELS.teamPlaceholder}
+					placeholder={PROJECTS_TOOLBAR_LABELS.team.placeholder}
 					data={teamOptions}
 					value={filters.team || null}
 					onChange={handleTeamChange}

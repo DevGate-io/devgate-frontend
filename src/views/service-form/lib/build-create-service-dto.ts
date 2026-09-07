@@ -1,10 +1,6 @@
 import type { CreateServiceDtoType } from '@/shared/api/services/create-service';
+import { trimOrUndefined } from '@/shared/lib/form-validators';
 import type { ServiceFormStateType } from '@/views/service-form/types';
-
-const trimOrUndefined = (value: string): string | undefined => {
-	const trimmed = value.trim();
-	return trimmed.length > 0 ? trimmed : undefined;
-};
 
 export const buildCreateServiceDto = (
 	state: ServiceFormStateType,

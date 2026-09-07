@@ -1,10 +1,6 @@
 import type { CreateTemplateDtoType } from '@/shared/api/templates/create-template';
+import { trimOrUndefined } from '@/shared/lib/form-validators';
 import type { TemplateFormStateType } from '@/views/template-form/types';
-
-const trimOrUndefined = (value: string): string | undefined => {
-	const trimmed = value.trim();
-	return trimmed.length > 0 ? trimmed : undefined;
-};
 
 export const buildCreateTemplateDto = (
 	state: TemplateFormStateType,

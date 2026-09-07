@@ -10,32 +10,54 @@ export const SERVICE_FORM_LABELS = {
 	linksTitle: 'Внешние ссылки',
 	metadataTitle: 'Метаданные',
 
-	nameLabel: 'Имя сервиса',
-	namePlaceholder: 'payments-api',
-	slugLabel: 'Слаг',
-	slugPlaceholder: 'payments-api',
-	slugDescription: 'Только латинские буквы в нижнем регистре, цифры и дефис.',
-	descriptionLabel: 'Описание',
-	descriptionPlaceholder: 'Зачем нужен этот сервис в одном предложении',
+	name: {
+		label: 'Имя сервиса',
+		placeholder: 'payments-api',
+	},
+	slug: {
+		label: 'Слаг',
+		placeholder: 'payments-api',
+		description: 'Только латинские буквы в нижнем регистре, цифры и дефис.',
+	},
+	descriptionField: {
+		label: 'Описание',
+		placeholder: 'Зачем нужен этот сервис в одном предложении',
+	},
 
-	ownerTeamLabel: 'Команда-владелец',
-	ownerTeamPlaceholder: 'Выбрать команду',
-	projectLabel: 'Проект',
-	projectPlaceholder: 'Выбрать проект',
-	languageLabel: 'Язык',
-	languagePlaceholder: 'Выбрать',
+	ownerTeam: {
+		label: 'Команда-владелец',
+		placeholder: 'Выбрать команду',
+	},
+	project: {
+		label: 'Проект',
+		placeholder: 'Выбрать проект',
+	},
+	language: {
+		label: 'Язык',
+		placeholder: 'Выбрать',
+	},
 
-	repoUrlLabel: 'Репозиторий',
-	repoUrlPlaceholder: 'https://github.com/your-org/service',
-	pipelineUrlLabel: 'Pipeline (CI)',
-	pipelineUrlPlaceholder: 'https://ci.devgate.local/service',
-	docsUrlLabel: 'Документация',
-	docsUrlPlaceholder: 'https://docs.devgate.local/service',
+	repoUrl: {
+		label: 'Репозиторий',
+		placeholder: 'https://github.com/your-org/service',
+	},
+	pipelineUrl: {
+		label: 'Pipeline (CI)',
+		placeholder: 'https://ci.devgate.local/service',
+	},
+	docsUrl: {
+		label: 'Документация',
+		placeholder: 'https://docs.devgate.local/service',
+	},
 
-	tagsLabel: 'Теги',
-	tagsPlaceholder: 'Введите тег и нажмите Enter',
-	environmentsLabel: 'Окружения',
-	environmentsPlaceholder: 'dev, stage, prod',
+	tags: {
+		label: 'Теги',
+		placeholder: 'Введите тег и нажмите Enter',
+	},
+	environments: {
+		label: 'Окружения',
+		placeholder: 'dev, stage, prod',
+	},
 
 	cancel: 'Отмена',
 	submit: 'Создать сервис',

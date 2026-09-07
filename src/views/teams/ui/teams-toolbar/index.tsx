@@ -29,11 +29,11 @@ export const TeamsToolbar: FC = () => {
 		<search className={css.root}>
 			<div className={css.search}>
 				<label htmlFor={searchInputId} className={css.label}>
-					{TEAMS_TOOLBAR_LABELS.searchLabel}
+					{TEAMS_TOOLBAR_LABELS.search.label}
 				</label>
 				<TextInput
 					id={searchInputId}
-					placeholder={TEAMS_TOOLBAR_LABELS.searchPlaceholder}
+					placeholder={TEAMS_TOOLBAR_LABELS.search.placeholder}
 					value={searchDraft}
 					onChange={handleSearchChange}
 					radius='md'

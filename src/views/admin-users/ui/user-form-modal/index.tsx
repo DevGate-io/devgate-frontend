@@ -48,22 +48,22 @@ export const UserFormModal: FC<UserFormModalProps> = ({
 			fullName: (value) =>
 				value.trim().length > 0
 					? null
-					: ADMIN_USERS_MODAL_LABELS.fullNameRequired,
+					: ADMIN_USERS_MODAL_LABELS.fullName.required,
 			email: (value) => {
 				if (value.trim().length === 0) {
-					return ADMIN_USERS_MODAL_LABELS.emailRequired;
+					return ADMIN_USERS_MODAL_LABELS.email.required;
 				}
-				const check = isEmail(ADMIN_USERS_MODAL_LABELS.emailInvalid);
+				const check = isEmail(ADMIN_USERS_MODAL_LABELS.email.invalid);
 				return check(value);
 			},
 			password: (value) => {
 				if (mode === 'edit' && value.length === 0) {
 					return null;
 				}
-				return value.length >= 8 ? null : ADMIN_USERS_MODAL_LABELS.passwordMin;
+				return value.length >= 8 ? null : ADMIN_USERS_MODAL_LABELS.password.min;
 			},
 			role: (value) =>
-				value != null ? null : ADMIN_USERS_MODAL_LABELS.fieldRole,
+				value != null ? null : ADMIN_USERS_MODAL_LABELS.role.field,
 		},
 	});
 
@@ -94,14 +94,14 @@ export const UserFormModal: FC<UserFormModalProps> = ({
 				<div className={css.fields}>
 					<TextInput
 						{...form.getInputProps('fullName')}
-						label={ADMIN_USERS_MODAL_LABELS.fieldFullName}
+						label={ADMIN_USERS_MODAL_LABELS.fullName.field}
 						radius='md'
 						size='sm'
 					/>
 
 					<TextInput
 						{...form.getInputProps('email')}
-						label={ADMIN_USERS_MODAL_LABELS.fieldEmail}
+						label={ADMIN_USERS_MODAL_LABELS.email.field}
 						type='email'
 						radius='md'
 						size='sm'
@@ -109,14 +109,14 @@ export const UserFormModal: FC<UserFormModalProps> = ({
 
 					<PasswordInput
 						{...form.getInputProps('password')}
-						label={ADMIN_USERS_MODAL_LABELS.fieldPassword}
+						label={ADMIN_USERS_MODAL_LABELS.password.field}
 						radius='md'
 						size='sm'
 					/>
 
 					<Select
 						{...form.getInputProps('role')}
-						label={ADMIN_USERS_MODAL_LABELS.fieldRole}
+						label={ADMIN_USERS_MODAL_LABELS.role.field}
 						data={ROLE_OPTIONS}
 						radius='md'
 						size='sm'

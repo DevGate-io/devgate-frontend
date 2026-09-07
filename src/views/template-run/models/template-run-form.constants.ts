@@ -5,12 +5,12 @@ const required = (message: string) => (value: string) =>
 
 export const TEMPLATE_RUN_FORM_VALIDATORS = {
 	newRepoName: {
-		check: required(TEMPLATE_RUN_LABELS.newRepoNameRequiredError),
+		check: required(TEMPLATE_RUN_LABELS.newRepoName.requiredError),
 	},
 	ownerTeamId: {
-		check: required(TEMPLATE_RUN_LABELS.ownerTeamRequiredError),
+		check: required(TEMPLATE_RUN_LABELS.ownerTeam.requiredError),
 	},
 	projectId: {
-		check: required(TEMPLATE_RUN_LABELS.projectRequiredError),
+		check: required(TEMPLATE_RUN_LABELS.project.requiredError),
 	},
 };

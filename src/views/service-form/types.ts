@@ -1,9 +1,7 @@
 import type { ServiceEnvironmentName } from '@/entities/service';
+import type { BaseFormFieldsType } from '@/shared/types/form';
 
-export type ServiceFormStateType = {
-	name: string;
-	slug: string;
-	description: string;
+export type ServiceFormStateType = BaseFormFieldsType & {
 	language: string;
 	ownerTeamId: string;
 	projectId: string;

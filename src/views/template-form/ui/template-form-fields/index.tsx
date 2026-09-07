@@ -1,9 +1,10 @@
 'use client';
 
-import { Input, Select, TagsInput, Textarea, TextInput } from '@mantine/core';
+import { Input, Select, TagsInput } from '@mantine/core';
 import type { UseFormReturnType } from '@mantine/form';
 import type { FC } from 'react';
 import type { IntegrationType } from '@/entities/integration';
+import { BaseFormFields } from '@/shared/ui/base-form-fields';
 import { TEMPLATE_FORM_LABELS } from '@/views/template-form/constants';
 import type { TemplateFormStateType } from '@/views/template-form/types';
 import { RepoPicker } from '@/views/template-form/ui/repo-picker';
@@ -27,37 +28,17 @@ export const TemplateFormFields: FC<TemplateFormFieldsProps> = ({
 
 	return (
 		<>
-			<TextInput
-				{...form.getInputProps('name')}
-				label={TEMPLATE_FORM_LABELS.nameLabel}
-				placeholder={TEMPLATE_FORM_LABELS.namePlaceholder}
-				required
-			/>
-			<TextInput
-				{...form.getInputProps('slug')}
-				label={TEMPLATE_FORM_LABELS.slugLabel}
-				placeholder={TEMPLATE_FORM_LABELS.slugPlaceholder}
-				description={TEMPLATE_FORM_LABELS.slugDescription}
-				required
-			/>
-			<Textarea
-				{...form.getInputProps('description')}
-				label={TEMPLATE_FORM_LABELS.descriptionLabel}
-				placeholder={TEMPLATE_FORM_LABELS.descriptionPlaceholder}
-				autosize
-				minRows={2}
-				maxRows={4}
-			/>
+			<BaseFormFields form={form} labels={TEMPLATE_FORM_LABELS} />
 			<TagsInput
 				{...form.getInputProps('tags')}
-				label={TEMPLATE_FORM_LABELS.tagsLabel}
-				placeholder={TEMPLATE_FORM_LABELS.tagsPlaceholder}
+				label={TEMPLATE_FORM_LABELS.tags.label}
+				placeholder={TEMPLATE_FORM_LABELS.tags.placeholder}
 			/>
 
 			<Select
 				{...form.getInputProps('integrationId')}
-				label={TEMPLATE_FORM_LABELS.integrationLabel}
-				placeholder={TEMPLATE_FORM_LABELS.integrationPlaceholder}
+				label={TEMPLATE_FORM_LABELS.integration.label}
+				placeholder={TEMPLATE_FORM_LABELS.integration.placeholder}
 				data={integrationOptions}
 				value={integrationId || null}
 				onChange={handlers.handleIntegrationChange}
@@ -66,8 +47,8 @@ export const TemplateFormFields: FC<TemplateFormFieldsProps> = ({
 			/>
 
 			<Input.Wrapper
-				label={TEMPLATE_FORM_LABELS.repoLabel}
-				description={TEMPLATE_FORM_LABELS.repoDescription}
+				label={TEMPLATE_FORM_LABELS.repo.label}
+				description={TEMPLATE_FORM_LABELS.repo.description}
 				error={form.errors.templateOwner ?? form.errors.templateRepo}
 				required
 			>

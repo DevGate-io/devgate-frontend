@@ -27,7 +27,7 @@ export const RepoPicker: FC<RepoPickerProps> = ({
 	);
 
 	if (!integrationId) {
-		return <p className={css.hint}>{TEMPLATE_FORM_LABELS.repoPickerHint}</p>;
+		return <p className={css.hint}>{TEMPLATE_FORM_LABELS.repo.pickerHint}</p>;
 	}
 
 	return (
@@ -37,8 +37,8 @@ export const RepoPicker: FC<RepoPickerProps> = ({
 			isError={isError}
 			onRetry={refetch}
 			emptyState={{
-				title: TEMPLATE_FORM_LABELS.repoPickerEmptyTitle,
-				description: TEMPLATE_FORM_LABELS.repoPickerEmptyDescription,
+				title: TEMPLATE_FORM_LABELS.repo.pickerEmptyTitle,
+				description: TEMPLATE_FORM_LABELS.repo.pickerEmptyDescription,
 			}}
 		>
 			{(repos) => (
@@ -65,8 +65,8 @@ export const RepoPicker: FC<RepoPickerProps> = ({
 										size='sm'
 									>
 										{repo.isTemplate
-											? TEMPLATE_FORM_LABELS.repoTemplateBadge
-											: TEMPLATE_FORM_LABELS.repoNotTemplateBadge}
+											? TEMPLATE_FORM_LABELS.repo.templateBadge
+											: TEMPLATE_FORM_LABELS.repo.notTemplateBadge}
 									</Badge>
 								</button>
 							</li>

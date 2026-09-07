@@ -1,8 +1,12 @@
 export const PROJECTS_TOOLBAR_LABELS = {
-	searchLabel: 'Поиск',
-	searchPlaceholder: 'Имя, slug или описание',
-	teamLabel: 'Команда',
-	teamPlaceholder: 'Все команды',
+	search: {
+		label: 'Поиск',
+		placeholder: 'Имя, slug или описание',
+	},
+	team: {
+		label: 'Команда',
+		placeholder: 'Все команды',
+	},
 } as const;
 
 export const PROJECTS_SEARCH_PARAM_KEYS = {

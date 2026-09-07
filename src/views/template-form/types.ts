@@ -1,7 +1,6 @@
-export type TemplateFormStateType = {
-	name: string;
-	slug: string;
-	description: string;
+import type { BaseFormFieldsType } from '@/shared/types/form';
+
+export type TemplateFormStateType = BaseFormFieldsType & {
 	tags: string[];
 	integrationId: string;
 	templateOwner: string;

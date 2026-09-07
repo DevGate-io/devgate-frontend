@@ -1,12 +1,18 @@
 import { ServiceHealth } from '@/entities/service';
 
 export const TOOLBAR_LABELS = {
-	searchLabel: 'Поиск по сервисам',
-	searchPlaceholder: 'Имя, описание сервиса…',
-	healthLabel: 'Состояние',
-	healthPlaceholder: 'Любое',
-	tagsLabel: 'Теги',
-	tagsPlaceholder: 'Все',
+	search: {
+		label: 'Поиск по сервисам',
+		placeholder: 'Имя, описание сервиса…',
+	},
+	health: {
+		label: 'Состояние',
+		placeholder: 'Любое',
+	},
+	tags: {
+		label: 'Теги',
+		placeholder: 'Все',
+	},
 } as const;
 
 export const SEARCH_DEBOUNCE_MS = 250;
