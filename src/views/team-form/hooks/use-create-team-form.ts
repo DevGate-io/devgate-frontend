@@ -10,12 +10,12 @@ import {
 } from '@/shared/api/teams/create-team';
 import { TEAM_QUERY_KEYS } from '@/shared/api/teams/query-keys';
 import { pageConfig } from '@/shared/config/page.config';
+import { TEAM_FORM_LABELS } from '@/views/team-form/constants';
 import { buildCreateTeamDto } from '@/views/team-form/lib/build-create-team-dto';
 import {
 	TEAM_FORM_DEFAULT_STATE,
 	TEAM_FORM_VALIDATORS,
 } from '@/views/team-form/models/team-form.constants';
-import { TEAM_FORM_LABELS } from '@/views/team-form/constants';
 import type { TeamFormStateType } from '@/views/team-form/types';
 
 export const useCreateTeamForm = () => {

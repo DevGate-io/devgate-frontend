@@ -1,9 +1,9 @@
 'use client';
 
 import { Button, Modal } from '@mantine/core';
+import { IconPencil, IconTrash } from '@tabler/icons-react';
 import type { FC } from 'react';
 import type { TeamType } from '@/entities/team';
-import { IconPencil, IconTrash } from '@tabler/icons-react';
 import { formatDate } from '@/shared/lib/format-date';
 import { TEAM_DETAIL_LABELS } from '@/views/team-detail/constants';
 import { useTeamHeaderSection } from '@/views/team-detail/ui/team-header-section/hooks/use-team-header-section';

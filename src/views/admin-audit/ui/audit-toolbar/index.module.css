@@ -16,9 +16,9 @@
 
 .field {
 	display: flex;
+	flex: 1;
 	flex-direction: column;
 	gap: 4px;
-	flex: 1;
 	min-inline-size: 180px;
 }
 

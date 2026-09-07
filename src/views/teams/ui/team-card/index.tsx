@@ -1,12 +1,12 @@
 'use client';
 
 import { ActionIcon, Button, Modal } from '@mantine/core';
+import { useDisclosure } from '@mantine/hooks';
 import { notifications } from '@mantine/notifications';
 import { IconPencil, IconTrash } from '@tabler/icons-react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
-import { useDisclosure } from '@mantine/hooks';
-import { useCallback, type FC } from 'react';
+import { type FC, useCallback } from 'react';
 import { useMutation, useQueryClient } from 'react-query';
 import { TeamRole, type TeamType } from '@/entities/team';
 import { deleteTeam } from '@/shared/api/teams/delete-team';

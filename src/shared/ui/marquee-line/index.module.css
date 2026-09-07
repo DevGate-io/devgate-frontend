@@ -1,8 +1,8 @@
 .root,
 .leftPart,
 .rightPart {
-	white-space: nowrap;
 	display: flex;
+	white-space: nowrap;
 }
 .leftPart,
 .rightPart {

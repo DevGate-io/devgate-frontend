@@ -1,5 +1,4 @@
-import type { Role } from '@/entities/user';
-import type { TeamMemberUserType } from '@/entities/user';
+import type { Role, TeamMemberUserType } from '@/entities/user';
 
 export type CreateUserDtoType = {
 	fullName: string;

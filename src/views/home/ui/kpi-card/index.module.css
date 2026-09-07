@@ -24,8 +24,8 @@
 
 .root::before {
 	position: absolute;
-	inset-inline: 0;
 	inset-block-start: 0;
+	inset-inline: 0;
 	block-size: 3px;
 	content: "";
 	background: linear-gradient(90deg, var(--kpi-accent-5), var(--kpi-accent-3));

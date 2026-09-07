@@ -8,10 +8,10 @@ import type { TeamType } from '@/entities/team';
 import { TEAM_QUERY_KEYS } from '@/shared/api/teams/query-keys';
 import { updateTeam } from '@/shared/api/teams/update-team';
 import { pageConfig } from '@/shared/config/page.config';
+import { TEAM_FORM_LABELS } from '@/views/team-form/constants';
 import { buildUpdateTeamDto } from '@/views/team-form/lib/build-update-team-dto';
 import { teamToFormState } from '@/views/team-form/lib/team-to-form-state';
 import { TEAM_FORM_VALIDATORS } from '@/views/team-form/models/team-form.constants';
-import { TEAM_FORM_LABELS } from '@/views/team-form/constants';
 import type { TeamFormStateType } from '@/views/team-form/types';
 
 export const useUpdateTeamForm = (team: TeamType) => {

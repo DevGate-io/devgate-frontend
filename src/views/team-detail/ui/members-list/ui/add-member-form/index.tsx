@@ -1,7 +1,7 @@
 'use client';
 
 import { Button, Modal, Select } from '@mantine/core';
-import { type FC } from 'react';
+import type { FC } from 'react';
 import { TeamRole } from '@/entities/team';
 import { TEAM_DETAIL_LABELS } from '@/views/team-detail/constants';
 import { useAddMemberForm } from '@/views/team-detail/ui/members-list/ui/add-member-form/hooks/use-add-member-form';

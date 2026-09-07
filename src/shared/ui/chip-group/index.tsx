@@ -1,5 +1,5 @@
 import cx from 'clsx';
-import { type ComponentProps } from 'react';
+import type { ComponentProps } from 'react';
 
 import { Chip } from '../chip';
 import css from './index.module.css';

@@ -46,8 +46,8 @@
 
 .active::before {
 	position: absolute;
-	inset-inline-start: -8px;
 	inset-block: 8px;
+	inset-inline-start: -8px;
 	inline-size: 3px;
 	content: "";
 	background-color: light-dark(
