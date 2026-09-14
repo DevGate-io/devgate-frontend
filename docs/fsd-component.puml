@@ -1,0 +1,80 @@
+@startuml "frontend — FSD-архитектура"
+
+skinparam componentStyle rectangle
+skinparam nodesep 40
+skinparam ranksep 50
+skinparam defaultFontName "Arial"
+skinparam defaultFontSize 13
+skinparam ArrowColor #555555
+
+skinparam component {
+  BorderColor DarkSlateGray
+  BackgroundColor<<app>> #C8E6C9
+  BackgroundColor<<views>> #BBDEFB
+  BackgroundColor<<widgets>> #B3E5FC
+  BackgroundColor<<features>> #FFE0B2
+  BackgroundColor<<entities>> #FFF3CD
+  BackgroundColor<<shared>> #ECEFF1
+}
+
+title devgate-frontend — слои Feature-Sliced Design (Next.js 16, React 19, Mantine v8)
+
+package "app" {
+  [app/\nRoute groups (authorized) /\n(authorized, авторизация)\n+ layouts, proxy.ts (middleware)] as APP <<app>>
+}
+
+package "views" {
+  [views/\nКомпозиции страниц\n(page-level)] as VIEWS <<views>>
+}
+
+package "widgets" {
+  [widgets/\nКросс-фичевые блоки\n(header, sidebar, ...)] as WID <<widgets>>
+}
+
+package "features" {
+  [features/\nПоведения: auth-form,\ncatalog list, ...\n(hooks/, models/, types)] as FEAT <<features>>
+}
+
+package "entities" {
+  [entities/\nUser, Service, Team,\nTemplate (+ DTO)] as ENT <<entities>>
+}
+
+package "shared" {
+  [shared/ui + styles\n(Picture, CSS-modules,\nlight-dark())] as SH_UI <<shared>>
+  [shared/api\n(axios client, interceptors\nserver-only, 1 файл = 1 запрос)] as SH_API <<shared>>
+  [shared/config\n(theme, api-urls, pageConfig)] as SH_CFG <<shared>>
+  [shared/stores\nzustand + persist\n(UI-стейт)] as SH_ST <<shared>>
+  [shared/hooks\nuseHydrated и др.] as SH_HK <<shared>>
+}
+
+package "external" {
+  queue "HTTP gateway :80\n(nginx, server-actions / RSC)" as GW <<shared>>
+}
+
+APP --> VIEWS : page.tsx рендерит views (тонкие)
+VIEWS --> WID
+VIEWS --> FEAT
+WID --> FEAT
+WID --> ENT
+FEAT --> ENT
+FEAT --> SH_API
+FEAT --> SH_ST
+ENT --> SH_API
+SH_API --> SH_CFG
+SH_API --> GW : server actions / RSC only
+SH_UI --> SH_ST
+SH_HK --> SH_ST
+
+legend right
+  Направление зависимостей: ВЫСШИЙ слой → НИЗШИЙ,
+  никогда наоборот. Знание нижнего слоя о верхнем запрещено.
+  apiClient (shared/api) — server-only: cookies() через next/headers.
+  Server state — React Query; UI state — zustand (persist+partialize).
+endlegend
+
+note bottom of APP
+  Auth-gate в src/proxy.ts: read jwtToken cookie,
+  редирект между pageConfig.base («/») и pageConfig.auth («/auth»).
+end note
+
+@enduml
