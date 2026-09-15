@@ -1,0 +1,65 @@
+.root {
+	display: flex;
+	flex-direction: column;
+	gap: 12px;
+	padding-block: 14px;
+	padding-inline: 18px;
+	background-color: light-dark(
+		var(--mantine-color-white),
+		var(--mantine-color-dark-8)
+	);
+	border: 1px solid var(--devgate-card-border-color);
+	border-radius: var(--mantine-radius-xl);
+}
+
+.title {
+	margin: 0;
+	font-size: 13px;
+	font-weight: 600;
+	color: light-dark(var(--mantine-color-gray-8), var(--mantine-color-gray-2));
+}
+
+.list {
+	display: flex;
+	flex-direction: column;
+	gap: 8px;
+	padding: 0;
+	margin: 0;
+}
+
+.item {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr) auto;
+	gap: 16px;
+	align-items: baseline;
+	font-size: 12.5px;
+}
+
+.label {
+	overflow: hidden;
+	text-overflow: ellipsis;
+	color: light-dark(var(--mantine-color-gray-5), var(--mantine-color-gray-6));
+	white-space: nowrap;
+}
+
+.value {
+	color: light-dark(var(--mantine-color-gray-8), var(--mantine-color-gray-2));
+	text-align: end;
+}
+
+.errors {
+	display: flex;
+	flex-direction: column;
+	gap: 6px;
+	padding: 0;
+	padding-inline-start: 18px;
+	margin: 0;
+}
+
+.error {
+	font-size: 12.5px;
+	color: light-dark(
+		var(--mantine-color-danger-7),
+		var(--mantine-color-danger-4)
+	);
+}

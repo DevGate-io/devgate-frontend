@@ -4,6 +4,7 @@ const TEAMS = '/teams';
 const PROJECTS = '/projects';
 const ADMIN = '/admin';
 const USERS = '/users';
+const SUMMARIES = '/summaries';
 
 export const pageConfig = {
 	base: '/',
@@ -15,6 +16,7 @@ export const pageConfig = {
 	projects: PROJECTS,
 	admin: ADMIN,
 	users: USERS,
+	summaries: SUMMARIES,
 	profile: '/profile',
 	profileNotifications: '/profile/notifications',
 
@@ -36,6 +38,9 @@ export const pageConfig = {
 	templateRun: (id: string) => `${TEMPLATES}/${id}/run`,
 
 	user: (id: string) => `${USERS}/${id}`,
+
+	newSummary: `${SUMMARIES}/new`,
+	summary: (id: string) => `${SUMMARIES}/${id}`,
 
 	adminUsers: `${ADMIN}/users`,
 	adminIntegrations: `${ADMIN}/integrations`,

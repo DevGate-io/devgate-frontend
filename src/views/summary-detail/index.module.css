@@ -1,0 +1,39 @@
+.root {
+	display: flex;
+	flex-direction: column;
+	gap: 22px;
+}
+
+.meta {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 12px;
+	align-items: center;
+	font-size: 13px;
+	color: light-dark(var(--mantine-color-gray-6), var(--mantine-color-gray-5));
+}
+
+.period {
+	display: inline-flex;
+	gap: 6px;
+	align-items: center;
+}
+
+.content {
+	max-inline-size: 860px;
+	padding-block: 18px;
+	padding-inline: 20px;
+	background-color: light-dark(
+		var(--mantine-color-white),
+		var(--mantine-color-dark-8)
+	);
+	border: 1px solid var(--devgate-card-border-color);
+	border-radius: var(--mantine-radius-xl);
+	box-shadow: var(--devgate-card-shadow);
+}
+
+.pending {
+	margin: 0;
+	font-size: 14px;
+	color: light-dark(var(--mantine-color-gray-6), var(--mantine-color-gray-5));
+}

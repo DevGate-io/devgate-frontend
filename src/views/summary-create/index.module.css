@@ -1,0 +1,12 @@
+.root {
+	display: flex;
+	flex-direction: column;
+	gap: 22px;
+	max-inline-size: 640px;
+}
+
+.form {
+	display: flex;
+	flex-direction: column;
+	gap: 16px;
+}
