@@ -5,7 +5,7 @@ import { ACCESS_TOKEN_KEY, REFRESH_TOKEN_KEY } from '@/shared/constants';
 export const AUTH_COOKIE_OPTIONS = {
 	httpOnly: true,
 	sameSite: 'lax',
-	secure: process.env.NODE_ENV === 'production',
+	secure: process.env.NODE_ENV === 'production' && process.env.COOKIE_SECURE !== 'false',
 	path: '/',
 } as const;
 

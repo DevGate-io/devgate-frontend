@@ -80,9 +80,6 @@ export const proxy = async (request: NextRequest) => {
 	}
 
 	if (isProtected(path) && !isAuthorized) {
-		// const needRegister = await isNeedRegister();
-		// const url = needRegister ? pageConfig.register : pageConfig.admin
-
 		return withAuthCookies(
 			NextResponse.redirect(new URL(pageConfig.auth, request.nextUrl)),
 			refreshedTokens,

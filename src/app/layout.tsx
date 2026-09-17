@@ -3,7 +3,7 @@ import type { PropsWithChildren } from 'react';
 import '@mantine/core/styles.css';
 import '@mantine/notifications/styles.css';
 import '@/shared/styles/global.css';
-import { ColorSchemeScript, mantineHtmlProps } from '@mantine/core';
+import { mantineHtmlProps } from '@mantine/core';
 import type { Metadata } from 'next';
 import { AppProviders } from '@/shared/config/app-providers';
 import { FAVICONS_CONFIG } from '@/shared/config/favicons/constants';
@@ -24,13 +24,6 @@ const RootLayout = async ({ children }: Readonly<PropsWithChildren>) => {
 			{...mantineHtmlProps}
 			data-mantine-color-scheme={colorScheme}
 		>
-			<head>
-				<ColorSchemeScript
-					defaultColorScheme={colorScheme}
-					suppressHydrationWarning
-				/>
-			</head>
-
 			<body className={InterFont.className}>
 				<AppProviders defaultColorScheme={colorScheme}>{children}</AppProviders>
 			</body>

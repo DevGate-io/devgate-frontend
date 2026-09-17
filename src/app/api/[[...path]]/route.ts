@@ -10,7 +10,7 @@ import { generateAuthorizationHeader } from '@/shared/lib/generateAuthorizationH
 export const runtime = 'nodejs';
 export const dynamic = 'force-dynamic';
 
-const FORBIDDEN_REQUEST_HEADERS = ['host', 'content-length'];
+const FORBIDDEN_REQUEST_HEADERS = ['host', 'content-length', 'connection', 'origin', 'upgrade'];
 
 const proxyToBackend = async (request: NextRequest) => {
 	const store = await cookies();

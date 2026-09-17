@@ -1,7 +1,7 @@
 import type { AuditEventType } from '@/entities/audit-event';
 import type { TeamRole, TeamType } from '@/entities/team';
-import { getAuditEvents } from '@/shared/api/audit/get-audit-events';
-import { getTeams } from '@/shared/api/teams/get-teams';
+import { getAuditEvents } from '@/shared/api/audit/get-audit-events.server';
+import { getTeams } from '@/shared/api/teams/get-teams.server';
 
 const ACTIVITY_LIMIT = 5;
 

@@ -4,6 +4,8 @@ import { components } from '@/shared/config/theme/components';
 import { fontSizes, headings } from '@/shared/config/theme/fonts';
 import radius from '@/shared/config/theme/radius';
 
+export { cookieColorSchemeManager } from '@/shared/config/theme/color-scheme-manager';
+
 export const AppTheme = createTheme({
 	colors,
 	primaryColor: 'lavender',
