@@ -15,6 +15,8 @@ export const metadata: Metadata = {
 	icons: FAVICONS_CONFIG,
 };
 
+export const dynamic = 'force-dynamic';
+
 const RootLayout = async ({ children }: Readonly<PropsWithChildren>) => {
 	const colorScheme = await readColorScheme();
 
