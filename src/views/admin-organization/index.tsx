@@ -7,17 +7,21 @@ import type { OrganizationType } from '@/entities/organization';
 import { pageConfig } from '@/shared/config/page.config';
 import { EmptyState } from '@/shared/ui/empty-state';
 import { PageHeader } from '@/shared/ui/page-header';
+import { TableSkeleton } from '@/shared/ui/page-skeleton';
 import { ADMIN_ORGANIZATION_LABELS } from '@/views/admin-organization/constants';
+import { useSelectedOrganization } from '@/views/admin-organization/hooks/use-selected-organization';
 import { OrganizationStructure } from '@/views/admin-organization/ui/organization-structure';
 import css from './index.module.css';
 
 type AdminOrganizationViewProps = {
-	organization: OrganizationType | null;
+	organizations: OrganizationType[];
 };
 
 export const AdminOrganizationView: FC<AdminOrganizationViewProps> = ({
-	organization,
+	organizations,
 }) => {
+	const { organization, isReady } = useSelectedOrganization(organizations);
+
 	if (!organization) {
 		return (
 			<div className={css.root}>
@@ -41,6 +45,10 @@ export const AdminOrganizationView: FC<AdminOrganizationViewProps> = ({
 		);
 	}
 
+	if (!isReady) {
+		return <TableSkeleton rows={6} withToolbar={false} />;
+	}
+
 	return (
 		<div className={css.root}>
 			<PageHeader
@@ -48,7 +56,11 @@ export const AdminOrganizationView: FC<AdminOrganizationViewProps> = ({
 				description={organization.description || undefined}
 			/>
 
-			<OrganizationStructure organization={organization} />
+			{/* Keyed by id so open modals reset when another organization is selected. */}
+			<OrganizationStructure
+				key={organization.id}
+				organization={organization}
+			/>
 		</div>
 	);
 };

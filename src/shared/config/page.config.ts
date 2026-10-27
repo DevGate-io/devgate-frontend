@@ -47,6 +47,7 @@ export const pageConfig = {
 
 	adminUsers: `${ADMIN}/users`,
 	adminOrganization: `${ADMIN}/organization`,
+	adminOrganizationNew: `${ADMIN}/organization/new`,
 	adminIntegrations: `${ADMIN}/integrations`,
 	adminAudit: `${ADMIN}/audit`,
 } as const;

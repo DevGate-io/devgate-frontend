@@ -1,5 +1,4 @@
 export const HEADER_LABELS = {
-	workspace: 'DevGate · Default',
 	actions: 'Действия пользователя',
 	settings: 'Настройки',
 	search: {

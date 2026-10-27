@@ -35,20 +35,27 @@
 	);
 }
 
-.root:hover .chevron {
-	color: light-dark(
-		var(--mantine-color-lavender-6),
-		var(--mantine-color-lavender-3)
-	);
-}
-
 .root:focus-visible {
 	outline: 2px solid var(--mantine-color-lavender-5);
 	outline-offset: 2px;
+}
+
+.label {
+	max-inline-size: 16rem;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
 }
 
 .chevron {
 	display: inline-flex;
 	color: light-dark(var(--mantine-color-gray-6), var(--mantine-color-gray-5));
 	transition: color var(--devgate-transition-fast);
+}
+
+.root:hover .chevron {
+	color: light-dark(
+		var(--mantine-color-lavender-6),
+		var(--mantine-color-lavender-3)
+	);
 }

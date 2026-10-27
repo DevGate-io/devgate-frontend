@@ -10,13 +10,15 @@ import { OrganizationFields } from '@/features/organization-setup-form/ui/organi
 import css from './index.module.css';
 
 type OrganizationSetupFormProps = {
+	redirectTo: string;
 	className?: string;
 };
 
 export const OrganizationSetupForm: FC<OrganizationSetupFormProps> = ({
+	redirectTo,
 	className,
 }) => {
-	const { form, handlers, state } = useOrganizationSetupForm();
+	const { form, handlers, state } = useOrganizationSetupForm(redirectTo);
 
 	return (
 		<form

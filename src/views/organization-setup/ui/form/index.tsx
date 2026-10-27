@@ -1,5 +1,6 @@
 import { Card, Stack, Text, Title } from '@mantine/core';
 import { OrganizationSetupForm } from '@/features/organization-setup-form';
+import { pageConfig } from '@/shared/config/page.config';
 import { ORGANIZATION_SETUP_CARD_LABELS } from '@/views/organization-setup/constants';
 import css from './index.module.css';
 
@@ -15,7 +16,10 @@ export const OrganizationSetupFormCard = () => {
 				</Text>
 			</Stack>
 
-			<OrganizationSetupForm className={css.form} />
+			<OrganizationSetupForm
+				className={css.form}
+				redirectTo={pageConfig.base}
+			/>
 		</Card>
 	);
 };

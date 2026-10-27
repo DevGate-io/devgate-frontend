@@ -13,9 +13,9 @@ import {
 import type { OrganizationSetupFormStateType } from '@/features/organization-setup-form/types';
 import { createOrganization } from '@/shared/api/organizations/create-organization';
 import { ORGANIZATION_QUERY_KEYS } from '@/shared/api/organizations/query-keys';
-import { pageConfig } from '@/shared/config/page.config';
+import { useOrganizationStore } from '@/shared/stores/use-organization-store';
 
-export const useOrganizationSetupForm = () => {
+export const useOrganizationSetupForm = (redirectTo: string) => {
 	const router = useRouter();
 	const queryClient = useQueryClient();
 
@@ -32,15 +32,19 @@ export const useOrganizationSetupForm = () => {
 		OrganizationSetupFormStateType
 	>((state) => createOrganization(buildCreateOrganizationDto(state)), {
 		onSuccess: (created) => {
-			// Seed the cache so the setup gate in the authorized layout does not
-			// bounce back here on a stale empty list.
-			queryClient.setQueryData([ORGANIZATION_QUERY_KEYS.LIST], [created]);
+			// Append to the cached list so the setup gate does not bounce back on a
+			// stale empty list and the header switcher shows the new organization.
+			queryClient.setQueryData<OrganizationType[]>(
+				[ORGANIZATION_QUERY_KEYS.LIST],
+				(prev = []) => [...prev, created],
+			);
+			useOrganizationStore.getState().selectOrganization(created.id);
 			notifications.show({
 				color: 'green',
 				title: ORGANIZATION_SETUP_FORM_LABELS.successTitle,
 				message: ORGANIZATION_SETUP_FORM_LABELS.successMessage,
 			});
-			router.replace(pageConfig.base);
+			router.replace(redirectTo);
 			router.refresh();
 		},
 		onError: (error) => {
