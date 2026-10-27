@@ -1,7 +1,7 @@
 import type { UseFormReturnType } from '@mantine/form';
 import clsx from 'clsx';
 import type { FC } from 'react';
-import { MAX_DEPARTMENT_DEPTH } from '@/features/organization-setup-form/models/organization-setup-form.constants';
+import { MAX_DEPARTMENT_DEPTH } from '@/entities/organization';
 import type {
 	DepartmentFormNodeType,
 	DepartmentHandlersType,

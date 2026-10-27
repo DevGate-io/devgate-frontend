@@ -1,8 +1,10 @@
+import {
+	MAX_DEPARTMENT_DEPTH,
+	ORGANIZATION_DESCRIPTION_MAX_LENGTH,
+	ORGANIZATION_NAME_MAX_LENGTH,
+} from '@/entities/organization';
 import type { OrganizationSetupFormStateType } from '@/features/organization-setup-form/types';
 
-export const MAX_DEPARTMENT_DEPTH = 3;
-export const NAME_MAX_LENGTH = 255;
-export const DESCRIPTION_MAX_LENGTH = 1000;
 export const DEPARTMENTS_ROOT_PATH = 'departments';
 
 export const ORGANIZATION_SETUP_FORM_DEFAULT_STATE: OrganizationSetupFormStateType =
@@ -17,9 +19,9 @@ const checkName = (requiredMessage: string) => (value: string) => {
 
 	if (trimmed.length === 0) return requiredMessage;
 
-	return trimmed.length <= NAME_MAX_LENGTH
+	return trimmed.length <= ORGANIZATION_NAME_MAX_LENGTH
 		? null
-		: `Не длиннее ${NAME_MAX_LENGTH} символов`;
+		: `Не длиннее ${ORGANIZATION_NAME_MAX_LENGTH} символов`;
 };
 
 export const ORGANIZATION_SETUP_FORM_VALIDATORS = {
@@ -28,9 +30,9 @@ export const ORGANIZATION_SETUP_FORM_VALIDATORS = {
 	},
 	description: {
 		check: (value: string) =>
-			value.trim().length <= DESCRIPTION_MAX_LENGTH
+			value.trim().length <= ORGANIZATION_DESCRIPTION_MAX_LENGTH
 				? null
-				: `Не длиннее ${DESCRIPTION_MAX_LENGTH} символов`,
+				: `Не длиннее ${ORGANIZATION_DESCRIPTION_MAX_LENGTH} символов`,
 	},
 	departmentName: {
 		check: checkName('Укажите название отдела'),

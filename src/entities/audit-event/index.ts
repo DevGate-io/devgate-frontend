@@ -26,6 +26,10 @@ export enum AuditAction {
 	ROLE_CHANGED = 'user.role_changed',
 
 	ORGANIZATION_CREATED = 'organization.created',
+
+	DEPARTMENT_CREATED = 'department.created',
+	DEPARTMENT_UPDATED = 'department.updated',
+	DEPARTMENT_DELETED = 'department.deleted',
 }
 
 export enum AuditTargetType {
@@ -36,6 +40,7 @@ export enum AuditTargetType {
 	USER = 'user',
 	INTEGRATION = 'integration',
 	ORGANIZATION = 'organization',
+	DEPARTMENT = 'department',
 }
 
 export type AuditEventType = {

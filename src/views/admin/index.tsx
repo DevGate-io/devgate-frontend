@@ -15,6 +15,14 @@ const SECTIONS: AdminSectionType[] = [
 		available: true,
 	},
 	{
+		id: 'organization',
+		title: 'Организация',
+		description:
+			'Структура организации: отделы и подотделы. Добавляйте, переименовывайте и удаляйте их.',
+		href: pageConfig.adminOrganization,
+		available: true,
+	},
+	{
 		id: 'integrations',
 		title: 'Интеграции',
 		description:

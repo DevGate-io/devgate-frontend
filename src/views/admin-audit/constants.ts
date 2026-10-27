@@ -43,6 +43,9 @@ export const AUDIT_ACTION_COLOR: Record<AuditAction, string> = {
 	[AuditAction.USER_UPDATED]: 'sky',
 	[AuditAction.USER_DELETED]: 'danger',
 	[AuditAction.ORGANIZATION_CREATED]: 'mint',
+	[AuditAction.DEPARTMENT_CREATED]: 'mint',
+	[AuditAction.DEPARTMENT_UPDATED]: 'sky',
+	[AuditAction.DEPARTMENT_DELETED]: 'danger',
 };
 
 export const TARGET_TYPE_LABEL: Record<AuditTargetType, string> = {
@@ -53,6 +56,7 @@ export const TARGET_TYPE_LABEL: Record<AuditTargetType, string> = {
 	[AuditTargetType.USER]: 'Пользователь',
 	[AuditTargetType.INTEGRATION]: 'Интеграция',
 	[AuditTargetType.ORGANIZATION]: 'Организация',
+	[AuditTargetType.DEPARTMENT]: 'Отдел',
 };
 
 export const ADMIN_AUDIT_PARAM_KEYS = {

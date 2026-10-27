@@ -24,4 +24,7 @@ export const AUDIT_ACTION_LABEL: Record<AuditAction, string> = {
 	[AuditAction.USER_DELETED]: 'Удаление пользователя',
 	[AuditAction.USER_UPDATED]: 'Изменение пользователя',
 	[AuditAction.ORGANIZATION_CREATED]: 'Создание организации',
+	[AuditAction.DEPARTMENT_CREATED]: 'Создание отдела',
+	[AuditAction.DEPARTMENT_UPDATED]: 'Изменение отдела',
+	[AuditAction.DEPARTMENT_DELETED]: 'Удаление отдела',
 };

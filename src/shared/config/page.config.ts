@@ -46,6 +46,7 @@ export const pageConfig = {
 	summary: (id: string) => `${SUMMARIES}/${id}`,
 
 	adminUsers: `${ADMIN}/users`,
+	adminOrganization: `${ADMIN}/organization`,
 	adminIntegrations: `${ADMIN}/integrations`,
 	adminAudit: `${ADMIN}/audit`,
 } as const;

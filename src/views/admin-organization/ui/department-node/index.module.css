@@ -1,0 +1,38 @@
+.item {
+	display: flex;
+	flex-direction: column;
+	gap: 8px;
+}
+
+.card {
+	display: flex;
+	gap: 12px;
+	align-items: flex-start;
+	justify-content: space-between;
+	padding-block: 10px;
+	padding-inline: 14px;
+	border: 1px solid var(--devgate-card-border-color);
+	border-radius: var(--mantine-radius-lg);
+}
+
+.text {
+	display: flex;
+	flex-direction: column;
+	gap: 2px;
+	min-inline-size: 0;
+}
+
+.name {
+	margin: 0;
+	font-size: 14px;
+	font-weight: 600;
+	overflow-wrap: anywhere;
+}
+
+.description {
+	margin: 0;
+	font-size: 13px;
+	line-height: 1.4;
+	color: light-dark(var(--mantine-color-gray-6), var(--mantine-color-gray-5));
+	overflow-wrap: anywhere;
+}
