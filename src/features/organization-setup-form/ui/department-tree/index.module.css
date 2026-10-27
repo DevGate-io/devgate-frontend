@@ -1,0 +1,13 @@
+.list {
+	display: flex;
+	flex-direction: column;
+	gap: 8px;
+	padding: 0;
+	margin: 0;
+	list-style: none;
+}
+
+.nested {
+	padding-inline-start: 16px;
+	border-inline-start: 1px solid var(--devgate-card-divider-color);
+}

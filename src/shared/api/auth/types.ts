@@ -1,4 +1,4 @@
-import type { Role, User } from '@/entities/user';
+import type { User } from '@/entities/user';
 
 export type AuthDto = {
 	email: string;
@@ -7,7 +7,6 @@ export type AuthDto = {
 
 export type RegisterDto = AuthDto & {
 	fullName: string;
-	role: Role;
 };
 
 export type AccessTokenResponse = {

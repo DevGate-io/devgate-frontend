@@ -2,6 +2,7 @@
 
 import { AppShell } from '@mantine/core';
 import type { FC, PropsWithChildren } from 'react';
+import { OrganizationSetupGate } from '@/features/organization-setup-gate';
 import { APP_SHELL_BREAKPOINTS } from '@/shared/config/media-queries';
 import { useSidebarStore } from '@/shared/stores/sidebar';
 import { ActivityPanel } from '@/widgets/activity-panel';
@@ -57,7 +58,9 @@ const AuthorizedLayout: FC<PropsWithChildren> = ({ children }) => {
 				<Sidebar />
 			</AppShell.Navbar>
 
-			<AppShell.Main>{children}</AppShell.Main>
+			<AppShell.Main>
+				<OrganizationSetupGate>{children}</OrganizationSetupGate>
+			</AppShell.Main>
 
 			<AppShell.Aside>
 				<ActivityPanel />

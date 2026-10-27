@@ -20,6 +20,7 @@ const protectedPrefixes = [
 	pageConfig.users,
 	pageConfig.profile,
 	pageConfig.summaries,
+	pageConfig.setup,
 ];
 
 // `refreshedTokens` on the response → browser persists them for next requests;
@@ -106,5 +107,6 @@ export const config = {
 		'/users/:path*',
 		'/profile/:path*',
 		'/summaries/:path*',
+		'/setup/:path*',
 	],
 };

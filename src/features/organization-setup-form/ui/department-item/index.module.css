@@ -1,0 +1,10 @@
+.item {
+	display: flex;
+	flex-direction: column;
+	gap: 8px;
+}
+
+.input {
+	flex: 1;
+	min-inline-size: 0;
+}

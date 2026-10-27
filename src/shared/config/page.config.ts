@@ -5,11 +5,14 @@ const PROJECTS = '/projects';
 const ADMIN = '/admin';
 const USERS = '/users';
 const SUMMARIES = '/summaries';
+const SETUP = '/setup';
 
 export const pageConfig = {
 	base: '/',
 	auth: '/auth',
 	register: '/register',
+	setup: SETUP,
+	setupOrganization: `${SETUP}/organization`,
 	catalog: CATALOG,
 	templates: TEMPLATES,
 	teams: TEAMS,

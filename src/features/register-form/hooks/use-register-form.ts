@@ -34,7 +34,7 @@ export const useRegisterForm = () => {
 	>((data) => performRegister(data), {
 		onSuccess: async ({ accessToken, refreshToken }) => {
 			await setAuthCookies(accessToken, refreshToken);
-			router.replace(pageConfig.base);
+			router.replace(pageConfig.setupOrganization);
 			router.refresh();
 		},
 		onError: (error) => {

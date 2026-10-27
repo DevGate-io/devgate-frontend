@@ -1,0 +1,72 @@
+import { useForm } from '@mantine/form';
+import { notifications } from '@mantine/notifications';
+import { useRouter } from 'next/navigation';
+import { useMutation, useQueryClient } from 'react-query';
+import type { OrganizationType } from '@/entities/organization';
+import { buildCreateOrganizationDto } from '@/features/organization-setup-form/lib/build-create-organization-dto';
+import { createDepartmentNode } from '@/features/organization-setup-form/lib/create-department-node';
+import { validateOrganizationSetupForm } from '@/features/organization-setup-form/lib/validate-organization-setup-form';
+import {
+	ORGANIZATION_SETUP_FORM_DEFAULT_STATE,
+	ORGANIZATION_SETUP_FORM_LABELS,
+} from '@/features/organization-setup-form/models/organization-setup-form.constants';
+import type { OrganizationSetupFormStateType } from '@/features/organization-setup-form/types';
+import { createOrganization } from '@/shared/api/organizations/create-organization';
+import { ORGANIZATION_QUERY_KEYS } from '@/shared/api/organizations/query-keys';
+import { pageConfig } from '@/shared/config/page.config';
+
+export const useOrganizationSetupForm = () => {
+	const router = useRouter();
+	const queryClient = useQueryClient();
+
+	const form = useForm<OrganizationSetupFormStateType>({
+		mode: 'uncontrolled',
+		validateInputOnBlur: true,
+		validate: validateOrganizationSetupForm,
+		initialValues: ORGANIZATION_SETUP_FORM_DEFAULT_STATE,
+	});
+
+	const mutation = useMutation<
+		OrganizationType,
+		unknown,
+		OrganizationSetupFormStateType
+	>((state) => createOrganization(buildCreateOrganizationDto(state)), {
+		onSuccess: (created) => {
+			// Seed the cache so the setup gate in the authorized layout does not
+			// bounce back here on a stale empty list.
+			queryClient.setQueryData([ORGANIZATION_QUERY_KEYS.LIST], [created]);
+			notifications.show({
+				color: 'green',
+				title: ORGANIZATION_SETUP_FORM_LABELS.successTitle,
+				message: ORGANIZATION_SETUP_FORM_LABELS.successMessage,
+			});
+			router.replace(pageConfig.base);
+			router.refresh();
+		},
+		onError: (error) => {
+			notifications.show({
+				color: 'danger',
+				title: ORGANIZATION_SETUP_FORM_LABELS.errorTitle,
+				message:
+					error instanceof Error
+						? error.message
+						: ORGANIZATION_SETUP_FORM_LABELS.errorMessage,
+			});
+		},
+	});
+
+	return {
+		form,
+		handlers: {
+			handleSubmit: (state: OrganizationSetupFormStateType) =>
+				mutation.mutate(state),
+			handleAddDepartment: (listPath: string) =>
+				form.insertListItem(listPath, createDepartmentNode()),
+			handleRemoveDepartment: (listPath: string, index: number) =>
+				form.removeListItem(listPath, index),
+		},
+		state: {
+			isLoading: mutation.isLoading,
+		},
+	};
+};
