@@ -16,4 +16,5 @@ export const API_URLS = {
 	notifications: '/notifications',
 	subscriptions: '/subscriptions',
 	summaries: '/summaries',
+	readme: '/readme',
 } as const;

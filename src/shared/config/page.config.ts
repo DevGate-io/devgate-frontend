@@ -50,4 +50,5 @@ export const pageConfig = {
 	adminOrganizationNew: `${ADMIN}/organization/new`,
 	adminIntegrations: `${ADMIN}/integrations`,
 	adminAudit: `${ADMIN}/audit`,
+	adminReadme: `${ADMIN}/readme`,
 } as const;

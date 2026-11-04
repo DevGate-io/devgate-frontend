@@ -13,6 +13,7 @@ import {
 } from '@/views/service-detail/constants';
 import type { ServiceGraphType } from '@/views/service-detail/lib/compute-service-graph';
 import { DependenciesTab } from '@/views/service-detail/ui/dependencies-tab';
+import { DocsTab } from '@/views/service-detail/ui/docs-tab';
 import { EmptyTab } from '@/views/service-detail/ui/empty-tab';
 import { OverviewTab } from '@/views/service-detail/ui/overview-tab';
 import { ServiceHeaderSection } from '@/views/service-detail/ui/service-header-section';
@@ -83,12 +84,7 @@ export const ServiceDetailView: FC<ServiceDetailViewProps> = ({
 				</Tabs.Panel>
 
 				<Tabs.Panel value={SERVICE_DETAIL_TABS.docs} pt='md'>
-					<EmptyTab
-						title={SERVICE_DETAIL_LABELS.docsTitle}
-						description={SERVICE_DETAIL_LABELS.docsEmpty}
-						href={service.docsUrl}
-						linkLabel={SERVICE_DETAIL_LABELS.openDocs}
-					/>
+					<DocsTab serviceId={service.id} docsUrl={service.docsUrl} />
 				</Tabs.Panel>
 
 				<Tabs.Panel value={SERVICE_DETAIL_TABS.dependencies} pt='md'>

@@ -38,6 +38,14 @@ const SECTIONS: AdminSectionType[] = [
 		href: pageConfig.adminAudit,
 		available: true,
 	},
+	{
+		id: 'readme',
+		title: 'Документация',
+		description:
+			'Шаблоны README, LLM-провайдеры и журнал push-событий для генератора документации.',
+		href: pageConfig.adminReadme,
+		available: true,
+	},
 ];
 
 export const AdminView: FC = () => {

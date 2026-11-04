@@ -1,0 +1,147 @@
+export type ReadmeTriggerMode = 'every_push' | 'relevant_changes' | 'manual';
+
+export type ReadmeCommitMode = 'direct' | 'pull_request';
+
+export type ReadmeGenerationStatus =
+	| 'queued'
+	| 'running'
+	| 'succeeded'
+	| 'failed'
+	| 'skipped';
+
+export type ReadmeCommitStatus =
+	| 'none'
+	| 'pending'
+	| 'committed'
+	| 'failed'
+	| 'skipped';
+
+export type ReadmeReviewStatus =
+	| 'none'
+	| 'pending'
+	| 'approved'
+	| 'rejected'
+	| 'superseded';
+
+export type ReadmeProviderKind = 'ollama' | 'openai';
+
+export type ReadmeTemplateSummaryType = {
+	id: string;
+	name: string;
+	isDefault: boolean;
+	language: string;
+};
+
+export type ReadmeTemplateType = ReadmeTemplateSummaryType & {
+	description: string | null;
+	content: string;
+	requiredSections: string[];
+	isActive: boolean;
+	createdAt: string;
+	updatedAt: string;
+};
+
+export type ReadmeProviderSummaryType = {
+	id: string;
+	name: string;
+	kind: ReadmeProviderKind;
+	model: string;
+	isDefault: boolean;
+	hasApiKey: boolean;
+};
+
+export type ReadmeProviderType = ReadmeProviderSummaryType & {
+	baseUrl: string;
+	apiKeyMasked: string | null;
+	isActive: boolean;
+	createdAt: string;
+	updatedAt: string;
+};
+
+export type ReadmeGenerationSummaryType = {
+	id: string;
+	version: number;
+	trigger: string;
+	status: ReadmeGenerationStatus;
+	reviewStatus: ReadmeReviewStatus;
+	commitStatus: ReadmeCommitStatus;
+	commitSha: string | null;
+	commitUrl: string | null;
+	createdAt: string;
+};
+
+export type ReadmeGenerationType = ReadmeGenerationSummaryType & {
+	serviceId: string;
+	branch: string;
+	provider: Record<string, unknown> | null;
+	content: string | null;
+	originalContent: string | null;
+	diff: string | null;
+	reviewStatus: ReadmeReviewStatus;
+	reviewedBy: string | null;
+	reviewedAt: string | null;
+	reviewComment: string | null;
+	editedBy: string | null;
+	editedAt: string | null;
+	sourceSha: string | null;
+	skipReason: string | null;
+	error: string | null;
+	sources: Record<string, unknown> | null;
+	startedAt: string | null;
+	finishedAt: string | null;
+};
+
+export type ReadmeSettingsType = {
+	serviceId: string;
+	configured: boolean;
+	enabled: boolean;
+	integrationId: string | null;
+	repoFullName: string | null;
+	branch: string;
+	outputPath: string;
+	reviewRequired: boolean;
+	autoCommit: boolean;
+	commitMode: ReadmeCommitMode;
+	commitMarker: string;
+	skipCi: boolean;
+	triggerMode: ReadmeTriggerMode;
+	cooldownSeconds: number;
+	template: ReadmeTemplateSummaryType | null;
+	provider: ReadmeProviderSummaryType | null;
+	lastGeneration: ReadmeGenerationSummaryType | null;
+	lastGeneratedAt: string | null;
+};
+
+export type CurrentReadmeType = {
+	serviceId: string;
+	generationId: string;
+	version: number;
+	content: string;
+	commitStatus: ReadmeCommitStatus;
+	commitSha: string | null;
+	commitUrl: string | null;
+	updatedAt: string;
+};
+
+export type ReadmePushEventTargetType = {
+	serviceId: string;
+	settingsId: string;
+	status: string;
+	reason: string | null;
+	generationId: string | null;
+};
+
+export type ReadmePushEventType = {
+	id: string;
+	deliveryId: string | null;
+	integrationId: string;
+	repoFullName: string;
+	ref: string;
+	branch: string;
+	beforeSha: string | null;
+	afterSha: string;
+	pusher: string | null;
+	sender: string | null;
+	createdAt: string;
+	targets: ReadmePushEventTargetType[];
+};
