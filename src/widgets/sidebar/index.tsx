@@ -1,5 +1,6 @@
 'use client';
 
+import { useFeatureFlags } from '@/shared/config/app-providers/feature-flags-provider';
 import { useSidebarStore } from '@/shared/stores/sidebar';
 import { SIDEBAR_LABELS, SIDEBAR_SECTIONS } from '@/widgets/sidebar/constants';
 import { Brand } from '@/widgets/sidebar/ui/brand';
@@ -9,6 +10,7 @@ import css from './index.module.css';
 
 export const Sidebar = () => {
 	const isCollapsed = useSidebarStore((state) => state.navbar.isCollapsed);
+	const featureFlags = useFeatureFlags();
 
 	return (
 		<nav
@@ -26,11 +28,15 @@ export const Sidebar = () => {
 				>
 					<h2 className={css.title}>{section.label}</h2>
 					<ul className={css.list}>
-						{section.items.map((item) => (
-							<li key={item.id}>
-								<NavItem href={item.href} label={item.label} />
-							</li>
-						))}
+						{section.items
+							.filter(
+								(item) => !item.featureFlag || featureFlags[item.featureFlag],
+							)
+							.map((item) => (
+								<li key={item.id}>
+									<NavItem href={item.href} label={item.label} />
+								</li>
+							))}
 					</ul>
 				</section>
 			))}

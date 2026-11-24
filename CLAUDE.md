@@ -55,6 +55,16 @@ UX direction (spec §13): top-nav `Catalog / Templates / My Services / Teams / M
 - **Изображения** — `<Picture>` из `shared/ui/picture`, **не** `next/image`. SVG-иконки: декоративные → `aria-hidden`; информативные → `<title>`+`role="img"` или `aria-label` на кнопке-родителе.
 - **Запреты:** `<div onClick>`, inline-стили (кроме динамических), хардкод цветов, физические свойства отступов, магические строки в JSX.
 
+## Feature flags
+
+Флаги — серверный env, читаются в рантайме (НЕ `NEXT_PUBLIC_*`, он вшивается при сборке).
+`shared/config/feature-flags/get-feature-flags.ts` (server) → `app/layout.tsx` →
+`FeatureFlagsProvider` → `useFeatureFlags()` в client-компонентах. Сейчас один флаг:
+`FEATURE_DAILY_SUMMARY=true` включает раздел «Саммари» (по умолчанию выключен: пункт sidebar
+скрыт через `featureFlag` в `widgets/sidebar/constants.ts`, `/summaries*` → 404 в `proxy.ts` и
+`notFound()` на страницах). В k8s значение приходит из ConfigMap `devgate-feature-flags`.
+Новый флаг: поле в `FeatureFlagsType` + `DEFAULT_FEATURE_FLAGS` + чтение env в `getFeatureFlags`.
+
 ## Repository layout
 
 The actual Next.js project lives in `src/`, **not** at the repo root. Run all `pnpm` commands from `src/`. The git hooks in `.githooks/` `cd src` before invoking pnpm — keep this in mind when scripting from the repo root.

@@ -7,6 +7,7 @@ import { mantineHtmlProps } from '@mantine/core';
 import type { Metadata } from 'next';
 import { AppProviders } from '@/shared/config/app-providers';
 import { FAVICONS_CONFIG } from '@/shared/config/favicons/constants';
+import { getFeatureFlags } from '@/shared/config/feature-flags/get-feature-flags';
 import { InterFont } from '@/shared/config/fonts';
 import { readColorScheme } from '@/shared/lib/color-scheme';
 
@@ -27,7 +28,12 @@ const RootLayout = async ({ children }: Readonly<PropsWithChildren>) => {
 			data-mantine-color-scheme={colorScheme}
 		>
 			<body className={InterFont.className}>
-				<AppProviders defaultColorScheme={colorScheme}>{children}</AppProviders>
+				<AppProviders
+					defaultColorScheme={colorScheme}
+					featureFlags={getFeatureFlags()}
+				>
+					{children}
+				</AppProviders>
 			</body>
 		</html>
 	);

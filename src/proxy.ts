@@ -1,6 +1,7 @@
 import { type NextRequest, NextResponse } from 'next/server';
 import { fetchRefreshedTokens } from '@/shared/api/auth/fetch-refreshed-tokens';
 import type { AccessTokenResponse } from '@/shared/api/auth/types';
+import { getFeatureFlags } from '@/shared/config/feature-flags/get-feature-flags';
 import { pageConfig } from '@/shared/config/page.config';
 import { ACCESS_TOKEN_KEY, REFRESH_TOKEN_KEY } from '@/shared/constants';
 import {
@@ -46,6 +47,9 @@ const isProtected = (path: string) =>
 			: path === prefix || path.startsWith(`${prefix}/`),
 	);
 
+const isSummariesPath = (path: string) =>
+	path === pageConfig.summaries || path.startsWith(`${pageConfig.summaries}/`);
+
 export const proxy = async (request: NextRequest) => {
 	const path = request.nextUrl.pathname;
 	const isAuthPath = path === pageConfig.auth;
@@ -71,6 +75,19 @@ export const proxy = async (request: NextRequest) => {
 	}
 
 	const isAuthorized = !!accessToken && !isTokenExpired(accessToken);
+
+	// Экспериментальный daily-summary: при выключенном флаге раздела «нет» — 404.
+	if (
+		isAuthorized &&
+		isSummariesPath(path) &&
+		!getFeatureFlags().dailySummary
+	) {
+		return withAuthCookies(
+			NextResponse.rewrite(new URL('/not-found', request.nextUrl)),
+			refreshedTokens,
+			isAuthorized,
+		);
+	}
 
 	if (isAuthorized && isAuthPath) {
 		return withAuthCookies(
