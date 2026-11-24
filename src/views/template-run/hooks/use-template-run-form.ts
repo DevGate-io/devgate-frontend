@@ -11,6 +11,7 @@ import {
 	runTemplate,
 } from '@/shared/api/templates/run-template';
 import { pageConfig } from '@/shared/config/page.config';
+import { getApiErrorMessage } from '@/shared/lib/get-api-error-message';
 import { TEMPLATE_RUN_LABELS } from '@/views/template-run/constants';
 import { buildFormDefaults } from '@/views/template-run/lib/build-form-defaults';
 import { buildRunTemplateDto } from '@/views/template-run/lib/build-run-template-dto';
@@ -53,10 +54,7 @@ export const useTemplateRunForm = (template: TemplateType) => {
 				notifications.show({
 					color: 'danger',
 					title: TEMPLATE_RUN_LABELS.errorTitle,
-					message:
-						error instanceof Error
-							? error.message
-							: TEMPLATE_RUN_LABELS.errorMessage,
+					message: getApiErrorMessage(error, TEMPLATE_RUN_LABELS.errorMessage),
 				});
 			},
 		},

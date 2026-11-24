@@ -10,8 +10,8 @@ export type RunTemplateDtoType = {
 	projectId: string;
 };
 
-// Backend returns `{ service: <raw Service JSON> }` — the created Service passed
-// through as-is from catalog-service, not a dedicated scaffolder-service DTO.
+// devgate-core-service returns `{ service: <ServiceResponse> }` — the Service created in the
+// catalog during the run, in the same shape as `GET /services/{id}`.
 type RunTemplateResponseType = {
 	service: ServiceType;
 };
