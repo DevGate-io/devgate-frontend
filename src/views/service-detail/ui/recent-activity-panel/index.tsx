@@ -1,11 +1,12 @@
 import { Badge } from '@mantine/core';
 import type { FC } from 'react';
-import type { AuditEventType } from '@/entities/audit-event';
+import type { AuditAction, AuditEventType } from '@/entities/audit-event';
 import { ContentBuilder } from '@/shared/ui/content-builder';
 import { EmptyState } from '@/shared/ui/empty-state';
 import {
 	AUDIT_ACTION_COLOR,
-	AUDIT_ACTION_LABEL,
+	DEFAULT_AUDIT_ACTION_COLOR,
+	getAuditActionLabel,
 } from '@/views/admin-audit/constants';
 import { formatEventTime } from '@/views/admin-audit/lib/format-event-time';
 import { SERVICE_DETAIL_LABELS } from '@/views/service-detail/constants';
@@ -40,11 +41,14 @@ export const RecentActivityPanel: FC<RecentActivityPanelProps> = ({
 								<div className={css.row}>
 									<Badge
 										variant='light'
-										color={AUDIT_ACTION_COLOR[event.action]}
+										color={
+											AUDIT_ACTION_COLOR[event.action as AuditAction] ??
+											DEFAULT_AUDIT_ACTION_COLOR
+										}
 										radius='sm'
 										size='sm'
 									>
-										{AUDIT_ACTION_LABEL[event.action]}
+										{getAuditActionLabel(event.action)}
 									</Badge>
 									<time className={css.time} dateTime={event.createdAt}>
 										{formatEventTime(event.createdAt)}

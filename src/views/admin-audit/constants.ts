@@ -1,7 +1,10 @@
 import { AuditAction, AuditTargetType } from '@/entities/audit-event';
-import { AUDIT_ACTION_LABEL } from '@/entities/audit-event/labels';
+import {
+	AUDIT_ACTION_LABEL,
+	getAuditActionLabel,
+} from '@/entities/audit-event/labels';
 
-export { AUDIT_ACTION_LABEL };
+export { AUDIT_ACTION_LABEL, getAuditActionLabel };
 
 export const ADMIN_AUDIT_LABELS = {
 	title: 'Audit-лог',
@@ -30,6 +33,10 @@ export const AUDIT_ACTION_COLOR: Record<AuditAction, string> = {
 	[AuditAction.SERVICE_UPDATED]: 'sky',
 	[AuditAction.SERVICE_DELETED]: 'danger',
 	[AuditAction.TEMPLATE_USED]: 'lavender',
+	[AuditAction.SECRET_CREATED]: 'mint',
+	[AuditAction.SECRET_UPDATED]: 'sky',
+	[AuditAction.SECRET_DELETED]: 'danger',
+	[AuditAction.SECRET_ROTATED]: 'peach',
 	[AuditAction.ROLE_CHANGED]: 'peach',
 	[AuditAction.TEAM_MEMBER_ADDED]: 'mint',
 	[AuditAction.TEAM_MEMBER_REMOVED]: 'gray',
@@ -46,17 +53,34 @@ export const AUDIT_ACTION_COLOR: Record<AuditAction, string> = {
 	[AuditAction.DEPARTMENT_CREATED]: 'mint',
 	[AuditAction.DEPARTMENT_UPDATED]: 'sky',
 	[AuditAction.DEPARTMENT_DELETED]: 'danger',
+	[AuditAction.SUMMARY_GENERATED]: 'lavender',
+	[AuditAction.README_GENERATED]: 'mint',
+	[AuditAction.README_GENERATION_FAILED]: 'danger',
+	[AuditAction.README_REVIEW_REQUESTED]: 'peach',
+	[AuditAction.README_REVIEW_EDITED]: 'sky',
+	[AuditAction.README_REVIEW_APPROVED]: 'mint',
+	[AuditAction.README_REVIEW_REJECTED]: 'gray',
+	[AuditAction.README_TEMPLATE_CREATED]: 'mint',
+	[AuditAction.README_TEMPLATE_UPDATED]: 'sky',
+	[AuditAction.README_TEMPLATE_DELETED]: 'danger',
+	[AuditAction.README_SETTINGS_UPDATED]: 'sky',
 };
+
+export const DEFAULT_AUDIT_ACTION_COLOR = 'gray';
 
 export const TARGET_TYPE_LABEL: Record<AuditTargetType, string> = {
 	[AuditTargetType.PROJECT]: 'Проект',
 	[AuditTargetType.SERVICE]: 'Сервис',
 	[AuditTargetType.TEMPLATE]: 'Шаблон',
+	[AuditTargetType.SECRET]: 'Секрет',
 	[AuditTargetType.TEAM]: 'Команда',
 	[AuditTargetType.USER]: 'Пользователь',
 	[AuditTargetType.INTEGRATION]: 'Интеграция',
 	[AuditTargetType.ORGANIZATION]: 'Организация',
 	[AuditTargetType.DEPARTMENT]: 'Отдел',
+	[AuditTargetType.SUMMARY]: 'Саммари',
+	[AuditTargetType.README_GENERATION]: 'Генерация README',
+	[AuditTargetType.README_TEMPLATE]: 'Шаблон README',
 };
 
 export const ADMIN_AUDIT_PARAM_KEYS = {

@@ -1,12 +1,17 @@
 import { Badge } from '@mantine/core';
 import Link from 'next/link';
 import type { FC } from 'react';
-import type { AuditEventType } from '@/entities/audit-event';
+import type {
+	AuditAction,
+	AuditEventType,
+	AuditTargetType,
+} from '@/entities/audit-event';
 import { pageConfig } from '@/shared/config/page.config';
 import {
 	ADMIN_AUDIT_LABELS,
 	AUDIT_ACTION_COLOR,
-	AUDIT_ACTION_LABEL,
+	DEFAULT_AUDIT_ACTION_COLOR,
+	getAuditActionLabel,
 	TARGET_TYPE_LABEL,
 } from '@/views/admin-audit/constants';
 import { formatEventTime } from '@/views/admin-audit/lib/format-event-time';
@@ -40,16 +45,20 @@ export const AuditRow: FC<AuditRowProps> = ({ event, actorName }) => {
 			<td className={css.actionCell}>
 				<Badge
 					variant='light'
-					color={AUDIT_ACTION_COLOR[event.action]}
+					color={
+						AUDIT_ACTION_COLOR[event.action as AuditAction] ??
+						DEFAULT_AUDIT_ACTION_COLOR
+					}
 					radius='sm'
 					size='sm'
 				>
-					{AUDIT_ACTION_LABEL[event.action]}
+					{getAuditActionLabel(event.action)}
 				</Badge>
 			</td>
 			<td className={css.targetCell}>
 				<span className={css.targetType}>
-					{TARGET_TYPE_LABEL[event.target.type]}
+					{TARGET_TYPE_LABEL[event.target.type as AuditTargetType] ??
+						event.target.type}
 				</span>{' '}
 				{href ? (
 					<Link className={css.targetLink} href={href}>

@@ -1,13 +1,18 @@
 import { Badge } from '@mantine/core';
 import Link from 'next/link';
 import type { FC } from 'react';
-import type { AuditEventType } from '@/entities/audit-event';
+import type {
+	AuditAction,
+	AuditEventType,
+	AuditTargetType,
+} from '@/entities/audit-event';
 import { ContentBuilder } from '@/shared/ui/content-builder';
 import { EmptyState } from '@/shared/ui/empty-state';
 import {
 	ADMIN_AUDIT_LABELS,
 	AUDIT_ACTION_COLOR,
-	AUDIT_ACTION_LABEL,
+	DEFAULT_AUDIT_ACTION_COLOR,
+	getAuditActionLabel,
 	TARGET_TYPE_LABEL,
 } from '@/views/admin-audit/constants';
 import { formatEventTime } from '@/views/admin-audit/lib/format-event-time';
@@ -50,11 +55,14 @@ export const UserActivityPanel: FC<UserActivityPanelProps> = ({
 									<div className={css.row}>
 										<Badge
 											variant='light'
-											color={AUDIT_ACTION_COLOR[event.action]}
+											color={
+												AUDIT_ACTION_COLOR[event.action as AuditAction] ??
+												DEFAULT_AUDIT_ACTION_COLOR
+											}
 											radius='sm'
 											size='sm'
 										>
-											{AUDIT_ACTION_LABEL[event.action]}
+											{getAuditActionLabel(event.action)}
 										</Badge>
 										<time className={css.time} dateTime={event.createdAt}>
 											{formatEventTime(event.createdAt)}
@@ -62,7 +70,10 @@ export const UserActivityPanel: FC<UserActivityPanelProps> = ({
 									</div>
 									<div className={css.target}>
 										<span className={css.targetType}>
-											{TARGET_TYPE_LABEL[event.target.type] ??
+											{TARGET_TYPE_LABEL[
+												event.target.type as AuditTargetType
+											] ??
+												event.target.type ??
 												ADMIN_AUDIT_LABELS.headerTarget}
 										</span>{' '}
 										{href ? (

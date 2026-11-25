@@ -13,7 +13,9 @@ export const matchesAction = (
 	event: AuditEventType,
 	actions: AuditAction[] | undefined,
 ): boolean =>
-	!actions || actions.length === 0 || actions.includes(event.action);
+	!actions ||
+	actions.length === 0 ||
+	actions.includes(event.action as AuditAction);
 
 export const matchesActor = (
 	event: AuditEventType,
