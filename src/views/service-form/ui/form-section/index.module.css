@@ -5,10 +5,7 @@
 	padding-block: 18px;
 	padding-inline: 20px;
 	margin: 0;
-	background-color: light-dark(
-		var(--mantine-color-white),
-		var(--mantine-color-dark-8)
-	);
+	background-color: var(--devgate-surface-color);
 	border: 1px solid var(--devgate-card-border-color);
 	border-radius: var(--mantine-radius-xl);
 	box-shadow: var(--devgate-card-shadow);
@@ -19,8 +16,6 @@
 	font-size: 13px;
 	font-weight: 600;
 	color: light-dark(var(--mantine-color-gray-6), var(--mantine-color-gray-5));
-	text-transform: uppercase;
-	letter-spacing: 0.06em;
 }
 
 .grid {

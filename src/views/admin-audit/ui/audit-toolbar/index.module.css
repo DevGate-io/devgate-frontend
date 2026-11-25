@@ -5,10 +5,7 @@
 	align-items: end;
 	padding-block: 14px;
 	padding-inline: 16px;
-	background-color: light-dark(
-		var(--mantine-color-white),
-		var(--mantine-color-dark-8)
-	);
+	background-color: var(--devgate-surface-color);
 	border: 1px solid var(--devgate-card-border-color);
 	border-radius: var(--mantine-radius-xl);
 	box-shadow: var(--devgate-card-shadow);
@@ -23,11 +20,9 @@
 }
 
 .label {
-	font-size: 11px;
-	font-weight: 500;
+	font-size: 12.5px;
+	font-weight: 600;
 	color: light-dark(var(--mantine-color-gray-6), var(--mantine-color-gray-5));
-	text-transform: uppercase;
-	letter-spacing: 0.04em;
 }
 
 .reset {

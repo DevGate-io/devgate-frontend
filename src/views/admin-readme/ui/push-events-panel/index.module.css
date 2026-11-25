@@ -31,12 +31,10 @@
 	gap: 10px;
 	padding-block: 14px;
 	padding-inline: 16px;
-	background-color: light-dark(
-		var(--mantine-color-white),
-		var(--mantine-color-dark-8)
-	);
+	background-color: var(--devgate-surface-color);
 	border: 1px solid var(--devgate-card-border-color);
-	border-radius: var(--mantine-radius-lg);
+	border-radius: var(--mantine-radius-xl);
+	box-shadow: var(--devgate-card-shadow);
 }
 
 .cardHead {
@@ -73,15 +71,13 @@
 	gap: 8px;
 	align-items: center;
 	padding-block-start: 8px;
-	border-block-start: 1px solid var(--devgate-card-border-color);
+	border-block-start: 1px solid var(--devgate-card-divider-color);
 }
 
 .targetsLabel {
-	font-size: 11px;
+	font-size: 12.5px;
 	font-weight: 600;
-	color: light-dark(var(--mantine-color-gray-5), var(--mantine-color-gray-6));
-	text-transform: uppercase;
-	letter-spacing: 0.06em;
+	color: light-dark(var(--mantine-color-gray-6), var(--mantine-color-gray-5));
 }
 
 .targetList {

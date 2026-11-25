@@ -1,5 +1,6 @@
 body {
 	height: 100dvh;
+	background-color: var(--devgate-page-background);
 }
 
 button,
@@ -25,3 +26,18 @@ textarea {
 		flex: 1;
 	}
 }
+
+/* biome-ignore-start lint/complexity/noImportantStyles: reduced-motion must override every component transition */
+/* biome-ignore-start lint/style/noDescendingSpecificity: universal reset is intentional and !important-backed */
+@media (prefers-reduced-motion: reduce) {
+	*,
+	*::before,
+	*::after {
+		transition-duration: 0.01ms !important;
+		animation-duration: 0.01ms !important;
+		animation-iteration-count: 1 !important;
+		scroll-behavior: auto !important;
+	}
+}
+/* biome-ignore-end lint/style/noDescendingSpecificity: end */
+/* biome-ignore-end lint/complexity/noImportantStyles: end */

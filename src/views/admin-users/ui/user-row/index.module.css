@@ -30,7 +30,7 @@
 	);
 	background-color: light-dark(
 		var(--mantine-color-lavender-0),
-		var(--mantine-color-dark-7)
+		var(--mantine-color-dark-6)
 	);
 	border-radius: 50%;
 }
@@ -101,10 +101,7 @@
 
 .iconBtn:hover {
 	color: light-dark(var(--mantine-color-gray-7), var(--mantine-color-gray-3));
-	background-color: light-dark(
-		var(--mantine-color-gray-1),
-		var(--mantine-color-dark-6)
-	);
+	background-color: var(--devgate-surface-hover);
 }
 
 .iconBtn:last-child:hover {

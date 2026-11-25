@@ -4,10 +4,7 @@
 	gap: 14px;
 	padding-block: 18px;
 	padding-inline: 20px;
-	background-color: light-dark(
-		var(--mantine-color-white),
-		var(--mantine-color-dark-8)
-	);
+	background-color: var(--devgate-surface-color);
 	border: 1px solid var(--devgate-card-border-color);
 	border-radius: var(--mantine-radius-xl);
 	box-shadow: var(--devgate-card-shadow);
@@ -30,8 +27,6 @@
 	font-size: 13px;
 	font-weight: 600;
 	color: light-dark(var(--mantine-color-gray-6), var(--mantine-color-gray-5));
-	text-transform: uppercase;
-	letter-spacing: 0.06em;
 }
 
 .summary {
@@ -42,8 +37,8 @@
 	padding-inline: 12px;
 	font-size: 13px;
 	color: light-dark(var(--mantine-color-gray-8), var(--mantine-color-gray-2));
-	background-color: light-dark(var(--health-bg), var(--mantine-color-dark-7));
-	border-radius: var(--mantine-radius-md);
+	background-color: light-dark(var(--health-bg), var(--mantine-color-dark-8));
+	border-radius: var(--mantine-radius-lg);
 }
 
 .dot {
@@ -67,19 +62,14 @@
 	gap: 4px;
 	padding-block: 10px;
 	padding-inline: 12px;
-	background-color: light-dark(
-		var(--mantine-color-gray-0),
-		var(--mantine-color-dark-7)
-	);
-	border-radius: var(--mantine-radius-md);
+	background-color: var(--devgate-surface-sunken);
+	border-radius: var(--mantine-radius-lg);
 }
 
 .metricLabel {
-	font-size: 11px;
+	font-size: 12.5px;
 	font-weight: 600;
 	color: light-dark(var(--mantine-color-gray-6), var(--mantine-color-gray-5));
-	text-transform: uppercase;
-	letter-spacing: 0.04em;
 }
 
 .metricValue {

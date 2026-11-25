@@ -1,0 +1,6 @@
+/* Redesign: no all-caps labels anywhere — badges use sentence case. */
+.root {
+	font-weight: 600;
+	text-transform: none;
+	letter-spacing: 0;
+}

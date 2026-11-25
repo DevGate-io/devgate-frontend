@@ -1,12 +1,13 @@
 .input {
-	border: 1px solid var(--mantine-color-gray-2);
+	border: 1px solid
+		light-dark(var(--mantine-color-gray-3), var(--mantine-color-dark-4));
 	border-radius: var(--mantine-radius-md);
 	@mixin font-text-l;
 	@mixin responsive padding-block-end, 2, 2, 2;
 }
 
 .label {
-	color: var(--mantine-color-gray-3);
+	color: light-dark(var(--mantine-color-gray-6), var(--mantine-color-gray-5));
 	transition: color 0.3s var(--move-in-screen);
 	@mixin font-text-xs;
 }

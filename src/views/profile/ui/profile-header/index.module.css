@@ -6,10 +6,7 @@
 	justify-content: space-between;
 	padding-block: 22px;
 	padding-inline: 24px;
-	background-color: light-dark(
-		var(--mantine-color-white),
-		var(--mantine-color-dark-8)
-	);
+	background-color: var(--devgate-surface-color);
 	border: 1px solid var(--devgate-card-border-color);
 	border-radius: var(--mantine-radius-xl);
 	box-shadow: var(--devgate-card-shadow);
@@ -37,7 +34,7 @@
 	);
 	background-color: light-dark(
 		var(--mantine-color-lavender-0),
-		var(--mantine-color-dark-7)
+		var(--mantine-color-dark-6)
 	);
 	border-radius: 50%;
 }

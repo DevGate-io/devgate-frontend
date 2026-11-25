@@ -1,13 +1,27 @@
+.dropdown {
+	background-color: var(--devgate-surface-color);
+	border: 1px solid var(--devgate-card-border-color);
+	border-radius: var(--mantine-radius-lg);
+	box-shadow: var(--mantine-shadow-xl);
+}
+
+.label {
+	font-size: 12.5px;
+	font-weight: 600;
+	color: light-dark(var(--mantine-color-gray-6), var(--mantine-color-gray-5));
+}
+
+.divider {
+	border-color: var(--devgate-card-divider-color);
+}
+
 .item:hover,
 .item[data-hovered] {
 	color: light-dark(
 		var(--mantine-color-lavender-7),
 		var(--mantine-color-lavender-1)
 	);
-	background-color: light-dark(
-		var(--mantine-color-lavender-0),
-		var(--mantine-color-dark-6)
-	);
+	background-color: var(--devgate-surface-hover);
 }
 
 .item[data-mantine-color="danger"]:hover,

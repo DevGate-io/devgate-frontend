@@ -4,10 +4,7 @@
 	gap: 16px;
 	padding-block: 20px;
 	padding-inline: 22px;
-	background-color: light-dark(
-		var(--mantine-color-white),
-		var(--mantine-color-dark-8)
-	);
+	background-color: var(--devgate-surface-color);
 	border: 1px solid var(--devgate-card-border-color);
 	border-radius: var(--mantine-radius-xl);
 	box-shadow: var(--devgate-card-shadow);
@@ -39,7 +36,7 @@
 	gap: 18px;
 	padding-block: 12px;
 	margin: 0;
-	border-block: 1px solid var(--devgate-card-border-color);
+	border-block: 1px solid var(--devgate-card-divider-color);
 }
 
 .metaItem {
@@ -50,11 +47,9 @@
 }
 
 .metaItem dt {
-	font-size: 11px;
+	font-size: 12.5px;
 	font-weight: 600;
-	color: light-dark(var(--mantine-color-gray-5), var(--mantine-color-gray-6));
-	text-transform: uppercase;
-	letter-spacing: 0.06em;
+	color: light-dark(var(--mantine-color-gray-6), var(--mantine-color-gray-5));
 }
 
 .metaItem dd {

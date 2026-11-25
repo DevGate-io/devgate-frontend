@@ -6,10 +6,7 @@
 
 .tableWrap {
 	overflow-x: auto;
-	background-color: light-dark(
-		var(--mantine-color-white),
-		var(--mantine-color-dark-8)
-	);
+	background-color: var(--devgate-surface-color);
 	border: 1px solid var(--devgate-card-border-color);
 	border-radius: var(--mantine-radius-xl);
 	box-shadow: var(--devgate-card-shadow);
@@ -23,11 +20,9 @@
 .th {
 	padding-block: 12px;
 	padding-inline: 8px;
-	font-size: 11px;
+	font-size: 12.5px;
 	font-weight: 600;
 	color: light-dark(var(--mantine-color-gray-6), var(--mantine-color-gray-5));
 	text-align: start;
-	text-transform: uppercase;
-	letter-spacing: 0.06em;
 	border-block-end: 1px solid var(--devgate-card-divider-color);
 }

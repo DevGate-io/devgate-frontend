@@ -1,27 +1,29 @@
 .root {
 	display: flex;
+	flex-wrap: wrap;
 	gap: 16px;
 	align-items: center;
 	justify-content: space-between;
-	margin-block-end: 4px;
+	margin-block-end: 8px;
 }
 
 .text {
 	display: flex;
 	flex-direction: column;
-	gap: 2px;
+	gap: 6px;
 	min-inline-size: 0;
 }
 
 .title {
-	font-size: 22px;
-	font-weight: 600;
+	font-size: 28px;
+	font-weight: 700;
+	line-height: 1.15;
 	color: light-dark(var(--mantine-color-gray-9), var(--mantine-color-gray-0));
-	letter-spacing: -0.01em;
+	letter-spacing: -0.025em;
 }
 
 .description {
-	font-size: 13px;
+	font-size: 14px;
 	color: light-dark(var(--mantine-color-gray-6), var(--mantine-color-gray-5));
 }
 

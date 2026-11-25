@@ -1,0 +1,22 @@
+/*
+ * Makes `light-dark()` work. Our CSS goes through two lowering passes:
+ * `@csstools/postcss-light-dark-function` (postcss.config.js) and lightningcss
+ * (Turbopack, targets from .browserslistrc). Both compile `light-dark(a, b)` into
+ * "space toggle" custom properties that are normally defined by a `color-scheme`
+ * declaration. Mantine switches themes via the `data-mantine-color-scheme`
+ * attribute instead, so the toggles were never defined and every `light-dark()`
+ * resolved to an invalid value (transparent surfaces, missing borders, inherited
+ * text colors). Define both toggle sets from Mantine's attribute.
+ */
+:root,
+:root[data-mantine-color-scheme="light"] {
+	--csstools-color-scheme--light: initial;
+	--lightningcss-light: initial;
+	--lightningcss-dark: ;
+}
+
+:root[data-mantine-color-scheme="dark"] {
+	--csstools-color-scheme--light: ;
+	--lightningcss-light: ;
+	--lightningcss-dark: initial;
+}

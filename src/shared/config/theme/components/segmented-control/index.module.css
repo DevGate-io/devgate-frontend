@@ -1,0 +1,43 @@
+.root {
+	padding: 4px;
+	background-color: light-dark(
+		color-mix(in srgb, var(--mantine-color-gray-9) 7%, transparent),
+		color-mix(in srgb, var(--mantine-color-white) 6%, transparent)
+	);
+	border-radius: 14px;
+}
+
+.indicator {
+	background-color: var(--devgate-surface-color);
+	border-radius: 10px;
+	box-shadow: var(--devgate-float-shadow);
+}
+
+.label {
+	font-size: 13px;
+	font-weight: 500;
+	color: light-dark(var(--mantine-color-gray-7), var(--mantine-color-gray-2));
+	border-radius: 10px;
+	transition: color var(--devgate-transition-fast);
+
+	@media (hover: hover) {
+		&:where(:not([data-disabled], [data-active], [data-read-only])):hover {
+			color: light-dark(
+				var(--mantine-color-gray-9),
+				var(--mantine-color-gray-0)
+			);
+		}
+	}
+
+	&[data-active] {
+		font-weight: 600;
+		color: light-dark(var(--mantine-color-gray-9), var(--mantine-color-gray-0));
+	}
+
+	/* Pre-hydration active background (Mantine draws it via ::before until the indicator mounts) */
+	&[data-active]::before {
+		background-color: var(--devgate-surface-color);
+		border-radius: 10px;
+		box-shadow: var(--devgate-float-shadow);
+	}
+}

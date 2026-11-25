@@ -5,7 +5,7 @@ const radius: MantineRadiusValues = {
 	sm: '6px',
 	md: '10px',
 	lg: '12px',
-	xl: '16px',
+	xl: '20px',
 };
 
 export default radius;

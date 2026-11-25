@@ -16,17 +16,21 @@ export const AppTheme = createTheme({
 	radius,
 	defaultRadius: 'lg',
 	shadows: {
-		xs: '0 1px 2px rgba(15, 16, 18, 0.04)',
-		sm: '0 2px 6px rgba(15, 16, 18, 0.05), 0 1px 2px rgba(15, 16, 18, 0.04)',
-		md: '0 6px 16px rgba(15, 16, 18, 0.06), 0 2px 4px rgba(15, 16, 18, 0.04)',
-		lg: '0 12px 32px rgba(15, 16, 18, 0.08), 0 4px 8px rgba(15, 16, 18, 0.04)',
-		xl: '0 24px 64px rgba(15, 16, 18, 0.12), 0 8px 16px rgba(15, 16, 18, 0.06)',
+		xs: '0 1px 2px rgb(46 32 120 / 6%)',
+		sm: '0 1px 2px rgb(46 32 120 / 5%), 0 4px 10px -4px rgb(46 32 120 / 14%)',
+		md: '0 1px 2px rgb(46 32 120 / 6%), 0 8px 18px -8px rgb(46 32 120 / 22%)',
+		lg: '0 1px 1px rgb(46 32 120 / 5%), 0 3px 6px -2px rgb(46 32 120 / 7%), 0 18px 34px -18px rgb(46 32 120 / 26%)',
+		xl: '0 24px 64px -16px rgb(46 32 120 / 30%), 0 8px 16px -8px rgb(46 32 120 / 12%)',
 	},
 	other: {
+		// Navbar/aside widths include the 12px outer gap around the floating rails
+		// (rail 256 / collapsed 72 / aside 316).
 		appShell: {
-			navbarWidth: 248,
-			asideWidth: 320,
-			headerHeight: 60,
+			headerHeight: 64,
+			navbarWidth: 268,
+			navbarWidthCollapsed: 84,
+			asideWidth: 328,
+			mainPadding: 16,
 		},
 	},
 });

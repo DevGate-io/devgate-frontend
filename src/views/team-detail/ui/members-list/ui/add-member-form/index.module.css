@@ -10,6 +10,5 @@
 	justify-content: flex-end;
 	padding-block-start: 12px;
 	margin-block-start: 8px;
-	border-block-start: 1px solid
-		light-dark(var(--mantine-color-gray-3), var(--mantine-color-dark-5));
+	border-block-start: 1px solid var(--devgate-card-divider-color);
 }

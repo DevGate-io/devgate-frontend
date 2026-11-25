@@ -5,12 +5,9 @@
 	min-inline-size: 0;
 	padding-block: 16px;
 	padding-inline: 16px;
-	background-color: light-dark(
-		var(--mantine-color-white),
-		var(--mantine-color-dark-8)
-	);
+	background-color: var(--devgate-surface-color);
 	border: 1px solid var(--devgate-card-border-color);
-	border-radius: var(--mantine-radius-lg);
+	border-radius: var(--mantine-radius-xl);
 	box-shadow: var(--devgate-card-shadow);
 }
 
@@ -55,7 +52,7 @@
 		var(--mantine-color-gray-9),
 		var(--mantine-color-dark-9)
 	);
-	border-radius: var(--mantine-radius-md);
+	border-radius: var(--mantine-radius-lg);
 }
 
 .loading {

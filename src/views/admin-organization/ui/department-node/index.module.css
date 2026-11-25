@@ -11,7 +11,7 @@
 	justify-content: space-between;
 	padding-block: 10px;
 	padding-inline: 14px;
-	border: 1px solid var(--devgate-card-border-color);
+	background-color: var(--devgate-surface-sunken);
 	border-radius: var(--mantine-radius-lg);
 }
 

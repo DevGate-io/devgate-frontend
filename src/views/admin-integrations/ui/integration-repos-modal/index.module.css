@@ -16,11 +16,8 @@
 	gap: 6px;
 	padding-block: 12px;
 	padding-inline: 14px;
-	background-color: light-dark(
-		var(--mantine-color-gray-0),
-		var(--mantine-color-dark-6)
-	);
-	border-radius: var(--mantine-radius-md);
+	background-color: var(--devgate-surface-sunken);
+	border-radius: var(--mantine-radius-lg);
 }
 
 .itemHead {
