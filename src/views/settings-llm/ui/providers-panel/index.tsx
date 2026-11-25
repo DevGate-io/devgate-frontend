@@ -110,6 +110,7 @@ export const ProvidersPanel: FC<ProvidersPanelProps> = ({ providers }) => {
 									onEdit={setEditProvider}
 									onDelete={setDeleteTarget}
 									onTest={(target) => actions.test(target.id)}
+									isTesting={actions.testingId === provider.id}
 								/>
 							</li>
 						))}

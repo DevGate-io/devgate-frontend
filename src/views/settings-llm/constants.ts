@@ -7,6 +7,8 @@ export const SETTINGS_LLM_LABELS = {
 		description:
 			'Подключения к Ollama и OpenAI-совместимым API. Ключи хранятся в зашифрованном виде.',
 		add: 'Добавить провайдера',
+		createSuccessTitle: 'Провайдер добавлен',
+		createSuccessMessage: 'Подключение сохранено.',
 		emptyTitle: 'Провайдеров пока нет',
 		emptyDescription:
 			'Добавьте провайдера или используйте конфигурацию из переменных окружения.',

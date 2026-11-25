@@ -31,7 +31,14 @@ export const useReadmeProviderActions = () => {
 	};
 
 	const createMutation = useMutation(createReadmeProvider, {
-		onSuccess: invalidate,
+		onSuccess: async () => {
+			notifications.show({
+				color: 'green',
+				title: SETTINGS_LLM_LABELS.providers.createSuccessTitle,
+				message: SETTINGS_LLM_LABELS.providers.createSuccessMessage,
+			});
+			await invalidate();
+		},
 		onError,
 	});
 	const updateMutation = useMutation(
@@ -69,6 +76,6 @@ export const useReadmeProviderActions = () => {
 		isCreating: createMutation.isLoading,
 		isUpdating: updateMutation.isLoading,
 		isDeleting: deleteMutation.isLoading,
-		isTesting: testMutation.isLoading,
+		testingId: testMutation.isLoading ? testMutation.variables : undefined,
 	};
 };

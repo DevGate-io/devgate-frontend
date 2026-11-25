@@ -12,6 +12,7 @@ type ProviderCardProps = {
 	onEdit: (provider: ReadmeProviderType) => void;
 	onDelete: (provider: ReadmeProviderType) => void;
 	onTest: (provider: ReadmeProviderType) => void;
+	isTesting?: boolean;
 };
 
 export const ProviderCard: FC<ProviderCardProps> = ({
@@ -19,6 +20,7 @@ export const ProviderCard: FC<ProviderCardProps> = ({
 	onEdit,
 	onDelete,
 	onTest,
+	isTesting = false,
 }) => {
 	return (
 		<article className={css.root}>
@@ -64,6 +66,7 @@ export const ProviderCard: FC<ProviderCardProps> = ({
 				<Button
 					variant='light'
 					size='compact-sm'
+					loading={isTesting}
 					onClick={() => onTest(provider)}
 				>
 					{SETTINGS_LLM_LABELS.providers.test}
