@@ -1,10 +1,11 @@
 'use client';
 
 import { Menu } from '@mantine/core';
+import { CaretDownIcon } from '@phosphor-icons/react';
 import Link from 'next/link';
 import { ORGANIZATION_SWITCHER_LABELS } from '@/features/organization-switcher/constants';
 import { useOrganizationSwitcher } from '@/features/organization-switcher/hooks/use-organization-switcher';
-import { ChevronDownIcon } from '@/features/organization-switcher/icons/chevron-down-icon';
+import { getOrganizationInitials } from '@/features/organization-switcher/lib/get-organization-initials';
 import { OrganizationItems } from '@/features/organization-switcher/ui/organization-items';
 import { pageConfig } from '@/shared/config/page.config';
 import css from './index.module.css';
@@ -25,10 +26,16 @@ export const OrganizationSwitcher = () => {
 					title={triggerLabel}
 					aria-label={ORGANIZATION_SWITCHER_LABELS.trigger(triggerLabel)}
 				>
-					<span className={css.label}>{triggerLabel}</span>
-					<span className={css.chevron}>
-						<ChevronDownIcon />
+					<span className={css.avatar} aria-hidden='true'>
+						{getOrganizationInitials(triggerLabel)}
 					</span>
+					<span className={css.label}>{triggerLabel}</span>
+					<CaretDownIcon
+						className={css.chevron}
+						size={16}
+						weight='light'
+						aria-hidden
+					/>
 				</button>
 			</Menu.Target>
 

@@ -1,37 +1,58 @@
 .root {
-	display: inline-flex;
-	align-items: center;
-	justify-content: center;
-	inline-size: 36px;
-	block-size: 36px;
+	position: relative;
+	display: inline-grid;
+	flex-shrink: 0;
+	place-items: center;
+	inline-size: 40px;
+	block-size: 40px;
 	padding: 0;
 	color: light-dark(var(--mantine-color-gray-7), var(--mantine-color-gray-3));
 	cursor: pointer;
-	background: transparent;
+	outline: none;
+	background-color: var(--devgate-surface-color);
 	border: none;
-	border-radius: var(--mantine-radius-md);
+	border-radius: 13px;
+	box-shadow:
+		var(--devgate-float-shadow),
+		0 0 0 1px var(--devgate-card-border-color);
 	transition:
 		background-color var(--devgate-transition-fast),
 		color var(--devgate-transition-fast),
+		box-shadow var(--devgate-transition-fast),
 		transform var(--devgate-transition-fast);
 }
 
 .root:hover {
 	color: light-dark(
-		var(--mantine-color-lavender-7),
-		var(--mantine-color-lavender-2)
+		var(--mantine-color-lavender-6),
+		var(--mantine-color-lavender-3)
 	);
-	background-color: light-dark(
-		var(--mantine-color-lavender-0),
-		var(--mantine-color-dark-6)
-	);
+	background-color: var(--devgate-surface-hover);
 }
 
 .root:active {
-	transform: scale(0.94);
+	transform: scale(0.96);
 }
 
 .root:focus-visible {
-	outline: 2px solid var(--mantine-color-lavender-5);
-	outline-offset: 2px;
+	box-shadow:
+		var(--devgate-float-shadow),
+		0 0 0 1px var(--devgate-card-border-color),
+		var(--devgate-focus-ring);
+}
+
+.indicator {
+	position: absolute;
+	inset-block-start: 9px;
+	inset-inline-end: 10px;
+	inline-size: 8px;
+	block-size: 8px;
+	background-color: var(--mantine-color-danger-5);
+	border-radius: 50%;
+	box-shadow: 0 0 0 2px var(--devgate-surface-color);
+	transition: box-shadow var(--devgate-transition-fast);
+}
+
+.root:hover .indicator {
+	box-shadow: 0 0 0 2px var(--devgate-surface-hover);
 }

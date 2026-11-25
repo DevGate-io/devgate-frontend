@@ -1,0 +1,62 @@
+.root {
+	position: relative;
+	display: flex;
+	gap: 13px;
+	align-items: flex-start;
+	padding-block-end: 16px;
+}
+
+/*
+ * Connector to the next item's dot. The dot box is 14px (8px + 2 × 3px border)
+ * starting 3px down: the line starts 3px below it (20px) and is centred
+ * under it (7px − 1.5px / 2 = 6.25px).
+ */
+.root::before {
+	position: absolute;
+	inset-block: 20px 0;
+	inset-inline-start: 6.25px;
+	inline-size: 1.5px;
+	content: "";
+	background-color: var(--devgate-card-divider-color);
+	border-radius: 2px;
+}
+
+li:last-child > .root {
+	padding-block-end: 8px;
+}
+
+li:last-child > .root::before {
+	display: none;
+}
+
+.dot {
+	box-sizing: content-box;
+	flex-shrink: 0;
+	inline-size: 8px;
+	block-size: 8px;
+	margin-block-start: 3px;
+	background-color: var(--tone-5);
+	border: 3px solid var(--devgate-surface-color);
+	border-radius: 50%;
+	box-shadow: 0 0 0 1.5px color-mix(in srgb, var(--tone-5) 35%, transparent);
+}
+
+.body {
+	display: flex;
+	flex-direction: column;
+	gap: 2px;
+	min-inline-size: 0;
+}
+
+.text {
+	font-size: 13.5px;
+	font-weight: 500;
+	line-height: 1.35;
+	color: light-dark(var(--mantine-color-gray-9), var(--mantine-color-gray-0));
+	overflow-wrap: anywhere;
+}
+
+.time {
+	font-size: 12px;
+	color: light-dark(var(--mantine-color-gray-6), var(--mantine-color-gray-5));
+}

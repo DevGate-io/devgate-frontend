@@ -1,0 +1,32 @@
+/*
+ * Shares the AppShell z-index with the header (rendered after it), so it covers
+ * the header while the drawers (z-index + 1) stay on top.
+ */
+.root {
+	position: fixed;
+	inset: 0;
+	z-index: var(--mantine-z-index-app);
+	display: none;
+	padding: 0;
+	cursor: pointer;
+	background-color: color-mix(
+		in srgb,
+		var(--mantine-color-dark-9) 36%,
+		transparent
+	);
+	border: none;
+	backdrop-filter: blur(2px);
+}
+
+/* Visible only while the matching panel is actually a drawer. */
+@media (max-width: 767px) {
+	.root[data-panel="navbar"] {
+		display: block;
+	}
+}
+
+@media (max-width: 1023px) {
+	.root[data-panel="activityPanel"] {
+		display: block;
+	}
+}

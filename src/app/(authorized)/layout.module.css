@@ -1,36 +1,66 @@
 .shell {
-	--app-shell-border-color: var(--devgate-shell-border-color);
 	background-color: var(--devgate-page-background);
 }
 
+/* Translucent canvas + blur masks the content scrolling underneath. */
 .header {
 	display: flex;
-	gap: 14px;
+	gap: 10px;
 	align-items: center;
-	padding-inline: 18px;
-	background-color: var(--mantine-color-white);
-	border-block-end: 1px solid var(--devgate-shell-border-color);
-	box-shadow: var(--devgate-shell-shadow);
+	padding-inline: 16px;
+	background-color: color-mix(
+		in srgb,
+		var(--devgate-page-background) 82%,
+		transparent
+	);
+	backdrop-filter: blur(12px);
 }
 
-.navbarShell {
-	transition-property: width, transform, top, height;
-}
-
-[data-mantine-color-scheme="dark"] .header {
-	background-color: var(--mantine-color-dark-8);
-}
-
-[data-mantine-color-scheme="light"] .header {
-	background-color: var(--mantine-color-gray-2);
+/*
+ * Navbar/aside are transparent frames: the padding on the outer sides lets the
+ * inner rail (Sidebar / ActivityPanel root) float on the canvas.
+ * `visibility` joins the transition so a hidden drawer drops out of the tab
+ * order only after it has slid away.
+ */
+.navbar,
+.aside {
+	background-color: transparent;
+	transition-property: width, transform, visibility;
 }
 
 .navbar {
-	background-color: var(--devgate-surface-color);
-	border-inline-end: 1px solid var(--devgate-shell-border-color);
+	padding-block: 12px;
+	padding-inline: 12px 0;
 }
 
 .aside {
-	background-color: var(--devgate-surface-color);
-	border-inline-start: 1px solid var(--devgate-shell-border-color);
+	padding-block: 12px;
+	padding-inline: 0 12px;
+}
+
+@media (min-width: 1024px) {
+	.aside[data-desktop-collapsed] {
+		visibility: hidden;
+	}
+}
+
+/* Mantine stretches mobile drawers to 100%; keep them rail-sized instead. */
+@media (max-width: 1023px) {
+	.aside {
+		inline-size: min(100%, var(--shell-drawer-width));
+	}
+
+	.aside:not([data-mobile-opened]) {
+		visibility: hidden;
+	}
+}
+
+@media (max-width: 767px) {
+	.navbar {
+		inline-size: min(100%, var(--shell-drawer-width));
+	}
+
+	.navbar:not([data-mobile-opened]) {
+		visibility: hidden;
+	}
 }

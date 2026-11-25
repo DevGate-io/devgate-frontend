@@ -1,22 +1,20 @@
 'use client';
 
+import { MoonIcon, SunIcon } from '@phosphor-icons/react';
+import { OrganizationSwitcher } from '@/features/organization-switcher';
 import { HEADER_LABELS } from '@/widgets/header/constants';
 import { useColorSchemeToggle } from '@/widgets/header/hooks/use-color-scheme-toggle';
-import { MoonIcon } from '@/widgets/header/icons/moon-icon';
-import { SettingsIcon } from '@/widgets/header/icons/settings-icon';
-import { SunIcon } from '@/widgets/header/icons/sun-icon';
 import { ActivityPanelToggle } from '@/widgets/header/ui/activity-panel-toggle';
 import { IconButton } from '@/widgets/header/ui/icon-button';
-import { ProfileMenu } from '@/widgets/header/ui/profile-menu';
-import { SidebarToggle } from '@/widgets/header/ui/sidebar-toggle';
 import css from './index.module.css';
 
 export const HeaderActions = () => {
 	const { isDark, handleToggle } = useColorSchemeToggle();
+	const ThemeIcon = isDark ? SunIcon : MoonIcon;
 
 	return (
 		<nav className={css.root} aria-label={HEADER_LABELS.actions}>
-			<SidebarToggle />
+			<OrganizationSwitcher />
 
 			<IconButton
 				ariaLabel={
@@ -24,16 +22,10 @@ export const HeaderActions = () => {
 				}
 				onClick={handleToggle}
 			>
-				{isDark ? <SunIcon /> : <MoonIcon />}
+				<ThemeIcon size={20} weight='light' aria-hidden />
 			</IconButton>
 
 			<ActivityPanelToggle />
-
-			<IconButton ariaLabel={HEADER_LABELS.settings}>
-				<SettingsIcon />
-			</IconButton>
-
-			<ProfileMenu />
 		</nav>
 	);
 };

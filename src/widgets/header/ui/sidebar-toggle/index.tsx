@@ -1,10 +1,10 @@
 'use client';
 
 import { useMediaQuery } from '@mantine/hooks';
+import { SidebarSimpleIcon } from '@phosphor-icons/react';
 import { MEDIA_QUERIES } from '@/shared/config/media-queries';
 import { useSidebarStore } from '@/shared/stores/sidebar';
 import { HEADER_LABELS } from '@/widgets/header/constants';
-import { SidebarToggleIcon } from '@/widgets/header/icons/sidebar-toggle-icon';
 import { IconButton } from '@/widgets/header/ui/icon-button';
 
 export const SidebarToggle = () => {
@@ -14,6 +14,8 @@ export const SidebarToggle = () => {
 	const toggle = useSidebarStore((state) => state.navbar.toggle);
 	const mobileOpenPanel = useSidebarStore((state) => state.mobileOpenPanel);
 	const toggleMobile = useSidebarStore((state) => state.toggleMobile);
+
+	const icon = <SidebarSimpleIcon size={20} weight='light' aria-hidden />;
 
 	if (isMobile) {
 		const isMobileOpened = mobileOpenPanel === 'navbar';
@@ -27,7 +29,7 @@ export const SidebarToggle = () => {
 
 		return (
 			<IconButton ariaLabel={ariaLabel} onClick={handleMobileToggle}>
-				<SidebarToggleIcon collapsed={isMobileOpened} />
+				{icon}
 			</IconButton>
 		);
 	}
@@ -38,7 +40,7 @@ export const SidebarToggle = () => {
 
 	return (
 		<IconButton ariaLabel={ariaLabel} onClick={toggle}>
-			<SidebarToggleIcon collapsed={isCollapsed} />
+			{icon}
 		</IconButton>
 	);
 };

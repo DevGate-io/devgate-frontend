@@ -1,0 +1,23 @@
+.root {
+	display: flex;
+	flex-direction: column;
+	gap: 10px;
+}
+
+/* Items carry ~8px of their own block padding, so the visual gap is ~22px. */
+.root + .root {
+	margin-block-start: 14px;
+}
+
+.header {
+	display: flex;
+	gap: 8px;
+	align-items: center;
+}
+
+.title {
+	font-size: 13px;
+	font-weight: 600;
+	line-height: 1.35;
+	color: light-dark(var(--mantine-color-gray-6), var(--mantine-color-gray-5));
+}

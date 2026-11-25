@@ -1,12 +1,10 @@
 .root {
 	display: flex;
-	gap: 10px;
+	flex-shrink: 0;
+	gap: 11px;
 	align-items: center;
-	padding-block-start: 4px;
-	padding-block-end: 16px;
+	padding-block: 2px 14px;
 	padding-inline: 8px;
-	border-block-end: 1px solid
-		light-dark(var(--mantine-color-gray-2), var(--mantine-color-dark-6));
 }
 
 .root[data-collapsed] {
@@ -14,13 +12,39 @@
 	padding-inline: 0;
 }
 
-.name {
-	font-size: 15px;
-	font-weight: 600;
-	color: light-dark(var(--mantine-color-gray-9), var(--mantine-color-gray-0));
-	letter-spacing: -0.01em;
+.mark {
+	display: inline-grid;
+	flex-shrink: 0;
+	place-items: center;
+	inline-size: 38px;
+	block-size: 38px;
+	background: var(--devgate-accent-gradient);
+	border-radius: 12px;
+	box-shadow: var(--devgate-accent-glow);
 }
 
+.mark svg {
+	inline-size: 17px;
+	block-size: auto;
+}
+
+.mark svg path {
+	fill: var(--mantine-color-white);
+}
+
+.name {
+	font-size: 17px;
+	font-weight: 700;
+	color: light-dark(var(--mantine-color-gray-9), var(--mantine-color-gray-0));
+	letter-spacing: -0.02em;
+}
+
+/* Visually hidden, still announced. */
 .root[data-collapsed] .name {
-	font-size: 18px;
+	position: absolute;
+	inline-size: 1px;
+	block-size: 1px;
+	overflow: hidden;
+	white-space: nowrap;
+	clip-path: inset(50%);
 }

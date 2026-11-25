@@ -1,31 +1,34 @@
 .root {
 	display: flex;
 	flex-direction: column;
-	gap: 24px;
+	gap: 6px;
 	block-size: 100%;
-	padding-block: 20px;
-	padding-inline: 14px;
-}
-
-.root[data-collapsed] {
-	gap: 16px;
-	padding-inline: 8px;
+	min-block-size: 0;
+	padding-block: 18px 12px;
+	padding-inline: 12px;
+	overflow-y: auto;
+	scrollbar-width: thin;
+	background-color: var(--devgate-surface-color);
+	border-radius: var(--devgate-radius-rail);
+	box-shadow:
+		var(--devgate-card-shadow),
+		0 0 0 1px var(--devgate-card-border-color);
 }
 
 .section {
 	display: flex;
 	flex-direction: column;
-	gap: 4px;
+	gap: 3px;
+	margin-block-start: 14px;
 }
 
 .title {
-	padding-block: 4px;
-	padding-inline: 10px;
-	font-size: 11px;
+	padding-block: 0 6px;
+	padding-inline: 12px;
+	margin: 0;
+	font-size: 12.5px;
 	font-weight: 600;
 	color: light-dark(var(--mantine-color-gray-6), var(--mantine-color-gray-5));
-	text-transform: uppercase;
-	letter-spacing: 0.08em;
 }
 
 .root[data-collapsed] .title {
@@ -35,7 +38,7 @@
 .list {
 	display: flex;
 	flex-direction: column;
-	gap: 2px;
+	gap: 3px;
 	padding: 0;
 	margin: 0;
 	list-style: none;

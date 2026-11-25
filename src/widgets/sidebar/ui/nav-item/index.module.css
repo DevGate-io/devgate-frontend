@@ -1,82 +1,56 @@
 .root {
-	position: relative;
 	display: flex;
-	gap: 10px;
+	gap: 12px;
 	align-items: center;
-	padding-block: 8px;
-	padding-inline: 10px;
-	font-size: 13.5px;
+	block-size: 44px;
+	padding-inline: 12px;
+	font-size: 14px;
 	font-weight: 500;
-	color: light-dark(var(--mantine-color-gray-8), var(--mantine-color-gray-3));
+	color: light-dark(var(--mantine-color-gray-7), var(--mantine-color-gray-3));
 	text-decoration: none;
-	border-radius: var(--mantine-radius-md);
+	outline: none;
+	border-radius: 14px;
 	transition:
 		background-color var(--devgate-transition-fast),
-		color var(--devgate-transition-fast);
+		color var(--devgate-transition-fast),
+		box-shadow var(--devgate-transition-fast);
 }
 
 .root:hover {
-	color: light-dark(
-		var(--mantine-color-lavender-7),
-		var(--mantine-color-lavender-1)
-	);
-	background-color: light-dark(
-		var(--mantine-color-lavender-1),
-		color-mix(in srgb, var(--mantine-color-lavender-9) 28%, transparent)
-	);
+	color: light-dark(var(--mantine-color-gray-9), var(--mantine-color-gray-0));
+	background-color: var(--devgate-surface-hover);
 }
 
-.root:hover .icon {
-	color: light-dark(
-		var(--mantine-color-lavender-6),
-		var(--mantine-color-lavender-3)
-	);
-}
-
-.active {
-	color: light-dark(
-		var(--mantine-color-lavender-7),
-		var(--mantine-color-lavender-1)
-	);
-	background-color: light-dark(
-		var(--mantine-color-lavender-1),
-		color-mix(in srgb, var(--mantine-color-lavender-9) 38%, transparent)
-	);
-}
-
-.active::before {
-	position: absolute;
-	inset-block: 8px;
-	inset-inline-start: -8px;
-	inline-size: 3px;
-	content: "";
-	background-color: light-dark(
-		var(--mantine-color-lavender-6),
-		var(--mantine-color-lavender-4)
-	);
-	border-radius: 999px;
-}
-
-.active .icon {
-	color: light-dark(
-		var(--mantine-color-lavender-6),
-		var(--mantine-color-lavender-3)
-	);
-}
-
-.active:hover {
-	background-color: light-dark(
-		var(--mantine-color-lavender-2),
-		color-mix(in srgb, var(--mantine-color-lavender-9) 50%, transparent)
-	);
+.root:focus-visible {
+	box-shadow: var(--devgate-focus-ring);
 }
 
 .icon {
-	display: inline-flex;
-	inline-size: 18px;
-	block-size: 18px;
+	flex-shrink: 0;
 	color: light-dark(var(--mantine-color-gray-6), var(--mantine-color-gray-5));
 	transition: color var(--devgate-transition-fast);
+}
+
+.root:hover .icon {
+	color: light-dark(var(--mantine-color-gray-8), var(--mantine-color-gray-2));
+}
+
+/* The only "loud" element of the shell. */
+.active,
+.active:hover {
+	font-weight: 600;
+	color: var(--mantine-color-white);
+	background: var(--devgate-accent-gradient);
+	box-shadow: var(--devgate-accent-glow);
+}
+
+.active:focus-visible {
+	box-shadow: var(--devgate-accent-glow), var(--devgate-focus-ring);
+}
+
+.active .icon,
+.active:hover .icon {
+	color: var(--mantine-color-white);
 }
 
 .label {
@@ -87,9 +61,15 @@
 
 .root[data-collapsed] {
 	justify-content: center;
-	padding-inline: 8px;
+	inline-size: 48px;
+	block-size: 48px;
+	padding-inline: 0;
 }
 
+/* Visually hidden, still the link's accessible name. */
 .root[data-collapsed] .label {
-	display: none;
+	position: absolute;
+	inline-size: 1px;
+	block-size: 1px;
+	clip-path: inset(50%);
 }

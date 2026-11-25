@@ -1,17 +1,17 @@
 .root {
 	display: flex;
 	flex-direction: column;
-	gap: 4px;
+	gap: 3px;
+	margin-block-start: 14px;
 }
 
 .title {
-	padding-block: 4px;
-	padding-inline: 10px;
-	font-size: 11px;
+	padding-block: 0 6px;
+	padding-inline: 12px;
+	margin: 0;
+	font-size: 12.5px;
 	font-weight: 600;
 	color: light-dark(var(--mantine-color-gray-6), var(--mantine-color-gray-5));
-	text-transform: uppercase;
-	letter-spacing: 0.08em;
 }
 
 .list {
@@ -25,50 +25,44 @@
 
 .item {
 	display: flex;
-	gap: 10px;
+	gap: 11px;
 	align-items: center;
-	padding-block: 6px;
-	padding-inline: 10px;
-	overflow: hidden;
-	text-overflow: ellipsis;
-	font-size: 13px;
-	font-weight: 500;
+	block-size: 36px;
+	padding-inline: 12px;
+	font-size: 13.5px;
 	color: light-dark(var(--mantine-color-gray-7), var(--mantine-color-gray-3));
-	white-space: nowrap;
 	text-decoration: none;
-	border-radius: var(--mantine-radius-md);
+	outline: none;
+	border-radius: 11px;
 	transition:
 		background-color var(--devgate-transition-fast),
-		color var(--devgate-transition-fast);
+		color var(--devgate-transition-fast),
+		box-shadow var(--devgate-transition-fast);
 }
 
 .item:hover {
-	color: light-dark(
-		var(--mantine-color-lavender-7),
-		var(--mantine-color-lavender-1)
-	);
-	background-color: light-dark(
-		var(--mantine-color-lavender-1),
-		color-mix(in srgb, var(--mantine-color-lavender-9) 28%, transparent)
-	);
+	color: light-dark(var(--mantine-color-gray-9), var(--mantine-color-gray-0));
+	background-color: var(--devgate-surface-hover);
 }
 
-.item:hover .dot {
-	background-color: light-dark(
-		var(--mantine-color-lavender-6),
-		var(--mantine-color-lavender-3)
-	);
-
-	transform: scale(1.4);
+.item:focus-visible {
+	box-shadow: var(--devgate-focus-ring);
 }
 
 .dot {
+	--dot-fallback: var(--mantine-color-lavender-4);
+
 	flex-shrink: 0;
-	inline-size: 6px;
-	block-size: 6px;
-	background-color: var(--mantine-color-lavender-5);
+	inline-size: 8px;
+	block-size: 8px;
+	background-color: var(--dot-color, var(--dot-fallback));
 	border-radius: 50%;
-	transition:
-		transform var(--devgate-transition-fast),
-		background-color var(--devgate-transition-fast);
+	box-shadow: 0 0 0 3px
+		color-mix(in srgb, var(--dot-color, var(--dot-fallback)) 22%, transparent);
+}
+
+.name {
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
 }

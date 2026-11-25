@@ -37,8 +37,10 @@ export const ServiceDetailView: FC<ServiceDetailViewProps> = ({
 	project,
 }) => {
 	useEffect(() => {
-		useRecentlyViewedStore.getState().markViewed(service.id, service.name);
-	}, [service.id, service.name]);
+		useRecentlyViewedStore
+			.getState()
+			.markViewed(service.id, service.name, service.health);
+	}, [service.id, service.name, service.health]);
 
 	return (
 		<div className={css.root}>

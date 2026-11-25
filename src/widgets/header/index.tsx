@@ -1,15 +1,12 @@
-import { OrganizationSwitcher } from '@/features/organization-switcher';
 import { HeaderActions } from '@/widgets/header/ui/header-actions';
 import { SearchField } from '@/widgets/header/ui/search-field';
-import css from './index.module.css';
+import { SidebarToggle } from '@/widgets/header/ui/sidebar-toggle';
 
 export const Header = () => {
 	return (
 		<>
-			<OrganizationSwitcher />
-			<span className={css.divider} aria-hidden='true' />
+			<SidebarToggle />
 			<SearchField />
-			<span className={css.divider} aria-hidden='true' />
 			<HeaderActions />
 		</>
 	);
