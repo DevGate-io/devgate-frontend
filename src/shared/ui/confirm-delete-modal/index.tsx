@@ -2,7 +2,7 @@
 
 import { Button, Group, Modal, Text } from '@mantine/core';
 import type { FC } from 'react';
-import { ADMIN_README_LABELS } from '@/views/admin-readme/constants';
+import { CONFIRM_DELETE_LABELS } from './constants';
 
 type ConfirmDeleteModalProps = {
 	opened: boolean;
@@ -23,17 +23,17 @@ export const ConfirmDeleteModal: FC<ConfirmDeleteModalProps> = ({
 		<Modal
 			opened={opened}
 			onClose={onClose}
-			title={ADMIN_README_LABELS.common.delete}
+			title={CONFIRM_DELETE_LABELS.title}
 		>
 			<Text size='sm'>
-				{ADMIN_README_LABELS.common.deleteConfirm} «{entityName}»
+				{CONFIRM_DELETE_LABELS.confirm} «{entityName}»
 			</Text>
 			<Group justify='flex-end' mt='lg'>
 				<Button variant='default' onClick={onClose}>
-					{ADMIN_README_LABELS.common.cancel}
+					{CONFIRM_DELETE_LABELS.cancel}
 				</Button>
 				<Button color='red' loading={loading} onClick={onConfirm}>
-					{ADMIN_README_LABELS.common.delete}
+					{CONFIRM_DELETE_LABELS.submit}
 				</Button>
 			</Group>
 		</Modal>

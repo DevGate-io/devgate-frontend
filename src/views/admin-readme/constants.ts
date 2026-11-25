@@ -97,7 +97,6 @@ export const ADMIN_README_LABELS = {
 		errorTitle: 'Не удалось выполнить операцию',
 		errorMessage: 'Попробуйте ещё раз через несколько секунд.',
 		loading: 'Загружаем данные…',
-		deleteConfirm: 'Удалить без возможности восстановления?',
 		adminOnlyTitle: 'Недостаточно прав',
 		adminOnlyDescription: 'Раздел доступен только администраторам.',
 	},
