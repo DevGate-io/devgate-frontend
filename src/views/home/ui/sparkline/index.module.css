@@ -1,0 +1,20 @@
+.root {
+	display: block;
+	inline-size: 92px;
+	block-size: 34px;
+	overflow: visible;
+}
+
+.line {
+	fill: none;
+	stroke: currentColor;
+	stroke-linecap: round;
+	stroke-linejoin: round;
+	stroke-width: 2;
+	vector-effect: non-scaling-stroke;
+}
+
+.area {
+	opacity: 0.16;
+	fill: currentColor;
+}

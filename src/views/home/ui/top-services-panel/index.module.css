@@ -1,26 +1,62 @@
-.panel {
-	padding: 20px;
-	background-color: light-dark(
-		var(--mantine-color-white),
-		var(--mantine-color-dark-8)
+.link {
+	display: inline-flex;
+	flex-shrink: 0;
+	gap: 4px;
+	align-items: center;
+	font-size: 13px;
+	font-weight: 600;
+	color: light-dark(
+		var(--mantine-color-lavender-6),
+		var(--mantine-color-lavender-3)
 	);
-	border: 1px solid var(--devgate-card-border-color);
-	border-radius: var(--mantine-radius-xl);
-	box-shadow: var(--devgate-card-shadow);
+	white-space: nowrap;
+	text-decoration: none;
+	outline: none;
+	border-radius: 6px;
+	transition: color var(--devgate-transition-fast);
 }
 
-.panelTitle {
-	margin-block-end: 14px;
-	font-size: 14.5px;
-	font-weight: 600;
-	color: light-dark(var(--mantine-color-gray-9), var(--mantine-color-gray-1));
+.link:hover {
+	color: light-dark(
+		var(--mantine-color-lavender-7),
+		var(--mantine-color-lavender-2)
+	);
+}
+
+.link:focus-visible {
+	box-shadow: var(--devgate-focus-ring);
 }
 
 .list {
 	display: flex;
 	flex-direction: column;
-	gap: 8px;
+	gap: 2px;
 	padding: 0;
 	margin: 0;
 	list-style: none;
+}
+
+.empty {
+	display: flex;
+	flex: 1;
+	flex-direction: column;
+	gap: 8px;
+	align-items: center;
+	justify-content: center;
+	min-block-size: 140px;
+	padding-block: 24px;
+	padding-inline: 16px;
+	margin: 0;
+	font-size: 13px;
+	color: light-dark(var(--mantine-color-gray-6), var(--mantine-color-gray-5));
+	text-align: center;
+	background-color: var(--devgate-surface-sunken);
+	border-radius: 14px;
+}
+
+.emptyIcon {
+	color: light-dark(
+		var(--mantine-color-lavender-5),
+		var(--mantine-color-lavender-3)
+	);
 }

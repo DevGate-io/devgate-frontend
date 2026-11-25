@@ -1,26 +1,21 @@
-.panel {
-	padding: 20px;
-	background-color: light-dark(
-		var(--mantine-color-white),
-		var(--mantine-color-dark-8)
-	);
-	border: 1px solid var(--devgate-card-border-color);
-	border-radius: var(--mantine-radius-xl);
-	box-shadow: var(--devgate-card-shadow);
-}
-
-.panelTitle {
-	margin-block-end: 14px;
-	font-size: 14.5px;
-	font-weight: 600;
-	color: light-dark(var(--mantine-color-gray-9), var(--mantine-color-gray-1));
-}
-
 .list {
 	display: flex;
+	flex: 1;
 	flex-direction: column;
-	gap: 8px;
+	justify-content: space-between;
 	padding: 0;
 	margin: 0;
 	list-style: none;
+}
+
+.item {
+	padding-block: 11px;
+}
+
+.item:first-child {
+	padding-block-start: 0;
+}
+
+.item + .item {
+	border-block-start: 1px solid var(--devgate-card-divider-color);
 }

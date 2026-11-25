@@ -12,14 +12,7 @@ export const KpiGrid: FC<KpiGridProps> = ({ kpis }) => {
 	return (
 		<dl className={css.kpiGrid} aria-label={HOME_LABELS.kpiSectionLabel}>
 			{kpis.map((kpi) => (
-				<KpiCard
-					key={kpi.id}
-					label={kpi.label}
-					value={kpi.value}
-					delta={kpi.delta}
-					positive={kpi.positive}
-					tone={kpi.tone}
-				/>
+				<KpiCard key={kpi.id} kpi={kpi} />
 			))}
 		</dl>
 	);

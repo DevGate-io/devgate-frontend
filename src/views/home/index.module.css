@@ -1,17 +1,24 @@
+/*
+ * The home grids follow the width of this container, not the viewport: the
+ * shell rails (sidebar + activity panel) eat a variable share of the screen.
+ * Child modules use unnamed @container queries (nearest size container = this
+ * root), so they don't depend on CSS-modules scoping of container names.
+ */
 .root {
 	display: flex;
 	flex-direction: column;
-	gap: 22px;
+	gap: 18px;
+	container: home / inline-size;
 }
 
 .contentGrid {
 	display: grid;
-	grid-template-columns: 2fr 1fr;
-	gap: 16px;
+	grid-template-columns: minmax(0, 1fr);
+	gap: 14px;
 }
 
-@media (max-width: 1080px) {
+@container (min-width: 900px) {
 	.contentGrid {
-		grid-template-columns: 1fr;
+		grid-template-columns: minmax(0, 1.85fr) minmax(0, 1fr);
 	}
 }

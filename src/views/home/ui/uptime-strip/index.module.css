@@ -1,0 +1,41 @@
+.ticks {
+	display: flex;
+	gap: 3px;
+	block-size: 22px;
+	padding: 0;
+	margin: 0;
+	list-style: none;
+}
+
+.tick {
+	flex: 1;
+	background-color: var(--mantine-color-mint-5);
+	border-radius: 3px;
+	opacity: 0.9;
+}
+
+.tick[data-status="warn"] {
+	background-color: var(--mantine-color-peach-5);
+}
+
+.tick[data-status="down"] {
+	background-color: var(--mantine-color-danger-5);
+}
+
+/* Environment without services: a neutral, clearly "no data" track. */
+.tick[data-status="none"] {
+	background-color: light-dark(
+		var(--mantine-color-gray-2),
+		var(--mantine-color-dark-6)
+	);
+	opacity: 1;
+}
+
+.captions {
+	display: flex;
+	justify-content: space-between;
+	margin: 0;
+	margin-block-start: -4px;
+	font-size: 11px;
+	color: light-dark(var(--mantine-color-gray-6), var(--mantine-color-gray-5));
+}

@@ -2,6 +2,8 @@ import type { FC } from 'react';
 import { HOME_LABELS } from '@/views/home/constants';
 import type { EnvironmentSummaryType } from '@/views/home/types';
 import { EnvironmentRow } from '@/views/home/ui/environment-row';
+import { HomePanel } from '@/views/home/ui/home-panel';
+import { UptimeLegend } from '@/views/home/ui/uptime-legend';
 import css from './index.module.css';
 
 type EnvironmentsPanelProps = {
@@ -13,18 +15,25 @@ const TITLE_ID = 'home-environments-title';
 export const EnvironmentsPanel: FC<EnvironmentsPanelProps> = ({
 	environments,
 }) => {
+	const lastIndex = environments.length - 1;
+
 	return (
-		<section className={css.panel} aria-labelledby={TITLE_ID}>
-			<h2 id={TITLE_ID} className={css.panelTitle}>
-				{HOME_LABELS.environmentsTitle}
-			</h2>
+		<HomePanel
+			titleId={TITLE_ID}
+			title={HOME_LABELS.environmentsTitle}
+			subtitle={HOME_LABELS.environmentsSubtitle}
+		>
 			<ul className={css.list}>
-				{environments.map((environment) => (
-					<li key={environment.id}>
-						<EnvironmentRow environment={environment} />
+				{environments.map((environment, index) => (
+					<li key={environment.id} className={css.item}>
+						<EnvironmentRow
+							environment={environment}
+							withCaptions={index === lastIndex}
+						/>
 					</li>
 				))}
 			</ul>
-		</section>
+			<UptimeLegend />
+		</HomePanel>
 	);
 };

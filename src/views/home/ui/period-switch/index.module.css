@@ -1,0 +1,53 @@
+/* Mirrors the themed SegmentedControl, but items are links (period lives in the URL). */
+.root {
+	padding: 4px;
+	background-color: light-dark(
+		color-mix(in srgb, var(--mantine-color-gray-9) 7%, transparent),
+		color-mix(in srgb, var(--mantine-color-white) 6%, transparent)
+	);
+	border-radius: 14px;
+}
+
+.list {
+	display: flex;
+	gap: 2px;
+	padding: 0;
+	margin: 0;
+	list-style: none;
+}
+
+.item {
+	display: block;
+	padding-block: 7px;
+	padding-inline: 14px;
+	font-size: 13px;
+	font-weight: 500;
+	color: light-dark(var(--mantine-color-gray-7), var(--mantine-color-gray-2));
+	white-space: nowrap;
+	text-decoration: none;
+	outline: none;
+	border-radius: 10px;
+	transition:
+		color var(--devgate-transition-fast),
+		background-color var(--devgate-transition-fast),
+		box-shadow var(--devgate-transition-fast);
+}
+
+.item:hover {
+	color: light-dark(var(--mantine-color-gray-9), var(--mantine-color-gray-0));
+}
+
+.item:focus-visible {
+	box-shadow: var(--devgate-focus-ring);
+}
+
+.item[aria-current="page"] {
+	font-weight: 600;
+	color: light-dark(var(--mantine-color-gray-9), var(--mantine-color-gray-0));
+	background-color: var(--devgate-surface-color);
+	box-shadow: var(--devgate-float-shadow);
+}
+
+.item[aria-current="page"]:focus-visible {
+	box-shadow: var(--devgate-float-shadow), var(--devgate-focus-ring);
+}
