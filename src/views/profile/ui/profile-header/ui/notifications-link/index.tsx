@@ -9,7 +9,7 @@ export const NotificationsLink = () => {
 	return (
 		<Button
 			component={Link}
-			href={pageConfig.profileNotifications}
+			href={pageConfig.settingsNotifications}
 			variant='light'
 			color='lavender'
 		>

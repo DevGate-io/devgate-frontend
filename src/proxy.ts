@@ -20,6 +20,7 @@ const protectedPrefixes = [
 	pageConfig.admin,
 	pageConfig.users,
 	pageConfig.profile,
+	pageConfig.settings,
 	pageConfig.summaries,
 	pageConfig.setup,
 ];
@@ -123,6 +124,7 @@ export const config = {
 		'/admin/:path*',
 		'/users/:path*',
 		'/profile/:path*',
+		'/settings/:path*',
 		'/summaries/:path*',
 		'/setup/:path*',
 	],

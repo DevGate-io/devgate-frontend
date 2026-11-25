@@ -1,10 +1,8 @@
-import { getSubscriptions } from '@/shared/api/notifications/get-subscriptions.server';
-import { NotificationSettingsView } from '@/views/notification-settings';
+import { redirect } from 'next/navigation';
+import { pageConfig } from '@/shared/config/page.config';
 
-const ProfileNotificationsPage = async () => {
-	const subscriptions = await getSubscriptions();
-
-	return <NotificationSettingsView subscriptions={subscriptions} />;
+const ProfileNotificationsPage = () => {
+	redirect(pageConfig.settingsNotifications);
 };
 
 export default ProfileNotificationsPage;

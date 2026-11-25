@@ -1,0 +1,48 @@
+.list {
+	display: flex;
+	flex-direction: column;
+	gap: 4px;
+	padding: 0;
+	margin: 0;
+	list-style: none;
+}
+
+.link {
+	display: block;
+	padding-block: 10px;
+	padding-inline: 14px;
+	font-size: 14px;
+	color: light-dark(var(--mantine-color-gray-7), var(--mantine-color-gray-3));
+	text-decoration: none;
+	border-radius: var(--mantine-radius-md);
+}
+
+.link:hover {
+	background-color: light-dark(
+		var(--mantine-color-lavender-0),
+		var(--mantine-color-lavender-9)
+	);
+}
+
+.link[aria-current="page"] {
+	font-weight: 600;
+	color: light-dark(
+		var(--mantine-color-lavender-8),
+		var(--mantine-color-lavender-2)
+	);
+	background-color: light-dark(
+		var(--mantine-color-lavender-1),
+		var(--mantine-color-lavender-8)
+	);
+}
+
+@media (max-width: 767px) {
+	.list {
+		flex-direction: row;
+		overflow-x: auto;
+	}
+
+	.link {
+		white-space: nowrap;
+	}
+}

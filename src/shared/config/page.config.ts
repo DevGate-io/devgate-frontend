@@ -2,6 +2,7 @@ const CATALOG = '/catalog';
 const TEMPLATES = '/templates';
 const TEAMS = '/teams';
 const PROJECTS = '/projects';
+const SETTINGS = '/settings';
 const ADMIN = '/admin';
 const USERS = '/users';
 const SUMMARIES = '/summaries';
@@ -21,7 +22,9 @@ export const pageConfig = {
 	users: USERS,
 	summaries: SUMMARIES,
 	profile: '/profile',
-	profileNotifications: '/profile/notifications',
+	settings: SETTINGS,
+	settingsNotifications: `${SETTINGS}/notifications`,
+	settingsLlm: `${SETTINGS}/llm`,
 
 	newService: `${CATALOG}/new`,
 	service: (id: string) => `${CATALOG}/${id}`,

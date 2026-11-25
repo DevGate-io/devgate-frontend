@@ -17,8 +17,9 @@ export const NotificationSettingsView: FC<NotificationSettingsViewProps> = ({
 	return (
 		<div className={css.root}>
 			<PageHeader
-				title={NOTIFICATION_SETTINGS_LABELS.title}
 				description={NOTIFICATION_SETTINGS_LABELS.description}
+				title={NOTIFICATION_SETTINGS_LABELS.title}
+				withBackButton={false}
 			/>
 
 			<section className={css.section}>
