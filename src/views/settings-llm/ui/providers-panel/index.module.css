@@ -18,12 +18,6 @@
 	color: light-dark(var(--mantine-color-gray-9), var(--mantine-color-gray-0));
 }
 
-.description {
-	margin-block-start: 4px;
-	font-size: 13px;
-	color: light-dark(var(--mantine-color-gray-6), var(--mantine-color-gray-4));
-}
-
 .grid {
 	display: grid;
 	grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));

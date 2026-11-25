@@ -1,10 +1,8 @@
 export const ADMIN_README_LABELS = {
 	title: 'Документация',
-	description:
-		'Шаблоны README, LLM-провайдеры и журнал push-событий документации.',
+	description: 'Шаблоны README и журнал push-событий документации.',
 	tabs: {
 		templates: 'Шаблоны',
-		providers: 'LLM-провайдеры',
 		pushEvents: 'Push-события',
 	},
 	templates: {
@@ -31,39 +29,6 @@ export const ADMIN_README_LABELS = {
 		contentRequired: 'Введите содержимое шаблона',
 		sections: 'Обязательные секции',
 		language: 'Язык',
-		default: 'Использовать по умолчанию',
-		active: 'Активен',
-	},
-	providers: {
-		title: 'LLM-провайдеры',
-		description:
-			'Подключения к Ollama и OpenAI-совместимым API. Ключи хранятся в зашифрованном виде.',
-		add: 'Добавить провайдера',
-		emptyTitle: 'Провайдеров пока нет',
-		emptyDescription:
-			'Добавьте провайдера или используйте конфигурацию из переменных окружения.',
-		defaultBadge: 'По умолчанию',
-		inactiveBadge: 'Неактивен',
-		keyConfigured: 'Ключ задан',
-		keyMissing: 'Без ключа',
-		test: 'Проверить',
-		testOkTitle: 'Провайдер доступен',
-		testFailTitle: 'Провайдер недоступен',
-	},
-	providerForm: {
-		createTitle: 'Новый провайдер',
-		editTitle: 'Изменить провайдера',
-		name: 'Название',
-		nameRequired: 'Введите название',
-		kind: 'Тип',
-		baseUrl: 'Base URL',
-		baseUrlRequired: 'Введите Base URL',
-		model: 'Модель',
-		modelRequired: 'Введите модель',
-		apiKey: 'API-ключ',
-		apiKeyHint:
-			'Оставьте пустым, чтобы не менять сохранённый ключ. Для Ollama ключ не нужен.',
-		clearApiKey: 'Удалить сохранённый ключ',
 		default: 'Использовать по умолчанию',
 		active: 'Активен',
 	},

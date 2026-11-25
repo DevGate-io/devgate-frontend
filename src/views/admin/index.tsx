@@ -42,7 +42,7 @@ const SECTIONS: AdminSectionType[] = [
 		id: 'readme',
 		title: 'Документация',
 		description:
-			'Шаблоны README, LLM-провайдеры и журнал push-событий для генератора документации.',
+			'Шаблоны README и журнал push-событий для генератора документации.',
 		href: pageConfig.adminReadme,
 		available: true,
 	},

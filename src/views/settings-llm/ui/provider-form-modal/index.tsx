@@ -12,11 +12,11 @@ import {
 import type { FC } from 'react';
 import type { ReadmeProviderType } from '@/entities/readme';
 import { README_PROVIDER_KIND_LABEL } from '@/entities/readme/labels';
-import { ADMIN_README_LABELS } from '@/views/admin-readme/constants';
+import { SETTINGS_LLM_LABELS } from '@/views/settings-llm/constants';
 import {
 	type ReadmeProviderFormSubmitType,
 	useReadmeProviderForm,
-} from '@/views/admin-readme/hooks/use-readme-provider-form';
+} from '@/views/settings-llm/hooks/use-readme-provider-form';
 import css from './index.module.css';
 
 type ProviderFormModalProps = {
@@ -45,48 +45,48 @@ export const ProviderFormModal: FC<ProviderFormModalProps> = ({
 			onClose={onClose}
 			title={
 				provider
-					? ADMIN_README_LABELS.providerForm.editTitle
-					: ADMIN_README_LABELS.providerForm.createTitle
+					? SETTINGS_LLM_LABELS.providerForm.editTitle
+					: SETTINGS_LLM_LABELS.providerForm.createTitle
 			}
 			size='lg'
 		>
 			<form className={css.form} onSubmit={handleSubmit}>
 				<TextInput
-					label={ADMIN_README_LABELS.providerForm.name}
+					label={SETTINGS_LLM_LABELS.providerForm.name}
 					{...form.getInputProps('name')}
 				/>
 				<Select
-					label={ADMIN_README_LABELS.providerForm.kind}
+					label={SETTINGS_LLM_LABELS.providerForm.kind}
 					data={kindOptions}
 					allowDeselect={false}
 					{...form.getInputProps('kind')}
 				/>
 				<TextInput
-					label={ADMIN_README_LABELS.providerForm.baseUrl}
+					label={SETTINGS_LLM_LABELS.providerForm.baseUrl}
 					{...form.getInputProps('baseUrl')}
 				/>
 				<TextInput
-					label={ADMIN_README_LABELS.providerForm.model}
+					label={SETTINGS_LLM_LABELS.providerForm.model}
 					{...form.getInputProps('model')}
 				/>
 				<PasswordInput
-					label={ADMIN_README_LABELS.providerForm.apiKey}
-					description={ADMIN_README_LABELS.providerForm.apiKeyHint}
+					label={SETTINGS_LLM_LABELS.providerForm.apiKey}
+					description={SETTINGS_LLM_LABELS.providerForm.apiKeyHint}
 					{...form.getInputProps('apiKey')}
 				/>
 				<Group gap='lg'>
 					<Switch
-						label={ADMIN_README_LABELS.providerForm.default}
+						label={SETTINGS_LLM_LABELS.providerForm.default}
 						{...form.getInputProps('isDefault', { type: 'checkbox' })}
 					/>
 					{provider && (
 						<>
 							<Switch
-								label={ADMIN_README_LABELS.providerForm.active}
+								label={SETTINGS_LLM_LABELS.providerForm.active}
 								{...form.getInputProps('isActive', { type: 'checkbox' })}
 							/>
 							<Switch
-								label={ADMIN_README_LABELS.providerForm.clearApiKey}
+								label={SETTINGS_LLM_LABELS.providerForm.clearApiKey}
 								{...form.getInputProps('clearApiKey', {
 									type: 'checkbox',
 								})}
@@ -96,12 +96,12 @@ export const ProviderFormModal: FC<ProviderFormModalProps> = ({
 				</Group>
 				<Group justify='flex-end'>
 					<Button variant='default' type='button' onClick={onClose}>
-						{ADMIN_README_LABELS.common.cancel}
+						{SETTINGS_LLM_LABELS.common.cancel}
 					</Button>
 					<Button type='submit' loading={loading}>
 						{provider
-							? ADMIN_README_LABELS.common.save
-							: ADMIN_README_LABELS.common.create}
+							? SETTINGS_LLM_LABELS.common.save
+							: SETTINGS_LLM_LABELS.common.create}
 					</Button>
 				</Group>
 			</form>

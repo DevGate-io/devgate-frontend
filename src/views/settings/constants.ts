@@ -12,4 +12,10 @@ export const SETTINGS_SECTIONS: SettingsSectionType[] = [
 		href: pageConfig.settingsNotifications,
 		adminOnly: false,
 	},
+	{
+		id: 'llm',
+		title: 'LLM',
+		href: pageConfig.settingsLlm,
+		adminOnly: true,
+	},
 ];

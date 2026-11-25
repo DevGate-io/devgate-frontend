@@ -7,7 +7,6 @@ import { ErrorState } from '@/shared/ui/error-state';
 import { PageHeader } from '@/shared/ui/page-header';
 import { ADMIN_README_LABELS } from '@/views/admin-readme/constants';
 import { useReadmeAdmin } from '@/views/admin-readme/hooks/use-readme-admin';
-import { ProvidersPanel } from '@/views/admin-readme/ui/providers-panel';
 import { PushEventsPanel } from '@/views/admin-readme/ui/push-events-panel';
 import { TemplatesPanel } from '@/views/admin-readme/ui/templates-panel';
 import css from './index.module.css';
@@ -48,9 +47,6 @@ export const AdminReadmeView: FC = () => {
 					<Tabs.Tab value='templates'>
 						{ADMIN_README_LABELS.tabs.templates}
 					</Tabs.Tab>
-					<Tabs.Tab value='providers'>
-						{ADMIN_README_LABELS.tabs.providers}
-					</Tabs.Tab>
 					<Tabs.Tab value='push-events'>
 						{ADMIN_README_LABELS.tabs.pushEvents}
 					</Tabs.Tab>
@@ -58,9 +54,6 @@ export const AdminReadmeView: FC = () => {
 
 				<Tabs.Panel value='templates' pt='md'>
 					<TemplatesPanel templates={admin.templates} />
-				</Tabs.Panel>
-				<Tabs.Panel value='providers' pt='md'>
-					<ProvidersPanel providers={admin.providers} />
 				</Tabs.Panel>
 				<Tabs.Panel value='push-events' pt='md'>
 					<PushEventsPanel events={admin.pushEvents} />

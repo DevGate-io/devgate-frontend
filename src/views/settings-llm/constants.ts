@@ -1,0 +1,50 @@
+export const SETTINGS_LLM_LABELS = {
+	title: 'LLM',
+	description:
+		'Подключения к Ollama и OpenAI-совместимым API. Ключи хранятся в зашифрованном виде.',
+	providers: {
+		title: 'Провайдеры',
+		description:
+			'Подключения к Ollama и OpenAI-совместимым API. Ключи хранятся в зашифрованном виде.',
+		add: 'Добавить провайдера',
+		emptyTitle: 'Провайдеров пока нет',
+		emptyDescription:
+			'Добавьте провайдера или используйте конфигурацию из переменных окружения.',
+		defaultBadge: 'По умолчанию',
+		inactiveBadge: 'Неактивен',
+		keyConfigured: 'Ключ задан',
+		keyMissing: 'Без ключа',
+		test: 'Проверить',
+		testOkTitle: 'Провайдер доступен',
+		testFailTitle: 'Провайдер недоступен',
+	},
+	providerForm: {
+		createTitle: 'Новый провайдер',
+		editTitle: 'Изменить провайдера',
+		name: 'Название',
+		nameRequired: 'Введите название',
+		kind: 'Тип',
+		baseUrl: 'Base URL',
+		baseUrlRequired: 'Введите Base URL',
+		model: 'Модель',
+		modelRequired: 'Введите модель',
+		apiKey: 'API-ключ',
+		apiKeyHint:
+			'Оставьте пустым, чтобы не менять сохранённый ключ. Для Ollama ключ не нужен.',
+		clearApiKey: 'Удалить сохранённый ключ',
+		default: 'Использовать по умолчанию',
+		active: 'Активен',
+	},
+	common: {
+		cancel: 'Отмена',
+		create: 'Создать',
+		save: 'Сохранить',
+		delete: 'Удалить',
+		edit: 'Изменить',
+		errorTitle: 'Не удалось выполнить операцию',
+		errorMessage: 'Попробуйте ещё раз через несколько секунд.',
+		loading: 'Загружаем данные…',
+		adminOnlyTitle: 'Недостаточно прав',
+		adminOnlyDescription: 'Раздел доступен только администраторам.',
+	},
+} as const;

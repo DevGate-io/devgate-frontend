@@ -2,7 +2,6 @@
 
 import { useQuery } from 'react-query';
 import { Role } from '@/entities/user';
-import { getReadmeProviders } from '@/shared/api/readme/get-readme-providers';
 import { getReadmePushEvents } from '@/shared/api/readme/get-readme-push-events';
 import { getReadmeTemplates } from '@/shared/api/readme/get-readme-templates';
 import { README_QUERY_KEYS } from '@/shared/api/readme/query-keys';
@@ -17,11 +16,6 @@ export const useReadmeAdmin = () => {
 		() => getReadmeTemplates(true),
 		{ enabled: isAdmin },
 	);
-	const providersQuery = useQuery(
-		[README_QUERY_KEYS.PROVIDERS, 'admin'],
-		() => getReadmeProviders(true),
-		{ enabled: isAdmin },
-	);
 	const pushEventsQuery = useQuery(
 		[README_QUERY_KEYS.PUSH_EVENTS],
 		() => getReadmePushEvents(),
@@ -32,19 +26,11 @@ export const useReadmeAdmin = () => {
 		session,
 		isAdmin,
 		templates: templatesQuery.data ?? [],
-		providers: providersQuery.data ?? [],
 		pushEvents: pushEventsQuery.data ?? [],
-		isLoading:
-			templatesQuery.isLoading ||
-			providersQuery.isLoading ||
-			pushEventsQuery.isLoading,
-		isError:
-			templatesQuery.isError ||
-			providersQuery.isError ||
-			pushEventsQuery.isError,
+		isLoading: templatesQuery.isLoading || pushEventsQuery.isLoading,
+		isError: templatesQuery.isError || pushEventsQuery.isError,
 		refetch: () => {
 			void templatesQuery.refetch();
-			void providersQuery.refetch();
 			void pushEventsQuery.refetch();
 		},
 	};

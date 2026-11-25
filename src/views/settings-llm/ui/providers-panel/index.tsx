@@ -8,11 +8,11 @@ import type { ReadmeProviderType } from '@/entities/readme';
 import type { ReadmeProviderCreateType } from '@/shared/api/readme/create-readme-provider';
 import { ConfirmDeleteModal } from '@/shared/ui/confirm-delete-modal';
 import { ContentBuilder } from '@/shared/ui/content-builder';
-import { ADMIN_README_LABELS } from '@/views/admin-readme/constants';
-import { useReadmeProviderActions } from '@/views/admin-readme/hooks/use-readme-provider-actions';
-import type { ReadmeProviderFormSubmitType } from '@/views/admin-readme/hooks/use-readme-provider-form';
-import { ProviderCard } from '@/views/admin-readme/ui/provider-card';
-import { ProviderFormModal } from '@/views/admin-readme/ui/provider-form-modal';
+import { SETTINGS_LLM_LABELS } from '@/views/settings-llm/constants';
+import { useReadmeProviderActions } from '@/views/settings-llm/hooks/use-readme-provider-actions';
+import type { ReadmeProviderFormSubmitType } from '@/views/settings-llm/hooks/use-readme-provider-form';
+import { ProviderCard } from '@/views/settings-llm/ui/provider-card';
+import { ProviderFormModal } from '@/views/settings-llm/ui/provider-form-modal';
 import css from './index.module.css';
 
 type ProvidersPanelProps = {
@@ -85,25 +85,20 @@ export const ProvidersPanel: FC<ProvidersPanelProps> = ({ providers }) => {
 	return (
 		<section className={css.root}>
 			<header className={css.header}>
-				<div>
-					<h2 className={css.title}>{ADMIN_README_LABELS.providers.title}</h2>
-					<p className={css.description}>
-						{ADMIN_README_LABELS.providers.description}
-					</p>
-				</div>
+				<h2 className={css.title}>{SETTINGS_LLM_LABELS.providers.title}</h2>
 				<Button
 					leftSection={<IconPlus size={16} />}
 					onClick={() => setCreateOpen(true)}
 				>
-					{ADMIN_README_LABELS.providers.add}
+					{SETTINGS_LLM_LABELS.providers.add}
 				</Button>
 			</header>
 
 			<ContentBuilder
 				data={providers}
 				emptyState={{
-					title: ADMIN_README_LABELS.providers.emptyTitle,
-					description: ADMIN_README_LABELS.providers.emptyDescription,
+					title: SETTINGS_LLM_LABELS.providers.emptyTitle,
+					description: SETTINGS_LLM_LABELS.providers.emptyDescription,
 				}}
 			>
 				{(items) => (

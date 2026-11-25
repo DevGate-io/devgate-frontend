@@ -8,7 +8,7 @@ import { README_QUERY_KEYS } from '@/shared/api/readme/query-keys';
 import { testReadmeProvider } from '@/shared/api/readme/test-readme-provider';
 import { updateReadmeProvider } from '@/shared/api/readme/update-readme-provider';
 import { getApiErrorMessage } from '@/shared/lib/get-api-error-message';
-import { ADMIN_README_LABELS } from '@/views/admin-readme/constants';
+import { SETTINGS_LLM_LABELS } from '@/views/settings-llm/constants';
 
 export const useReadmeProviderActions = () => {
 	const queryClient = useQueryClient();
@@ -22,10 +22,10 @@ export const useReadmeProviderActions = () => {
 	const onError = (error: unknown) => {
 		notifications.show({
 			color: 'danger',
-			title: ADMIN_README_LABELS.common.errorTitle,
+			title: SETTINGS_LLM_LABELS.common.errorTitle,
 			message: getApiErrorMessage(
 				error,
-				ADMIN_README_LABELS.common.errorMessage,
+				SETTINGS_LLM_LABELS.common.errorMessage,
 			),
 		});
 	};
@@ -53,8 +53,8 @@ export const useReadmeProviderActions = () => {
 			notifications.show({
 				color: result.ok ? 'green' : 'danger',
 				title: result.ok
-					? ADMIN_README_LABELS.providers.testOkTitle
-					: ADMIN_README_LABELS.providers.testFailTitle,
+					? SETTINGS_LLM_LABELS.providers.testOkTitle
+					: SETTINGS_LLM_LABELS.providers.testFailTitle,
 				message: result.detail ?? undefined,
 			});
 		},

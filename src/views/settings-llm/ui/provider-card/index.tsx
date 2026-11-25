@@ -4,7 +4,7 @@ import { Badge, Button, Group } from '@mantine/core';
 import type { FC } from 'react';
 import type { ReadmeProviderType } from '@/entities/readme';
 import { README_PROVIDER_KIND_LABEL } from '@/entities/readme/labels';
-import { ADMIN_README_LABELS } from '@/views/admin-readme/constants';
+import { SETTINGS_LLM_LABELS } from '@/views/settings-llm/constants';
 import css from './index.module.css';
 
 type ProviderCardProps = {
@@ -27,12 +27,12 @@ export const ProviderCard: FC<ProviderCardProps> = ({
 				<Group gap={6}>
 					{!provider.isActive && (
 						<Badge variant='light' color='red' radius='sm'>
-							{ADMIN_README_LABELS.providers.inactiveBadge}
+							{SETTINGS_LLM_LABELS.providers.inactiveBadge}
 						</Badge>
 					)}
 					{provider.isDefault && (
 						<Badge variant='light' color='mint' radius='sm'>
-							{ADMIN_README_LABELS.providers.defaultBadge}
+							{SETTINGS_LLM_LABELS.providers.defaultBadge}
 						</Badge>
 					)}
 					<Badge variant='light' color='lavender' radius='sm'>
@@ -54,8 +54,8 @@ export const ProviderCard: FC<ProviderCardProps> = ({
 					<dt>API key</dt>
 					<dd>
 						{provider.hasApiKey
-							? ADMIN_README_LABELS.providers.keyConfigured
-							: ADMIN_README_LABELS.providers.keyMissing}
+							? SETTINGS_LLM_LABELS.providers.keyConfigured
+							: SETTINGS_LLM_LABELS.providers.keyMissing}
 					</dd>
 				</div>
 			</dl>
@@ -66,7 +66,7 @@ export const ProviderCard: FC<ProviderCardProps> = ({
 					size='compact-sm'
 					onClick={() => onTest(provider)}
 				>
-					{ADMIN_README_LABELS.providers.test}
+					{SETTINGS_LLM_LABELS.providers.test}
 				</Button>
 				<Group gap={6}>
 					<Button
@@ -74,7 +74,7 @@ export const ProviderCard: FC<ProviderCardProps> = ({
 						size='compact-sm'
 						onClick={() => onEdit(provider)}
 					>
-						{ADMIN_README_LABELS.common.edit}
+						{SETTINGS_LLM_LABELS.common.edit}
 					</Button>
 					<Button
 						variant='subtle'
@@ -82,7 +82,7 @@ export const ProviderCard: FC<ProviderCardProps> = ({
 						size='compact-sm'
 						onClick={() => onDelete(provider)}
 					>
-						{ADMIN_README_LABELS.common.delete}
+						{SETTINGS_LLM_LABELS.common.delete}
 					</Button>
 				</Group>
 			</footer>

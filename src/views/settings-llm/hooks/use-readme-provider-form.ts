@@ -2,6 +2,7 @@
 
 import { useForm } from '@mantine/form';
 import type { ReadmeProviderKind, ReadmeProviderType } from '@/entities/readme';
+import { SETTINGS_LLM_LABELS } from '@/views/settings-llm/constants';
 
 export type ReadmeProviderFormValuesType = {
 	name: string;
@@ -48,10 +49,18 @@ export const useReadmeProviderForm = ({
 			clearApiKey: false,
 		},
 		validate: {
-			name: (value) => (value.trim().length === 0 ? 'Введите название' : null),
+			name: (value) =>
+				value.trim().length === 0
+					? SETTINGS_LLM_LABELS.providerForm.nameRequired
+					: null,
 			baseUrl: (value) =>
-				value.trim().length === 0 ? 'Введите Base URL' : null,
-			model: (value) => (value.trim().length === 0 ? 'Введите модель' : null),
+				value.trim().length === 0
+					? SETTINGS_LLM_LABELS.providerForm.baseUrlRequired
+					: null,
+			model: (value) =>
+				value.trim().length === 0
+					? SETTINGS_LLM_LABELS.providerForm.modelRequired
+					: null,
 		},
 	});
 

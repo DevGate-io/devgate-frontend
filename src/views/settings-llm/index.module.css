@@ -1,0 +1,11 @@
+.root {
+	display: flex;
+	flex-direction: column;
+	gap: 22px;
+}
+
+.loading {
+	margin: 0;
+	font-size: 14px;
+	color: light-dark(var(--mantine-color-gray-6), var(--mantine-color-gray-5));
+}
