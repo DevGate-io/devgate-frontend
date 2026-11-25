@@ -271,46 +271,51 @@ shared/api/
 
 ## 7а. Дизайн-направление
 
-Референсы — `docs/design/img.png` (light) и `docs/design/img_1.png` (dark). Это тот визуальный язык, в котором надо выпускать DevGate.
+Референсы — `docs/design/redesign-v1/redesign-v1-light.png` (light) и `redesign-v1-dark.png` (dark), интерактивный макет — `docs/design/redesign-v1/index.html` (light / `#dark`). Внедрённый визуальный язык — «плавающие рейлы» на тонированном canvas.
+
+**Уровни глубины** (`shared/styles/variables/surfaces.css`):
+- **canvas** — фон страницы: `--devgate-page-background` (`color-mix(lavender-1 45%, gray-2)` / `dark-9`);
+- **raised** — рейлы, карточки, панели: `--devgate-surface-color` (`white` / `dark-7`) + `--devgate-card-shadow` + hairline `--devgate-card-border-color`;
+- **sunken** — вложенные строки внутри карточек: `--devgate-surface-sunken` (`lavender-0`/`gray-0` mix / `dark-8`), без собственных рамок;
+- **hover** — `--devgate-surface-hover` (`lavender-0` / `lavender-9` mix), не совпадает с active;
+- **tonal** — KPI-плитки: градиент от шкалы тона (`lavender/sky/mint/peach`) через `--tone-*`.
 
 **Шелл `(authorized)`:**
-- 3-zone layout: **Sidebar** (узкий, ~240–260px) | **Main** (фокус контента) | **Activity Panel** (~320px, скрывается на md и ниже).
-- Top-bar: workspace/org switcher, breadcrumbs/раздел, глобальный поиск, иконки настроек/уведомлений/профиля.
-- Sidebar — двухуровневая навигация по категориям: **Favorites**, **Catalog** (Services / Templates / Teams), **Workspace** (Projects / Members), **Admin** (Users / Integrations / Audit), **Profile**. Категории сворачиваемые, активный пункт с маркером слева.
-- Activity Panel — контекстная: на главной = «Notifications + Recent activity (audit-feed) + Online members»; на странице сервиса = «Pipeline events + Owners + Quick links».
+- 3-zone `AppShell layout="alt"`: **Sidebar** (рейл 256px, collapsed 72px) | **Main** | **Activity Panel** (316px); рейлы — raised-поверхности с радиусом 24px (`--devgate-radius-rail`) и отступом 12px от края, шапка прозрачная (64px) между ними.
+- Top-bar: toggle сайдбара, глобальный поиск-пилюля с `⌘K`/`Ctrl+K` (`useHotkeys`), org-switcher с аватаром инициалов, переключатель темы, колокол с точкой непрочитанных.
+- Sidebar: бренд-чип с градиентом, секции sentence case, пункты с Phosphor-иконками; active — единственный «громкий» элемент: `--devgate-accent-gradient` + `--devgate-accent-glow`, hover — только `--devgate-surface-hover`; collapsed — квадратные плашки. Внизу user-card с меню «Профиль / Выйти».
+- Activity Panel: на главной — уведомления (реальные, `features/notifications-feed`), таймлайн активности и команда (мок до появления audit-feed/presence API).
+- Хлебные крошки не делаем (дублируют H1), мёртвая кнопка настроек удалена; меню профиля переехало в user-card.
 
-**Auth-страница** — без шела, центральная карточка на нейтральном фоне (как сейчас).
+**Auth-страница** — без шела, центральная карточка на нейтральном фоне.
 
-**Палитра (целевая, в Mantine theme):**
-- Accent: `lavender` (primary, ~#B5A8FF), `sky` (~#A0D8FF), `mint` (~#A8E6C9), `peach` (~#FFD7A8 — для warning/highlight).
-- Neutral light: бг карточек белый, фон страницы кремовый/almost-white (#FAFAF9 / #F5F4F1).
-- Neutral dark: бг карточек ~#1B1C1F, фон страницы ~#0F1012, текст ~#E6E7EA.
-- Семантика: success=mint-deep, warning=peach-deep, danger=#E04F5F, info=sky-deep.
+**Палитра и формы:**
+- Accent-шкалы `lavender / sky / mint / peach`, семантика `danger`; primary — `lavender`.
+- Dark-шкала фиолетово-тонированная: `#e9eaf0 … #0a0a0f` (Mantine-компоненты наследуют автоматически).
+- Радиусы: `radius.xl = 20px`, рейлы — 24px, кнопки/инпуты — `lg = 12px`; тени многослойные тонированные (`theme/index.ts`, `--devgate-*shadow`).
+- `SegmentedControl` — pill-контейнер с raised-активным сегментом; `Badge`/`TextInput`/`Menu` приведены к новым токенам.
+- Сетка 4/8/16/24; карточки и панели используют `--devgate-surface-color`, вложенные строки — `--devgate-surface-sunken`.
 
-**Поверхности и формы:**
-- Радиусы карточек крупные: `xl=16px`, `2xl=20–24px`. Кнопки/инпуты — `lg=12px`.
-- Тени мягкие, многослойные: `shadow-card` (низкая y-offset, большой blur, низкая opacity).
-- Сетка: 4/8/16/24 базовый spacing (Mantine `xs/sm/md/lg`).
+**Иконки:** `@phosphor-icons/react`, `weight="light"` (в RSC — из `/ssr`).
 
-**Иконки:** **Phosphor Thin** — единый стиль, тонкие контуры. SVG-файлы в `public/images/icons/` (уже используется паттерн с svgr).
-
-**Типографика:** Inter (уже подключён). KPI-числа — display-размер с tabular-nums и плотным letter-spacing (-0.02em). Подписи под цифрами — uppercase, letter-spacing +0.06em, gray-600.
+**Типографика:** Inter. `PageHeader` — 28px/700/-0.025em, описание 14px; KPI-числа — 36px, tabular-nums, -0.035em. **Uppercase-подписи не используем** — только sentence case (12.5–13.5px, 600, gray-6/gray-5).
 
 **Реализационные следствия:**
-- Тёмная тема — **обязательна с Phase 1** (раньше была отложена). Переключатель в Top-bar, persist в cookie (через server action), `defaultColorScheme` берётся из cookie на сервере.
-- Расширить Mantine theme: добавить кастомные шкалы `lavender / sky / mint / peach`, обновить `radius.xl=16px`, добавить `radius` token `2xl=20px`, прописать shadow-токены.
-- `ColorSchemeScript` с `defaultColorScheme={cookieScheme}` — чтобы избежать FOUC.
-- Mantine `AppShell` — кандидат на основу 3-zone layout, но кастомизация sidebar-навигации возможно потребует своего компонента.
+- Тёмная тема first-class: переключатель в шапке, cookie `devgate-color-scheme`, `defaultColorScheme` из cookie — без FOUC. `shared/styles/variables/color-scheme.css` прокидывает `light-dark()` в Mantine-атрибут.
+- `base.css`: `body` на canvas, `prefers-reduced-motion` гасит transition/animation.
+- `AppShell` — основа 3-zone layout, кастомизация рейлов — в `app/(authorized)/layout.module.css`.
+- Адаптив: `@container` для главной, drawer-панели на <1024px, KPI 4→2→1.
 
 
 
 ### 8.1 Mantine theme
 - Палитру и primary color держим в `shared/config/theme/colors.ts`. Для брендового primary — кастомная шкала из 10 оттенков.
 - Кастомизация компонентов в `theme/components/` (по одному файлу на компонент по мере появления).
-- Радиусы и spacing через `radius.ts` / `mantine` defaults.
+- Радиусы и spacing через `radius.ts` / `mantine` defaults: `radius.xl = 20px`, рейлы — `--devgate-radius-rail = 24px`, `defaultRadius = lg`.
 
 ### 8.2 Цветовая схема
-- `defaultColorScheme='light'` уже стоит. Тёмная тема — Phase 1 (toggle в Header → `useMantineColorScheme`).
+- `defaultColorScheme` читается из cookie `devgate-color-scheme`; переключатель — в шапке (`useMantineColorScheme`). Тёмная тема first-class.
+- `shared/styles/variables/color-scheme.css` синхронизирует `light-dark()` с `data-mantine-color-scheme` (иначе postcss/lightningcss-тоглы не определены).
 
 ### 8.3 Лейаут и адаптивность
 - Целевые брейкпоинты Mantine: `xs<sm<md<lg<xl`. Десктоп-first для админских страниц, мобильная пригодность для catalog/profile.
