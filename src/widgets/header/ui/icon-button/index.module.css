@@ -7,6 +7,7 @@
 	block-size: 40px;
 	padding: 0;
 	color: light-dark(var(--mantine-color-gray-7), var(--mantine-color-gray-3));
+	text-decoration: none;
 	cursor: pointer;
 	outline: none;
 	background-color: var(--devgate-surface-color);
@@ -23,6 +24,14 @@
 }
 
 .root:hover {
+	color: light-dark(
+		var(--mantine-color-lavender-6),
+		var(--mantine-color-lavender-3)
+	);
+	background-color: var(--devgate-surface-hover);
+}
+
+.root[aria-current="page"] {
 	color: light-dark(
 		var(--mantine-color-lavender-6),
 		var(--mantine-color-lavender-3)

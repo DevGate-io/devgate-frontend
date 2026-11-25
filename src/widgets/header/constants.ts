@@ -1,5 +1,6 @@
 export const HEADER_LABELS = {
 	actions: 'Действия пользователя',
+	settings: 'Настройки',
 	search: {
 		label: 'Глобальный поиск',
 		placeholder: 'Поиск сервисов, шаблонов, команд…',

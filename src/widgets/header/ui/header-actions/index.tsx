@@ -6,6 +6,7 @@ import { HEADER_LABELS } from '@/widgets/header/constants';
 import { useColorSchemeToggle } from '@/widgets/header/hooks/use-color-scheme-toggle';
 import { ActivityPanelToggle } from '@/widgets/header/ui/activity-panel-toggle';
 import { IconButton } from '@/widgets/header/ui/icon-button';
+import { SettingsLink } from '@/widgets/header/ui/settings-link';
 import css from './index.module.css';
 
 export const HeaderActions = () => {
@@ -24,6 +25,8 @@ export const HeaderActions = () => {
 			>
 				<ThemeIcon size={20} weight='light' aria-hidden />
 			</IconButton>
+
+			<SettingsLink />
 
 			<ActivityPanelToggle />
 		</nav>
