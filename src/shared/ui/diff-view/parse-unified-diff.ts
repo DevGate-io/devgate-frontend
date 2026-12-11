@@ -1,12 +1,6 @@
 const HUNK_HEADER_RE = /^@@ -(\d+)(?:,\d+)? \+(\d+)(?:,\d+)? @@/;
 
-export type DiffLineKind =
-	| 'file'
-	| 'hunk'
-	| 'add'
-	| 'del'
-	| 'context'
-	| 'meta';
+export type DiffLineKind = 'file' | 'hunk' | 'add' | 'del' | 'context' | 'meta';
 
 export type DiffLineType = {
 	kind: DiffLineKind;

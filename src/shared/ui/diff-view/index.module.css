@@ -1,0 +1,97 @@
+.root {
+	display: flex;
+	flex-direction: column;
+	gap: 8px;
+}
+
+.summary {
+	display: flex;
+	gap: 10px;
+	margin: 0;
+	font-size: 12px;
+	font-variant-numeric: tabular-nums;
+}
+
+.summaryAdd {
+	color: light-dark(var(--mantine-color-mint-7), var(--mantine-color-mint-4));
+}
+
+.summaryRemove {
+	color: light-dark(var(--mantine-color-red-7), var(--mantine-color-red-4));
+}
+
+.diff {
+	max-block-size: 420px;
+	padding-block: 12px;
+	margin: 0;
+	overflow: auto;
+	font-size: 12px;
+	line-height: 1.5;
+	tab-size: 4;
+	white-space: pre-wrap;
+	background-color: var(--devgate-surface-sunken);
+	border-radius: var(--mantine-radius-lg);
+}
+
+.line {
+	display: flex;
+	gap: 8px;
+	padding-inline: 10px;
+}
+
+.lineFile {
+	color: light-dark(var(--mantine-color-gray-7), var(--mantine-color-gray-4));
+}
+
+.lineHunk {
+	padding-block: 2px;
+	margin-block: 4px;
+	color: light-dark(
+		var(--mantine-color-lavender-8),
+		var(--mantine-color-lavender-3)
+	);
+	background-color: light-dark(
+		var(--mantine-color-lavender-0),
+		var(--mantine-color-dark-6)
+	);
+}
+
+.lineAdd {
+	background-color: light-dark(
+		var(--mantine-color-mint-0),
+		var(--mantine-color-mint-9)
+	);
+}
+
+.lineDel {
+	background-color: light-dark(
+		var(--mantine-color-red-0),
+		var(--mantine-color-red-9)
+	);
+}
+
+.lineMeta {
+	font-style: italic;
+	color: light-dark(var(--mantine-color-gray-6), var(--mantine-color-gray-5));
+}
+
+.gutter {
+	flex: none;
+	min-inline-size: 2.5em;
+	color: light-dark(var(--mantine-color-gray-5), var(--mantine-color-gray-4));
+	text-align: end;
+	user-select: none;
+}
+
+.marker {
+	flex: none;
+	inline-size: 1ch;
+	text-align: center;
+	user-select: none;
+}
+
+.text {
+	flex: 1 1 auto;
+	min-inline-size: 0;
+	overflow-wrap: anywhere;
+}
