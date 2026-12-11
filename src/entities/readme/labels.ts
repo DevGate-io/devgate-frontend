@@ -109,3 +109,32 @@ export const README_SKIP_REASON_LABEL: Record<string, string> = {
 	context_failed: 'Не удалось собрать контекст',
 	task_publish_failed: 'Не удалось поставить задачу',
 };
+
+export const README_EVENT_CODE_LABEL: Record<string, string> = {
+	task_published: 'Задача поставлена в очередь',
+	task_publish_failed: 'Не удалось поставить задачу в очередь',
+	worker_started: 'Воркер начал выполнение',
+	lock_busy: 'Генерация уже выполняется, ожидание повтора',
+	stage_started: 'Этап запущен',
+	stage_finished: 'Этап завершён',
+	stage_failed: 'Ошибка этапа',
+	succeeded: 'Генерация завершена',
+	skipped: 'Генерация пропущена',
+	failed: 'Генерация завершилась ошибкой',
+	cancelled: 'Генерация отменена',
+	review_requested: 'README отправлен на ревью',
+	review_approved: 'Ревью одобрено',
+	review_rejected: 'Ревью отклонено',
+	content_edited: 'Содержимое отредактировано',
+	commit_started: 'Коммит начат',
+	committed: 'README закоммичен',
+	commit_failed: 'Ошибка коммита',
+	commit_skipped: 'Коммит пропущен',
+};
+
+export const README_EVENT_STAGE_LABEL: Record<string, string> = {
+	context: 'Сбор контекста',
+	compose: 'Генерация текста',
+	finalize: 'Финализация',
+	commit: 'Коммит',
+};

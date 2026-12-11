@@ -121,6 +121,16 @@ export const README_DOCS_LABELS = {
 	branchRequired: 'Укажите ветку',
 	pathRequired: 'Укажите путь к .md-файлу',
 	markerRequired: 'Маркер должен быть не короче 3 символов',
+	journalTitle: 'Журнал',
+	journalEmpty: 'Событий пока нет.',
+	journalLoading: 'Загружаем журнал…',
+	journalError: 'Не удалось загрузить журнал.',
+	journalRetry: 'Повторить',
+	journalActiveHint: 'обновляется автоматически',
+	journalStale: 'Событий нет',
+	journalStaleHint: 'возможно, процесс завис',
+	journalLevelError: 'Ошибка',
+	journalLevelWarning: 'Внимание',
 } as const;
 
 export const README_TEMPLATE_SECTIONS_HINT =

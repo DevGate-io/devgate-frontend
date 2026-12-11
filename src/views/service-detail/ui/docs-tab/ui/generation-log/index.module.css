@@ -1,0 +1,104 @@
+.root {
+	display: flex;
+	flex-direction: column;
+	gap: 8px;
+}
+
+.header {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px;
+	align-items: baseline;
+	justify-content: space-between;
+}
+
+.title {
+	margin: 0;
+	font-size: 14px;
+	font-weight: 650;
+	color: light-dark(var(--mantine-color-gray-8), var(--mantine-color-gray-2));
+}
+
+.hint {
+	font-size: 12px;
+	color: light-dark(var(--mantine-color-gray-5), var(--mantine-color-gray-6));
+}
+
+.list {
+	display: flex;
+	flex-direction: column;
+	gap: 4px;
+	max-block-size: 240px;
+	padding: 8px;
+	margin: 0;
+	overflow: auto;
+	list-style: none;
+	background-color: light-dark(
+		var(--mantine-color-gray-0),
+		var(--mantine-color-dark-7)
+	);
+	border: 1px solid var(--devgate-card-border-color);
+	border-radius: var(--mantine-radius-md);
+}
+
+.row {
+	display: grid;
+	grid-template-columns: 64px 1fr;
+	gap: 8px;
+	align-items: baseline;
+	padding-block: 2px;
+	padding-inline: 4px;
+	font-size: 12px;
+	line-height: 1.4;
+	border-inline-start: 2px solid transparent;
+}
+
+.levelWarning {
+	border-inline-start-color: var(--mantine-color-yellow-5);
+}
+
+.levelError {
+	background-color: light-dark(var(--mantine-color-red-0), transparent);
+	border-inline-start-color: var(--mantine-color-red-5);
+}
+
+.time {
+	font-variant-numeric: tabular-nums;
+	color: light-dark(var(--mantine-color-gray-5), var(--mantine-color-gray-6));
+}
+
+.message {
+	color: light-dark(var(--mantine-color-gray-8), var(--mantine-color-gray-2));
+	overflow-wrap: anywhere;
+}
+
+.warning {
+	font-weight: 650;
+	color: light-dark(
+		var(--mantine-color-yellow-9),
+		var(--mantine-color-yellow-4)
+	);
+}
+
+.error {
+	font-weight: 650;
+	color: light-dark(var(--mantine-color-red-9), var(--mantine-color-red-4));
+}
+
+.empty {
+	display: flex;
+	gap: 8px;
+	align-items: center;
+	margin: 0;
+	font-size: 12px;
+	color: light-dark(var(--mantine-color-gray-5), var(--mantine-color-gray-6));
+}
+
+.stale {
+	margin: 0;
+	font-size: 12px;
+	color: light-dark(
+		var(--mantine-color-yellow-9),
+		var(--mantine-color-yellow-4)
+	);
+}
