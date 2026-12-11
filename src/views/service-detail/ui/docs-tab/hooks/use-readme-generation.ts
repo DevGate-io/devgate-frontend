@@ -2,6 +2,7 @@
 
 import { notifications } from '@mantine/notifications';
 import { useMutation, useQuery, useQueryClient } from 'react-query';
+import type { ReadmeGenerationStatus } from '@/entities/readme';
 import { approveReadmeGeneration } from '@/shared/api/readme/approve-readme-generation';
 import { cancelReadmeGeneration } from '@/shared/api/readme/cancel-readme-generation';
 import { getReadmeGeneration } from '@/shared/api/readme/get-readme-generation';
@@ -12,7 +13,10 @@ import { updateReadmeGenerationContent } from '@/shared/api/readme/update-readme
 import { getApiErrorMessage } from '@/shared/lib/get-api-error-message';
 import { README_DOCS_LABELS } from '@/views/service-detail/ui/docs-tab/constants';
 
-const ACTIVE_STATUSES = new Set(['queued', 'running']);
+export const README_ACTIVE_STATUSES = new Set<ReadmeGenerationStatus>([
+	'queued',
+	'running',
+]);
 
 export const useReadmeGeneration = (generationId: string | null) =>
 	useQuery(
@@ -21,7 +25,7 @@ export const useReadmeGeneration = (generationId: string | null) =>
 		{
 			enabled: generationId !== null,
 			refetchInterval: (data) =>
-				data && ACTIVE_STATUSES.has(data.status) ? 4000 : false,
+				data && README_ACTIVE_STATUSES.has(data.status) ? 4000 : false,
 		},
 	);
 
@@ -42,6 +46,7 @@ export const useReadmeGenerationActions = ({
 			queryClient.invalidateQueries([README_QUERY_KEYS.CURRENT, serviceId]),
 			queryClient.invalidateQueries([README_QUERY_KEYS.SETTINGS, serviceId]),
 			queryClient.invalidateQueries([README_QUERY_KEYS.GENERATION]),
+			queryClient.invalidateQueries([README_QUERY_KEYS.EVENTS]),
 		]);
 	};
 

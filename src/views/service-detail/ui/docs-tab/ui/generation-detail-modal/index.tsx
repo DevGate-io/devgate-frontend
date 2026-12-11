@@ -26,9 +26,12 @@ import {
 	README_TRIGGER_LABEL,
 } from '@/views/service-detail/ui/docs-tab/constants';
 import {
+	README_ACTIVE_STATUSES,
 	useReadmeGeneration,
 	useReadmeGenerationActions,
 } from '@/views/service-detail/ui/docs-tab/hooks/use-readme-generation';
+import { useReadmeGenerationEvents } from '@/views/service-detail/ui/docs-tab/hooks/use-readme-generation-events';
+import { GenerationLog } from '@/views/service-detail/ui/docs-tab/ui/generation-log';
 import { GenerationProgress } from '@/views/service-detail/ui/docs-tab/ui/generation-progress';
 import css from './index.module.css';
 
@@ -84,10 +87,16 @@ export const GenerationDetailModal: FC<GenerationDetailModalProps> = ({
 		onRetried: onClose,
 	});
 	const generation = query.data;
+	const isActive =
+		generation?.status === 'queued' || generation?.status === 'running';
+	const eventsQuery = useReadmeGenerationEvents(generationId, isActive);
 	const [comment, setComment] = useState('');
 	const [editing, setEditing] = useState(false);
 	const [draft, setDraft] = useState('');
 	const initializedId = useRef<string | null>(null);
+	const previousStatus = useRef<ReadmeGenerationType['status'] | undefined>(
+		undefined,
+	);
 
 	useEffect(() => {
 		if (generationId === null) {
@@ -102,6 +111,24 @@ export const GenerationDetailModal: FC<GenerationDetailModalProps> = ({
 		setComment(generation.reviewComment ?? '');
 		setEditing(false);
 	}, [generationId, generation]);
+
+	useEffect(() => {
+		const previous = previousStatus.current;
+		const current = generation?.status;
+		if (
+			previous !== undefined &&
+			README_ACTIVE_STATUSES.has(previous) &&
+			current !== undefined &&
+			!README_ACTIVE_STATUSES.has(current)
+		) {
+			const timer = window.setTimeout(() => {
+				void eventsQuery.refetch();
+			}, 1500);
+			previousStatus.current = current;
+			return () => window.clearTimeout(timer);
+		}
+		previousStatus.current = current;
+	}, [generation?.status, eventsQuery]);
 
 	const canReview =
 		isReviewer &&
@@ -202,6 +229,15 @@ export const GenerationDetailModal: FC<GenerationDetailModalProps> = ({
 								` · ${formatDate(generation.reviewedAt)}`}
 						</p>
 					)}
+
+					<GenerationLog
+						events={eventsQuery.data ?? []}
+						isActive={isActive}
+						since={generation.startedAt ?? generation.createdAt}
+						isLoading={eventsQuery.isLoading}
+						isError={eventsQuery.isError}
+						onRetry={() => void eventsQuery.refetch()}
+					/>
 
 					{generation.status === 'queued' || generation.status === 'running' ? (
 						<Group justify='space-between'>
