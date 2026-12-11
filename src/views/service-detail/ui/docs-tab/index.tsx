@@ -1,6 +1,6 @@
 'use client';
 
-import { Badge, Button, Group } from '@mantine/core';
+import { Badge, Button, Group, Loader } from '@mantine/core';
 import { IconRefresh, IconSettings } from '@tabler/icons-react';
 import type { FC } from 'react';
 import { useState } from 'react';
@@ -26,7 +26,12 @@ export const DocsTab: FC<DocsTabProps> = ({ serviceId, docsUrl }) => {
 	const [generationId, setGenerationId] = useState<string | null>(null);
 
 	if (docs.isLoading) {
-		return <p className={css.loading}>{README_DOCS_LABELS.loading}</p>;
+		return (
+			<Group component='output'>
+				<Loader size='sm' />
+				{README_DOCS_LABELS.loading}
+			</Group>
+		);
 	}
 
 	if (docs.isError || !docs.settings) {
@@ -124,6 +129,7 @@ export const DocsTab: FC<DocsTabProps> = ({ serviceId, docsUrl }) => {
 				generationId={generationId}
 				isAdmin={docs.isAdmin}
 				isReviewer={docs.isReviewer}
+				userId={docs.session.data?.id}
 				onClose={() => setGenerationId(null)}
 			/>
 		</section>

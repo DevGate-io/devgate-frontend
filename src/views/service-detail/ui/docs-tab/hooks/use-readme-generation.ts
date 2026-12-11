@@ -3,6 +3,7 @@
 import { notifications } from '@mantine/notifications';
 import { useMutation, useQuery, useQueryClient } from 'react-query';
 import { approveReadmeGeneration } from '@/shared/api/readme/approve-readme-generation';
+import { cancelReadmeGeneration } from '@/shared/api/readme/cancel-readme-generation';
 import { getReadmeGeneration } from '@/shared/api/readme/get-readme-generation';
 import { README_QUERY_KEYS } from '@/shared/api/readme/query-keys';
 import { rejectReadmeGeneration } from '@/shared/api/readme/reject-readme-generation';
@@ -145,6 +146,17 @@ export const useReadmeGenerationActions = ({
 		},
 	);
 
+	const cancelMutation = useMutation(cancelReadmeGeneration, {
+		onSettled: invalidate,
+		onError: (error) => {
+			notifications.show({
+				color: 'danger',
+				title: README_DOCS_LABELS.cancelFailed,
+				message: getApiErrorMessage(error, README_DOCS_LABELS.errorMessage),
+			});
+		},
+	});
+
 	const retryMutation = useMutation(retryReadmeGeneration, {
 		onSuccess: async () => {
 			notifications.show({
@@ -172,6 +184,8 @@ export const useReadmeGenerationActions = ({
 		reject: (generationId: string, comment?: string | null) =>
 			rejectMutation.mutateAsync({ generationId, comment }),
 		retry: (generationId: string) => retryMutation.mutateAsync(generationId),
+		cancel: cancelMutation.mutate,
+		isCancelling: cancelMutation.isLoading,
 		isEditing: editMutation.isLoading,
 		isApproving: approveMutation.isLoading,
 		isRejecting: rejectMutation.isLoading,

@@ -1,6 +1,6 @@
 'use client';
 
-import { Badge } from '@mantine/core';
+import { Badge, Loader } from '@mantine/core';
 import type { FC } from 'react';
 import type { ReadmeGenerationSummaryType } from '@/entities/readme';
 import { formatDate } from '@/shared/lib/format-date';
@@ -38,6 +38,14 @@ export const GenerationHistory: FC<GenerationHistoryProps> = ({
 								onClick={() => onOpen(generation.id)}
 							>
 								<span className={css.itemMain}>
+									{(generation.status === 'queued' ||
+										generation.status === 'running') && (
+										<Loader
+											size={14}
+											aria-hidden='true'
+											type={generation.status === 'queued' ? 'dots' : 'oval'}
+										/>
+									)}
 									<Badge
 										variant='light'
 										color={README_STATUS_COLOR[generation.status]}

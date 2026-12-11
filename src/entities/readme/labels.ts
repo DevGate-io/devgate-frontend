@@ -13,6 +13,7 @@ export const README_STATUS_LABEL: Record<ReadmeGenerationStatus, string> = {
 	succeeded: 'Готово',
 	failed: 'Ошибка',
 	skipped: 'Пропущено',
+	cancelled: 'Отменена',
 };
 
 export const README_STATUS_COLOR: Record<ReadmeGenerationStatus, string> = {
@@ -21,6 +22,7 @@ export const README_STATUS_COLOR: Record<ReadmeGenerationStatus, string> = {
 	succeeded: 'mint',
 	failed: 'danger',
 	skipped: 'yellow',
+	cancelled: 'gray',
 };
 
 export const README_COMMIT_STATUS_LABEL: Record<ReadmeCommitStatus, string> = {

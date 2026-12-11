@@ -13,6 +13,10 @@ export {
 
 export const README_DOCS_LABELS = {
 	title: 'README',
+	cancelGeneration: 'Отменить генерацию',
+	cancelFailed: 'Не удалось отменить генерацию',
+	waiting: 'Ожидает запуска',
+	writing: 'Генерируется README',
 	description:
 		'Документация генерируется из метаданных каталога и истории репозитория, а затем проходит ревью перед коммитом.',
 	generate: 'Сгенерировать',

@@ -7,7 +7,8 @@ export type ReadmeGenerationStatus =
 	| 'running'
 	| 'succeeded'
 	| 'failed'
-	| 'skipped';
+	| 'skipped'
+	| 'cancelled';
 
 export type ReadmeCommitStatus =
 	| 'none'
@@ -71,6 +72,7 @@ export type ReadmeGenerationSummaryType = {
 };
 
 export type ReadmeGenerationType = ReadmeGenerationSummaryType & {
+	createdBy: string;
 	serviceId: string;
 	branch: string;
 	provider: Record<string, unknown> | null;

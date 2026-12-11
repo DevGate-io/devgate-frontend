@@ -28,8 +28,8 @@ export const useReadmeDocs = (serviceId: string) => {
 		{
 			refetchInterval: (data) =>
 				data?.some((generation) => ACTIVE_STATUSES.has(generation.status))
-					? 4000
-					: false,
+					? 2500
+					: 15000,
 		},
 	);
 	const hasActiveGeneration =

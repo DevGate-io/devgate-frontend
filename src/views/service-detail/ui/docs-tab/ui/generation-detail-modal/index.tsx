@@ -29,11 +29,13 @@ import {
 	useReadmeGeneration,
 	useReadmeGenerationActions,
 } from '@/views/service-detail/ui/docs-tab/hooks/use-readme-generation';
+import { GenerationProgress } from '@/views/service-detail/ui/docs-tab/ui/generation-progress';
 import css from './index.module.css';
 
 type GenerationDetailModalProps = {
 	serviceId: string;
 	generationId: string | null;
+	userId?: string;
 	isAdmin: boolean;
 	isReviewer: boolean;
 	onClose: () => void;
@@ -73,6 +75,7 @@ export const GenerationDetailModal: FC<GenerationDetailModalProps> = ({
 	generationId,
 	isAdmin,
 	isReviewer,
+	userId,
 	onClose,
 }) => {
 	const query = useReadmeGeneration(generationId);
@@ -200,7 +203,24 @@ export const GenerationDetailModal: FC<GenerationDetailModalProps> = ({
 						</p>
 					)}
 
-					{editing ? (
+					{generation.status === 'queued' || generation.status === 'running' ? (
+						<Group justify='space-between'>
+							<GenerationProgress
+								status={generation.status}
+								since={generation.startedAt ?? generation.createdAt}
+							/>
+							{(isAdmin || (userId && userId === generation.createdBy)) && (
+								<Button
+									variant='light'
+									color='red'
+									loading={actions.isCancelling}
+									onClick={() => actions.cancel(generation.id)}
+								>
+									{README_DOCS_LABELS.cancelGeneration}
+								</Button>
+							)}
+						</Group>
+					) : editing ? (
 						<div className={css.editor}>
 							<Textarea
 								value={draft}
