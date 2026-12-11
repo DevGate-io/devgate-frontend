@@ -93,6 +93,18 @@ export type ReadmeGenerationType = ReadmeGenerationSummaryType & {
 	finishedAt: string | null;
 };
 
+export type ReadmeGenerationEventLevel = 'info' | 'warning' | 'error';
+
+export type ReadmeGenerationEventType = {
+	id: string;
+	createdAt: string;
+	level: ReadmeGenerationEventLevel;
+	code: string;
+	stage: string | null;
+	message: string | null;
+	details: Record<string, unknown> | null;
+};
+
 export type ReadmeSettingsType = {
 	serviceId: string;
 	configured: boolean;
