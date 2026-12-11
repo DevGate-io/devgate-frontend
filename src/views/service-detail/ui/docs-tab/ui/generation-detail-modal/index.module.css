@@ -37,19 +37,6 @@
 	);
 }
 
-.diff {
-	max-block-size: 420px;
-	padding-block: 12px;
-	padding-inline: 14px;
-	margin: 0;
-	overflow: auto;
-	font-size: 12px;
-	line-height: 1.5;
-	white-space: pre-wrap;
-	background-color: var(--devgate-surface-sunken);
-	border-radius: var(--mantine-radius-lg);
-}
-
 .content {
 	max-block-size: 420px;
 	overflow: auto;

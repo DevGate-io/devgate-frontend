@@ -13,6 +13,7 @@ import type { FC } from 'react';
 import { useEffect, useRef, useState } from 'react';
 import type { ReadmeGenerationType } from '@/entities/readme';
 import { formatDate } from '@/shared/lib/format-date';
+import { DiffView } from '@/shared/ui/diff-view';
 import { ErrorState } from '@/shared/ui/error-state';
 import { MarkdownContent } from '@/shared/ui/markdown-content';
 import {
@@ -55,7 +56,7 @@ const GenerationContent: FC<{ generation: ReadmeGenerationType }> = ({
 			</Tabs.List>
 			<Tabs.Panel value='diff' pt='sm'>
 				{generation.diff ? (
-					<pre className={css.diff}>{generation.diff}</pre>
+					<DiffView diff={generation.diff} />
 				) : (
 					<p className={css.empty}>{README_DOCS_LABELS.noDiff}</p>
 				)}
