@@ -69,6 +69,13 @@ export const SettingsModal: FC<SettingsModalProps> = ({
 			: provider.name,
 	}));
 
+	const selectedProvider = providers.find(
+		({ id }) => id === form.values.providerId,
+	);
+	const modelOptions =
+		selectedProvider?.models ??
+		(selectedProvider ? [selectedProvider.model] : []);
+
 	return (
 		<Modal
 			opened={opened}
@@ -111,6 +118,19 @@ export const SettingsModal: FC<SettingsModalProps> = ({
 						data={providerOptions}
 						clearable
 						{...form.getInputProps('providerId')}
+						onChange={(providerId) =>
+							form.setValues({ providerId, model: null })
+						}
+					/>
+					<Select
+						label={README_DOCS_LABELS.modelOption}
+						placeholder={
+							selectedProvider?.model ?? README_DOCS_LABELS.defaultOption
+						}
+						data={modelOptions}
+						disabled={!selectedProvider}
+						clearable
+						{...form.getInputProps('model')}
 					/>
 					<Select
 						label={README_DOCS_LABELS.triggerMode}

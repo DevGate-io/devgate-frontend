@@ -26,6 +26,7 @@ export const README_DOCS_LABELS = {
 	openGeneration: 'Подробнее',
 	historyTitle: 'История генераций',
 	historyEmpty: 'Генераций пока не было.',
+	historyPaginationLabel: 'Пагинация истории генераций',
 	noReadmeTitle: 'README ещё не сгенерирован',
 	noReadmeDescription:
 		'Настройте репозиторий и запустите первую генерацию. README появится здесь после одобрения и коммита.',
@@ -103,6 +104,7 @@ export const README_DOCS_LABELS = {
 	forceHint:
 		'Разрешить генерацию, даже если автогенерация выключена в настройках.',
 	templateOption: 'Шаблон',
+	modelOption: 'Модель',
 	providerOption: 'LLM-провайдер',
 	defaultOption: 'По умолчанию',
 	enabled: 'Автогенерация включена',

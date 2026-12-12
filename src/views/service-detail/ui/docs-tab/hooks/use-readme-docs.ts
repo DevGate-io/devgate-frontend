@@ -24,7 +24,13 @@ export const useReadmeDocs = (serviceId: string) => {
 
 	const generationsQuery = useQuery(
 		[README_QUERY_KEYS.GENERATIONS, serviceId],
-		() => getReadmeGenerations(serviceId),
+		async () => {
+			const page = await getReadmeGenerations(serviceId, {
+				limit: 20,
+				offset: 0,
+			});
+			return page.items;
+		},
 		{
 			refetchInterval: (data) =>
 				data?.some((generation) => ACTIVE_STATUSES.has(generation.status))

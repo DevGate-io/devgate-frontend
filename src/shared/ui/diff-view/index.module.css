@@ -33,6 +33,10 @@
 	border-radius: var(--mantine-radius-lg);
 }
 
+.diff code {
+	font-size: inherit;
+}
+
 .line {
 	display: flex;
 	gap: 8px;
@@ -59,14 +63,14 @@
 .lineAdd {
 	background-color: light-dark(
 		var(--mantine-color-mint-0),
-		var(--mantine-color-mint-9)
+		color-mix(in srgb, var(--mantine-color-mint-9), transparent 30%)
 	);
 }
 
 .lineDel {
 	background-color: light-dark(
 		var(--mantine-color-red-0),
-		var(--mantine-color-red-9)
+		color-mix(in srgb, var(--mantine-color-red-6), transparent 50%)
 	);
 }
 

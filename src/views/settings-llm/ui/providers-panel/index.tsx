@@ -35,7 +35,10 @@ export const ProvidersPanel: FC<ProvidersPanelProps> = ({ providers }) => {
 			kind: values.kind,
 			baseUrl: values.baseUrl,
 			model: values.model,
+			models: values.models,
 			apiKey: values.apiKey,
+			apiKeyHeader: values.apiKeyHeader,
+			chatPath: values.chatPath,
 			isDefault: values.isDefault,
 		};
 		try {
@@ -58,8 +61,11 @@ export const ProvidersPanel: FC<ProvidersPanelProps> = ({ providers }) => {
 					kind: values.kind,
 					baseUrl: values.baseUrl,
 					model: values.model,
+					models: values.models,
 					...(values.apiKey ? { apiKey: values.apiKey } : {}),
 					clearApiKey: values.clearApiKey,
+					apiKeyHeader: values.apiKeyHeader,
+					chatPath: values.chatPath,
 					isDefault: values.isDefault,
 					isActive: values.isActive,
 				},

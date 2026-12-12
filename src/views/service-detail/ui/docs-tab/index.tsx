@@ -99,7 +99,8 @@ export const DocsTab: FC<DocsTabProps> = ({ serviceId, docsUrl }) => {
 				docsUrl={docsUrl}
 			/>
 			<GenerationHistory
-				generations={docs.generations}
+				key={serviceId}
+				serviceId={serviceId}
 				onOpen={setGenerationId}
 			/>
 
@@ -116,6 +117,8 @@ export const DocsTab: FC<DocsTabProps> = ({ serviceId, docsUrl }) => {
 			)}
 			{generateOpen && (
 				<GenerateModal
+					serviceProvider={settings.provider}
+					serviceModel={settings.model ?? null}
 					opened={generateOpen}
 					serviceId={serviceId}
 					templates={docs.templates}

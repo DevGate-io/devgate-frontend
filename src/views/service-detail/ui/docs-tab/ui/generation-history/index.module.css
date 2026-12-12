@@ -82,3 +82,8 @@
 		var(--mantine-color-lavender-3)
 	);
 }
+
+.pagination {
+	display: flex;
+	justify-content: flex-end;
+}

@@ -9,6 +9,8 @@ export const SETTINGS_LLM_LABELS = {
 		add: 'Добавить провайдера',
 		createSuccessTitle: 'Провайдер добавлен',
 		createSuccessMessage: 'Подключение сохранено.',
+		updateSuccessTitle: 'Провайдер обновлён',
+		updateSuccessMessage: 'Изменения сохранены.',
 		emptyTitle: 'Провайдеров пока нет',
 		emptyDescription:
 			'Добавьте провайдера или используйте конфигурацию из переменных окружения.',
@@ -27,12 +29,30 @@ export const SETTINGS_LLM_LABELS = {
 		nameRequired: 'Введите название',
 		kind: 'Тип',
 		baseUrl: 'Base URL',
+		chatPath: 'Путь генерации',
+		chatPathPlaceholder: 'Стандартный путь для выбранного типа',
+		chatPathHint:
+			'Путь добавляется к Base URL. Например, /v1/messages для Anthropic.',
+		chatPathInvalid:
+			'Введите путь, начинающийся с /, без домена, параметров и фрагмента.',
 		baseUrlRequired: 'Введите Base URL',
-		model: 'Модель',
+		model: 'Модель по умолчанию',
+		models: 'Модели',
+		modelsHint:
+			'Выберите модель из каталога или введите её ID и нажмите Enter.',
+		loadModels: 'Загрузить модели',
+		noModels: 'Провайдер вернул пустой каталог.',
+		loadModelsError: 'Не удалось загрузить каталог моделей.',
 		modelRequired: 'Введите модель',
 		apiKey: 'API-ключ',
+		customKeyHeader: 'Передавать ключ в своём заголовке',
+		keyHeaderName: 'Имя заголовка',
+		keyHeaderPlaceholder: 'x-api-key',
+		keyHeaderHint:
+			'Ключ передаётся как значение заголовка без префикса Bearer.',
+		keyHeaderInvalid: 'Укажите имя HTTP-заголовка без пробелов и двоеточий.',
 		apiKeyHint:
-			'Оставьте пустым, чтобы не менять сохранённый ключ. Для Ollama ключ не нужен.',
+			'Оставьте пустым, чтобы не менять сохранённый ключ. Для Ollama за прокси можно задать свой заголовок.',
 		clearApiKey: 'Удалить сохранённый ключ',
 		default: 'Использовать по умолчанию',
 		active: 'Активен',

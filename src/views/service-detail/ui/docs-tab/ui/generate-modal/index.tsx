@@ -2,7 +2,11 @@
 
 import { Alert, Button, Group, Modal, Select, Switch } from '@mantine/core';
 import type { FC } from 'react';
-import type { ReadmeProviderType, ReadmeTemplateType } from '@/entities/readme';
+import type {
+	ReadmeProviderSummaryType,
+	ReadmeProviderType,
+	ReadmeTemplateType,
+} from '@/entities/readme';
 import { README_DOCS_LABELS } from '@/views/service-detail/ui/docs-tab/constants';
 import { useReadmeGenerate } from '@/views/service-detail/ui/docs-tab/hooks/use-readme-generate';
 import css from './index.module.css';
@@ -10,6 +14,8 @@ import css from './index.module.css';
 type GenerateModalProps = {
 	opened: boolean;
 	serviceId: string;
+	serviceProvider: ReadmeProviderSummaryType | null;
+	serviceModel: string | null;
 	templates: ReadmeTemplateType[];
 	providers: ReadmeProviderType[];
 	isAdmin: boolean;
@@ -19,6 +25,8 @@ type GenerateModalProps = {
 export const GenerateModal: FC<GenerateModalProps> = ({
 	opened,
 	serviceId,
+	serviceProvider,
+	serviceModel,
 	templates,
 	providers,
 	isAdmin,
@@ -42,6 +50,15 @@ export const GenerateModal: FC<GenerateModalProps> = ({
 			: provider.name,
 	}));
 
+	const selectedProvider = form.values.providerId
+		? providers.find(({ id }) => id === form.values.providerId)
+		: (serviceProvider ?? providers.find(({ isDefault }) => isDefault));
+	const modelOptions =
+		selectedProvider?.models ??
+		(selectedProvider ? [selectedProvider.model] : []);
+	const inheritedModel =
+		selectedProvider?.id === serviceProvider?.id ? serviceModel : null;
+
 	return (
 		<Modal
 			opened={opened}
@@ -63,6 +80,18 @@ export const GenerateModal: FC<GenerateModalProps> = ({
 						data={providerOptions}
 						clearable
 						{...form.getInputProps('providerId')}
+						onChange={(providerId) =>
+							form.setValues({ providerId, model: null })
+						}
+					/>
+				)}
+				{isAdmin && selectedProvider && (
+					<Select
+						label={README_DOCS_LABELS.modelOption}
+						placeholder={inheritedModel ?? selectedProvider.model}
+						data={modelOptions}
+						clearable
+						{...form.getInputProps('model')}
 					/>
 				)}
 				<Alert color='yellow' variant='light'>

@@ -11,6 +11,7 @@ import { README_DOCS_LABELS } from '@/views/service-detail/ui/docs-tab/constants
 export type ReadmeGenerateFormValuesType = {
 	templateId: string | null;
 	providerId: string | null;
+	model: string | null;
 	force: boolean;
 };
 
@@ -25,10 +26,11 @@ export const useReadmeGenerate = ({
 }: UseReadmeGenerateParams) => {
 	const queryClient = useQueryClient();
 	const form = useForm<ReadmeGenerateFormValuesType>({
-		mode: 'uncontrolled',
+		mode: 'controlled',
 		initialValues: {
 			templateId: null,
 			providerId: null,
+			model: null,
 			force: false,
 		},
 	});
@@ -38,6 +40,7 @@ export const useReadmeGenerate = ({
 			generateReadme(serviceId, {
 				templateId: values.templateId,
 				providerId: values.providerId,
+				model: values.model,
 				force: values.force,
 			}),
 		{

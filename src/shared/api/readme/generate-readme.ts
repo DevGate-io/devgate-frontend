@@ -10,6 +10,7 @@ export type ReadmeGenerationAcceptedType = {
 export type GenerateReadmeType = {
 	templateId?: string | null;
 	providerId?: string | null;
+	model?: string | null;
 	force?: boolean;
 };
 

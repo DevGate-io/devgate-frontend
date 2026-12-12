@@ -7,7 +7,10 @@ export type ReadmeProviderUpdateType = {
 	kind?: ReadmeProviderKind;
 	baseUrl?: string;
 	model?: string;
+	models?: string[];
 	apiKey?: string;
+	apiKeyHeader?: string | null;
+	chatPath?: string | null;
 	clearApiKey?: boolean;
 	isDefault?: boolean;
 	isActive?: boolean;

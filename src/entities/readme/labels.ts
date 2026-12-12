@@ -69,6 +69,7 @@ export const README_COMMIT_MODE_LABEL: Record<ReadmeCommitMode, string> = {
 export const README_PROVIDER_KIND_LABEL: Record<ReadmeProviderKind, string> = {
 	ollama: 'Ollama',
 	openai: 'OpenAI-compatible',
+	anthropic: 'Anthropic',
 };
 
 export const README_SKIP_REASON_LABEL: Record<string, string> = {
@@ -91,6 +92,7 @@ export const README_SKIP_REASON_LABEL: Record<string, string> = {
 	branch_changed: 'Ветка изменилась',
 	settings_not_found: 'Настройки не найдены',
 	provider_not_configured: 'LLM-провайдер не настроен',
+	model_not_configured: 'Модель отсутствует в списке провайдера',
 	provider_not_found: 'LLM-провайдер не найден',
 	provider_key_invalid: 'Неверный ключ LLM-провайдера',
 	template_not_found: 'Шаблон не найден',

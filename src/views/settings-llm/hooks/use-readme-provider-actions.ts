@@ -49,7 +49,17 @@ export const useReadmeProviderActions = () => {
 			id: string;
 			dto: Parameters<typeof updateReadmeProvider>[1];
 		}) => updateReadmeProvider(id, dto),
-		{ onSuccess: invalidate, onError },
+		{
+			onSuccess: async () => {
+				notifications.show({
+					color: 'green',
+					title: SETTINGS_LLM_LABELS.providers.updateSuccessTitle,
+					message: SETTINGS_LLM_LABELS.providers.updateSuccessMessage,
+				});
+				await invalidate();
+			},
+			onError,
+		},
 	);
 	const deleteMutation = useMutation(deleteReadmeProvider, {
 		onSuccess: invalidate,

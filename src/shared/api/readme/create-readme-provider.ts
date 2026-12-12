@@ -7,7 +7,10 @@ export type ReadmeProviderCreateType = {
 	kind: ReadmeProviderKind;
 	baseUrl: string;
 	model: string;
+	models?: string[];
 	apiKey: string | null;
+	apiKeyHeader?: string | null;
+	chatPath?: string | null;
 	isDefault: boolean;
 };
 

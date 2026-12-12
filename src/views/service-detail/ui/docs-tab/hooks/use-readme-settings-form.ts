@@ -24,6 +24,7 @@ export type ReadmeSettingsFormValuesType = {
 	cooldownSeconds: number;
 	templateId: string | null;
 	providerId: string | null;
+	model: string | null;
 };
 
 type UseReadmeSettingsFormParams = {
@@ -56,6 +57,7 @@ export const useReadmeSettingsForm = ({
 			cooldownSeconds: settings.cooldownSeconds,
 			templateId: settings.template?.id ?? null,
 			providerId: settings.provider?.id ?? null,
+			model: settings.model ?? null,
 		},
 		validate: {
 			integrationId: (value, values) =>

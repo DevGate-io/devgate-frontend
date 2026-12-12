@@ -21,6 +21,7 @@ export type ReadmeSettingsUpsertType = {
 	cooldownSeconds: number;
 	templateId: string | null;
 	providerId: string | null;
+	model?: string | null;
 };
 
 export const updateReadmeSettings = async (

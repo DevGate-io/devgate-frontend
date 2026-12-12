@@ -24,7 +24,7 @@ export type ReadmeReviewStatus =
 	| 'rejected'
 	| 'superseded';
 
-export type ReadmeProviderKind = 'ollama' | 'openai';
+export type ReadmeProviderKind = 'ollama' | 'openai' | 'anthropic';
 
 export type ReadmeTemplateSummaryType = {
 	id: string;
@@ -47,6 +47,7 @@ export type ReadmeProviderSummaryType = {
 	name: string;
 	kind: ReadmeProviderKind;
 	model: string;
+	models: string[];
 	isDefault: boolean;
 	hasApiKey: boolean;
 };
@@ -54,6 +55,8 @@ export type ReadmeProviderSummaryType = {
 export type ReadmeProviderType = ReadmeProviderSummaryType & {
 	baseUrl: string;
 	apiKeyMasked: string | null;
+	apiKeyHeader: string | null;
+	chatPath: string | null;
 	isActive: boolean;
 	createdAt: string;
 	updatedAt: string;
@@ -122,6 +125,7 @@ export type ReadmeSettingsType = {
 	cooldownSeconds: number;
 	template: ReadmeTemplateSummaryType | null;
 	provider: ReadmeProviderSummaryType | null;
+	model: string | null;
 	lastGeneration: ReadmeGenerationSummaryType | null;
 	lastGeneratedAt: string | null;
 };
