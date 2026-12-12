@@ -1,29 +1,18 @@
 'use client';
 
-import {
-	Button,
-	Group,
-	Modal,
-	NumberInput,
-	Select,
-	SimpleGrid,
-	Switch,
-	TextInput,
-} from '@mantine/core';
+import { Button, Group, Modal } from '@mantine/core';
 import type { FC } from 'react';
-import { IntegrationKind, type IntegrationType } from '@/entities/integration';
+import type { IntegrationType } from '@/entities/integration';
 import type {
 	ReadmeProviderType,
 	ReadmeSettingsType,
 	ReadmeTemplateType,
 } from '@/entities/readme';
-import {
-	README_COMMIT_MODE_LABEL,
-	README_DOCS_LABELS,
-	README_TRIGGER_MODE_LABEL,
-} from '@/views/service-detail/ui/docs-tab/constants';
-import { useReadmeSettingsForm } from '@/views/service-detail/ui/docs-tab/hooks/use-readme-settings-form';
+import { README_DOCS_LABELS } from '@/views/service-detail/ui/docs-tab/constants';
+import { useSettingsModal } from '@/views/service-detail/ui/docs-tab/hooks/use-settings-modal';
 import css from './index.module.css';
+import { SettingsModalFields } from './ui/settings-modal-fields';
+import { SettingsModalSwitches } from './ui/settings-modal-switches';
 
 type SettingsModalProps = {
 	opened: boolean;
@@ -44,37 +33,26 @@ export const SettingsModal: FC<SettingsModalProps> = ({
 	integrations,
 	onClose,
 }) => {
-	const { form, isLoading, handleSubmit } = useReadmeSettingsForm({
+	const {
+		form,
+		isLoading,
+		handleSubmit,
+		integrationOptions,
+		templateOptions,
+		providerOptions,
+		selectedProvider,
+		modelOptions,
+		triggerModeOptions,
+		commitModeOptions,
+		handleProviderChange,
+	} = useSettingsModal({
 		serviceId,
 		settings,
-		onSuccess: onClose,
+		templates,
+		providers,
+		integrations,
+		onClose,
 	});
-
-	const integrationOptions = integrations
-		.filter((integration) => integration.kind === IntegrationKind.SCM)
-		.map((integration) => ({
-			value: integration.id,
-			label: integration.name,
-		}));
-	const templateOptions = templates.map((template) => ({
-		value: template.id,
-		label: template.isDefault
-			? `${template.name} · по умолчанию`
-			: template.name,
-	}));
-	const providerOptions = providers.map((provider) => ({
-		value: provider.id,
-		label: provider.isDefault
-			? `${provider.name} · по умолчанию`
-			: provider.name,
-	}));
-
-	const selectedProvider = providers.find(
-		({ id }) => id === form.values.providerId,
-	);
-	const modelOptions =
-		selectedProvider?.models ??
-		(selectedProvider ? [selectedProvider.model] : []);
 
 	return (
 		<Modal
@@ -84,112 +62,20 @@ export const SettingsModal: FC<SettingsModalProps> = ({
 			size='lg'
 		>
 			<form className={css.form} onSubmit={handleSubmit}>
-				<SimpleGrid cols={{ base: 1, sm: 2 }} spacing='md'>
-					<Select
-						label={README_DOCS_LABELS.integration}
-						placeholder={README_DOCS_LABELS.selectPlaceholder}
-						data={integrationOptions}
-						clearable
-						{...form.getInputProps('integrationId')}
-					/>
-					<TextInput
-						label={README_DOCS_LABELS.repo}
-						placeholder={README_DOCS_LABELS.repositoryPlaceholder}
-						{...form.getInputProps('repoFullName')}
-					/>
-					<TextInput
-						label={README_DOCS_LABELS.branch}
-						{...form.getInputProps('branch')}
-					/>
-					<TextInput
-						label={README_DOCS_LABELS.outputPath}
-						{...form.getInputProps('outputPath')}
-					/>
-					<Select
-						label={README_DOCS_LABELS.templateOption}
-						placeholder={README_DOCS_LABELS.defaultOption}
-						data={templateOptions}
-						clearable
-						{...form.getInputProps('templateId')}
-					/>
-					<Select
-						label={README_DOCS_LABELS.providerOption}
-						placeholder={README_DOCS_LABELS.defaultOption}
-						data={providerOptions}
-						clearable
-						{...form.getInputProps('providerId')}
-						onChange={(providerId) =>
-							form.setValues({ providerId, model: null })
-						}
-					/>
-					<Select
-						label={README_DOCS_LABELS.modelOption}
-						placeholder={
-							selectedProvider?.model ?? README_DOCS_LABELS.defaultOption
-						}
-						data={modelOptions}
-						disabled={!selectedProvider}
-						clearable
-						{...form.getInputProps('model')}
-					/>
-					<Select
-						label={README_DOCS_LABELS.triggerMode}
-						data={Object.entries(README_TRIGGER_MODE_LABEL).map(
-							([value, label]) => ({ value, label }),
-						)}
-						allowDeselect={false}
-						{...form.getInputProps('triggerMode')}
-					/>
-					<NumberInput
-						label={README_DOCS_LABELS.cooldown}
-						min={0}
-						max={86400}
-						{...form.getInputProps('cooldownSeconds')}
-					/>
-					<Select
-						label={README_DOCS_LABELS.commitMode}
-						data={Object.entries(README_COMMIT_MODE_LABEL).map(
-							([value, label]) => ({
-								value,
-								label,
-								disabled: value === 'pull_request',
-							}),
-						)}
-						allowDeselect={false}
-						{...form.getInputProps('commitMode')}
-					/>
-					<TextInput
-						label={README_DOCS_LABELS.commitMarker}
-						{...form.getInputProps('commitMarker')}
-					/>
-				</SimpleGrid>
+				<SettingsModalFields
+					form={form}
+					integrationOptions={integrationOptions}
+					templateOptions={templateOptions}
+					providerOptions={providerOptions}
+					modelOptions={modelOptions}
+					selectedProviderModel={selectedProvider?.model ?? null}
+					modelDisabled={!selectedProvider}
+					triggerModeOptions={triggerModeOptions}
+					commitModeOptions={commitModeOptions}
+					onProviderChange={handleProviderChange}
+				/>
 
-				<Group gap='lg' align='flex-start'>
-					<Switch
-						label={README_DOCS_LABELS.enabled}
-						{...form.getInputProps('enabled', { type: 'checkbox' })}
-					/>
-					<Switch
-						label={README_DOCS_LABELS.reviewRequired}
-						description={README_DOCS_LABELS.reviewRequiredHint}
-						{...form.getInputProps('reviewRequired', {
-							type: 'checkbox',
-						})}
-					/>
-					{!form.values.reviewRequired && (
-						<Switch
-							label={README_DOCS_LABELS.autoCommitNoReview}
-							description={README_DOCS_LABELS.autoCommitHint}
-							{...form.getInputProps('autoCommit', {
-								type: 'checkbox',
-							})}
-						/>
-					)}
-					<Switch
-						label={README_DOCS_LABELS.skipCi}
-						{...form.getInputProps('skipCi', { type: 'checkbox' })}
-					/>
-				</Group>
+				<SettingsModalSwitches form={form} />
 
 				<Group justify='flex-end'>
 					<Button variant='default' onClick={onClose} type='button'>

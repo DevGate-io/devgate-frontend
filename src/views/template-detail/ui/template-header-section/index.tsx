@@ -74,12 +74,7 @@ export const TemplateHeaderSection: FC<TemplateHeaderSectionProps> = ({
 				title={TEMPLATE_DETAIL_LABELS.deleteConfirmTitle}
 				size='sm'
 			>
-				<p>
-					{TEMPLATE_DETAIL_LABELS.deleteConfirmMessage.replace(
-						'{name}',
-						template.name,
-					)}
-				</p>
+				<p>{state.deleteConfirmMessage}</p>
 				<div className={css.modalActions}>
 					<Button
 						variant='subtle'

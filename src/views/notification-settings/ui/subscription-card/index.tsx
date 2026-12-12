@@ -2,8 +2,6 @@
 
 import { Button, Modal, Switch, Text } from '@mantine/core';
 import type { FC } from 'react';
-import type { AuditAction } from '@/entities/audit-event';
-import { AUDIT_ACTION_LABEL } from '@/entities/audit-event/labels';
 import type { NotificationSubscriptionType } from '@/entities/notification';
 import {
 	CHANNEL_LABEL,
@@ -21,20 +19,13 @@ export const SubscriptionCard: FC<SubscriptionCardProps> = ({
 }) => {
 	const { state, handlers } = useSubscriptionCard(subscription);
 
-	const actionTypesLabel =
-		subscription.actionTypes.length > 0
-			? subscription.actionTypes
-					.map((action) => AUDIT_ACTION_LABEL[action as AuditAction] ?? action)
-					.join(', ')
-			: NOTIFICATION_SETTINGS_LABELS.allEventsLabel;
-
 	return (
 		<article className={css.root}>
 			<header className={css.head}>
 				<div className={css.heading}>
 					<h3 className={css.channel}>{CHANNEL_LABEL[subscription.channel]}</h3>
 					<Text size='sm' c='dimmed' className={css.actionTypes}>
-						{actionTypesLabel}
+						{state.actionTypesLabel}
 					</Text>
 				</div>
 

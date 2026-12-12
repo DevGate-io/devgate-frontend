@@ -1,49 +1,49 @@
 'use client';
 
-import { usePathname, useRouter, useSearchParams } from 'next/navigation';
-import { SEARCH_PARAM_KEYS } from '@/views/catalog/ui/catalog-toolbar/constants';
+import { useDebouncedCallback } from '@mantine/hooks';
+import type { ChangeEvent } from 'react';
+import { useState } from 'react';
+import { useUpdateSearchParams } from '@/shared/hooks/use-update-search-params';
+import { parseCsvParam } from '@/shared/lib/parse-csv-param';
+import {
+	SEARCH_DEBOUNCE_MS,
+	SEARCH_PARAM_KEYS,
+} from '@/views/catalog/ui/catalog-toolbar/constants';
 
 type CatalogFiltersType = {
-	search: string;
+	searchDraft: string;
+	handleSearchChange: (event: ChangeEvent<HTMLInputElement>) => void;
 	health: string;
 	tags: string[];
-	setSearch: (value: string) => void;
 	setHealth: (value: string | null) => void;
 	setTags: (values: string[]) => void;
 };
 
-const parseTags = (raw: string | null): string[] =>
-	raw ? raw.split(',').filter(Boolean) : [];
-
 export const useCatalogFilters = (): CatalogFiltersType => {
-	const router = useRouter();
-	const pathname = usePathname();
-	const searchParams = useSearchParams();
-
+	const { searchParams, replace } = useUpdateSearchParams();
 	const search = searchParams.get(SEARCH_PARAM_KEYS.search) ?? '';
 	const health = searchParams.get(SEARCH_PARAM_KEYS.health) ?? '';
-	const tags = parseTags(searchParams.get(SEARCH_PARAM_KEYS.tags));
+	const tags = parseCsvParam(searchParams.get(SEARCH_PARAM_KEYS.tags));
+	const [searchDraft, setSearchDraft] = useState(search);
 
-	const updateParam = (key: string, value: string | null) => {
-		const next = new URLSearchParams(searchParams);
+	const commitSearch = useDebouncedCallback((value: string) => {
+		replace({ [SEARCH_PARAM_KEYS.search]: value }, { resetPage: true });
+	}, SEARCH_DEBOUNCE_MS);
 
-		if (value && value.length > 0) {
-			next.set(key, value);
-		} else {
-			next.delete(key);
-		}
-
-		const query = next.toString();
-		router.replace(query ? `${pathname}?${query}` : pathname);
+	const handleSearchChange = (event: ChangeEvent<HTMLInputElement>) => {
+		const value = event.currentTarget.value;
+		setSearchDraft(value);
+		commitSearch(value);
 	};
 
 	return {
-		search,
+		searchDraft,
+		handleSearchChange,
 		health,
 		tags,
-		setSearch: (value) => updateParam(SEARCH_PARAM_KEYS.search, value),
-		setHealth: (value) => updateParam(SEARCH_PARAM_KEYS.health, value),
+		setHealth: (value) =>
+			replace({ [SEARCH_PARAM_KEYS.health]: value }, { resetPage: true }),
 		setTags: (values) =>
-			updateParam(SEARCH_PARAM_KEYS.tags, values.join(',') || null),
+			replace({ [SEARCH_PARAM_KEYS.tags]: values }, { resetPage: true }),
 	};
 };

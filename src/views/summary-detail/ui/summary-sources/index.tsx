@@ -1,21 +1,11 @@
 import type { FC } from 'react';
 import type { SummarySourcesType } from '@/entities/summary';
 import { SUMMARY_DETAIL_LABELS } from '@/views/summary-detail/constants';
+import { getSummarySourcesView } from '@/views/summary-detail/lib/get-summary-sources-view';
 import css from './index.module.css';
 
 type SummarySourcesProps = {
 	sources: SummarySourcesType | null;
-};
-
-const getGenerationLabel = (sources: SummarySourcesType): string => {
-	const llm = sources.llm;
-	if (llm === undefined || !llm.used) {
-		return SUMMARY_DETAIL_LABELS.generationFallback;
-	}
-	if (llm.cached) {
-		return SUMMARY_DETAIL_LABELS.generationCache;
-	}
-	return SUMMARY_DETAIL_LABELS.generationLlm;
 };
 
 export const SummarySources: FC<SummarySourcesProps> = ({ sources }) => {
@@ -23,18 +13,7 @@ export const SummarySources: FC<SummarySourcesProps> = ({ sources }) => {
 		return null;
 	}
 
-	const llm = sources.llm;
-	const notes = sources.notes ?? [];
-	const unmatched = sources.integrationsUnmatched ?? [];
-	const errors: string[] = [];
-
-	if (sources.error) {
-		errors.push(sources.error);
-	}
-
-	if (llm?.error) {
-		errors.push(llm.error);
-	}
+	const view = getSummarySourcesView(sources);
 
 	return (
 		<section
@@ -46,36 +25,23 @@ export const SummarySources: FC<SummarySourcesProps> = ({ sources }) => {
 			<dl className={css.list}>
 				<div className={css.item}>
 					<dt className={css.label}>{SUMMARY_DETAIL_LABELS.generation}</dt>
-					<dd className={css.value}>
-						{getGenerationLabel(sources)}
-						{llm?.model ? ` · ${llm.model}` : ''}
-					</dd>
+					<dd className={css.value}>{view.generationLabel}</dd>
 				</div>
 
 				<div className={css.item}>
 					<dt className={css.label}>{SUMMARY_DETAIL_LABELS.notes}</dt>
-					<dd className={css.value}>
-						{notes.length > 0
-							? notes.join('; ')
-							: SUMMARY_DETAIL_LABELS.noNotes}
-					</dd>
+					<dd className={css.value}>{view.notesLabel}</dd>
 				</div>
 
 				<div className={css.item}>
 					<dt className={css.label}>{SUMMARY_DETAIL_LABELS.unmatched}</dt>
-					<dd className={css.value}>
-						{unmatched.length > 0
-							? unmatched
-									.map((entry) => entry.repo ?? entry.service ?? '')
-									.join(', ')
-							: SUMMARY_DETAIL_LABELS.noUnmatched}
-					</dd>
+					<dd className={css.value}>{view.unmatchedLabel}</dd>
 				</div>
 			</dl>
 
-			{errors.length > 0 && (
+			{view.errors.length > 0 && (
 				<ul className={css.errors}>
-					{errors.map((error) => (
+					{view.errors.map((error) => (
 						<li key={error} className={css.error}>
 							{error}
 						</li>

@@ -5,6 +5,8 @@ import { useRouter } from 'next/navigation';
 import type { ChangeEvent } from 'react';
 import { useState } from 'react';
 import { useMutation, useQueryClient } from 'react-query';
+import type { AuditAction } from '@/entities/audit-event';
+import { AUDIT_ACTION_LABEL } from '@/entities/audit-event/labels';
 import type { NotificationSubscriptionType } from '@/entities/notification';
 import { deleteSubscription } from '@/shared/api/notifications/delete-subscription';
 import { NOTIFICATION_QUERY_KEYS } from '@/shared/api/notifications/query-keys';
@@ -61,9 +63,17 @@ export const useSubscriptionCard = (
 		},
 	);
 
+	const actionTypesLabel =
+		subscription.actionTypes.length > 0
+			? subscription.actionTypes
+					.map((action) => AUDIT_ACTION_LABEL[action as AuditAction] ?? action)
+					.join(', ')
+			: NOTIFICATION_SETTINGS_LABELS.allEventsLabel;
+
 	return {
 		state: {
 			isDeleteOpen,
+			actionTypesLabel,
 			isToggling: updateMutation.isLoading,
 			isDeleting: deleteMutation.isLoading,
 		},

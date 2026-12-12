@@ -8,7 +8,7 @@ import type {
 	ReadmeTemplateType,
 } from '@/entities/readme';
 import { README_DOCS_LABELS } from '@/views/service-detail/ui/docs-tab/constants';
-import { useReadmeGenerate } from '@/views/service-detail/ui/docs-tab/hooks/use-readme-generate';
+import { useGenerateModal } from '@/views/service-detail/ui/docs-tab/hooks/use-generate-modal';
 import css from './index.module.css';
 
 type GenerateModalProps = {
@@ -32,32 +32,24 @@ export const GenerateModal: FC<GenerateModalProps> = ({
 	isAdmin,
 	onClose,
 }) => {
-	const { form, isLoading, handleSubmit } = useReadmeGenerate({
+	const {
+		form,
+		isLoading,
+		handleSubmit,
+		templateOptions,
+		providerOptions,
+		selectedProvider,
+		modelOptions,
+		inheritedModel,
+		handleProviderChange,
+	} = useGenerateModal({
 		serviceId,
-		onSuccess: onClose,
+		serviceProvider,
+		serviceModel,
+		templates,
+		providers,
+		onClose,
 	});
-
-	const templateOptions = templates.map((template) => ({
-		value: template.id,
-		label: template.isDefault
-			? `${template.name} · по умолчанию`
-			: template.name,
-	}));
-	const providerOptions = providers.map((provider) => ({
-		value: provider.id,
-		label: provider.isDefault
-			? `${provider.name} · по умолчанию`
-			: provider.name,
-	}));
-
-	const selectedProvider = form.values.providerId
-		? providers.find(({ id }) => id === form.values.providerId)
-		: (serviceProvider ?? providers.find(({ isDefault }) => isDefault));
-	const modelOptions =
-		selectedProvider?.models ??
-		(selectedProvider ? [selectedProvider.model] : []);
-	const inheritedModel =
-		selectedProvider?.id === serviceProvider?.id ? serviceModel : null;
 
 	return (
 		<Modal
@@ -80,9 +72,7 @@ export const GenerateModal: FC<GenerateModalProps> = ({
 						data={providerOptions}
 						clearable
 						{...form.getInputProps('providerId')}
-						onChange={(providerId) =>
-							form.setValues({ providerId, model: null })
-						}
+						onChange={handleProviderChange}
 					/>
 				)}
 				{isAdmin && selectedProvider && (

@@ -7,8 +7,6 @@ import {
 	PasswordInput,
 	Select,
 	Switch,
-	TagsInput,
-	Text,
 	TextInput,
 } from '@mantine/core';
 import type { FC } from 'react';
@@ -20,7 +18,13 @@ import {
 	type ReadmeProviderFormSubmitType,
 	useReadmeProviderForm,
 } from '@/views/settings-llm/hooks/use-readme-provider-form';
+import { ProviderFlags } from '@/views/settings-llm/ui/provider-form-modal/ui/provider-flags';
+import { ProviderModelsFields } from '@/views/settings-llm/ui/provider-form-modal/ui/provider-models-fields';
 import css from './index.module.css';
+
+const PROVIDER_KIND_OPTIONS = Object.entries(README_PROVIDER_KIND_LABEL).map(
+	([value, label]) => ({ value, label }),
+);
 
 type ProviderFormModalProps = {
 	opened: boolean;
@@ -47,36 +51,23 @@ export const ProviderFormModal: FC<ProviderFormModalProps> = ({
 		handleModelsChange,
 	} = useReadmeProviderForm({ provider, onSubmit });
 	const labels = SETTINGS_LLM_LABELS.providerForm;
-	const kindOptions = Object.entries(README_PROVIDER_KIND_LABEL).map(
-		([value, label]) => ({ value, label }),
-	);
 
 	return (
 		<Modal
 			opened={opened}
 			onClose={onClose}
-			title={
-				provider
-					? SETTINGS_LLM_LABELS.providerForm.editTitle
-					: SETTINGS_LLM_LABELS.providerForm.createTitle
-			}
+			title={provider ? labels.editTitle : labels.createTitle}
 			size='lg'
 		>
 			<form className={css.form} onSubmit={handleSubmit}>
-				<TextInput
-					label={SETTINGS_LLM_LABELS.providerForm.name}
-					{...form.getInputProps('name')}
-				/>
+				<TextInput label={labels.name} {...form.getInputProps('name')} />
 				<Select
-					label={SETTINGS_LLM_LABELS.providerForm.kind}
-					data={kindOptions}
+					label={labels.kind}
+					data={PROVIDER_KIND_OPTIONS}
 					allowDeselect={false}
 					{...form.getInputProps('kind')}
 				/>
-				<TextInput
-					label={SETTINGS_LLM_LABELS.providerForm.baseUrl}
-					{...form.getInputProps('baseUrl')}
-				/>
+				<TextInput label={labels.baseUrl} {...form.getInputProps('baseUrl')} />
 				<TextInput
 					label={labels.chatPath}
 					placeholder={labels.chatPathPlaceholder}
@@ -98,63 +89,30 @@ export const ProviderFormModal: FC<ProviderFormModalProps> = ({
 					/>
 				)}
 				<PasswordInput
-					label={SETTINGS_LLM_LABELS.providerForm.apiKey}
-					description={SETTINGS_LLM_LABELS.providerForm.apiKeyHint}
+					label={labels.apiKey}
+					description={labels.apiKeyHint}
 					{...form.getInputProps('apiKey')}
 				/>
-				<Button
-					type='button'
-					variant='light'
-					disabled={!form.values.baseUrl.trim()}
-					loading={isDiscovering}
-					onClick={loadModels}
-				>
-					{labels.loadModels}
-				</Button>
-				{Boolean(discoveryError) && (
-					<Text component='p' c='red' role='alert'>
-						{getApiErrorMessage(discoveryError, labels.loadModelsError)}
-					</Text>
-				)}
-				{models?.length === 0 && <Text component='p'>{labels.noModels}</Text>}
-				<TagsInput
-					label={labels.models}
-					description={labels.modelsHint}
-					data={models ?? []}
-					value={form.values.models}
-					onChange={handleModelsChange}
-					acceptValueOnBlur={false}
-					maxTags={250}
-					limit={30}
+
+				<ProviderModelsFields
+					models={models}
+					modelOptions={form.values.models}
+					modelValue={form.values.model}
+					modelError={form.errors.model}
+					discoveryErrorMessage={
+						discoveryError
+							? getApiErrorMessage(discoveryError, labels.loadModelsError)
+							: null
+					}
+					isDiscovering={isDiscovering}
+					isDiscoverDisabled={!form.values.baseUrl.trim()}
+					isNoModels={models?.length === 0}
+					onLoadModels={loadModels}
+					onModelsChange={handleModelsChange}
+					onModelChange={(value) => form.setFieldValue('model', value ?? '')}
 				/>
-				<Select
-					label={labels.model}
-					data={form.values.models}
-					value={form.values.model || null}
-					onChange={(value) => form.setFieldValue('model', value ?? '')}
-					error={form.errors.model}
-					allowDeselect={false}
-				/>
-				<Group gap='lg'>
-					<Switch
-						label={SETTINGS_LLM_LABELS.providerForm.default}
-						{...form.getInputProps('isDefault', { type: 'checkbox' })}
-					/>
-					{provider && (
-						<>
-							<Switch
-								label={SETTINGS_LLM_LABELS.providerForm.active}
-								{...form.getInputProps('isActive', { type: 'checkbox' })}
-							/>
-							<Switch
-								label={SETTINGS_LLM_LABELS.providerForm.clearApiKey}
-								{...form.getInputProps('clearApiKey', {
-									type: 'checkbox',
-								})}
-							/>
-						</>
-					)}
-				</Group>
+
+				<ProviderFlags form={form} isEditMode={provider != null} />
 				<Group justify='flex-end'>
 					<Button variant='default' type='button' onClick={onClose}>
 						{SETTINGS_LLM_LABELS.common.cancel}

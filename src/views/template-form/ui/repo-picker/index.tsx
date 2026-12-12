@@ -4,8 +4,8 @@ import { Badge } from '@mantine/core';
 import clsx from 'clsx';
 import type { FC } from 'react';
 import { ContentBuilder } from '@/shared/ui/content-builder';
-import { useIntegrationRepos } from '@/views/admin-integrations/hooks/use-integration-repos';
 import { TEMPLATE_FORM_LABELS } from '@/views/template-form/constants';
+import { useRepoPicker } from '@/views/template-form/ui/repo-picker/hooks/use-repo-picker';
 import css from './index.module.css';
 
 type RepoPickerProps = {
@@ -21,18 +21,21 @@ export const RepoPicker: FC<RepoPickerProps> = ({
 	selectedRepo,
 	onSelect,
 }) => {
-	const { data, isLoading, isError, refetch } = useIntegrationRepos(
-		integrationId || undefined,
-		integrationId.length > 0,
-	);
+	const { items, isLoading, isError, refetch, hasIntegration, handlers } =
+		useRepoPicker({
+			integrationId,
+			selectedOwner,
+			selectedRepo,
+			onSelect,
+		});
 
-	if (!integrationId) {
+	if (!hasIntegration) {
 		return <p className={css.hint}>{TEMPLATE_FORM_LABELS.repo.pickerHint}</p>;
 	}
 
 	return (
 		<ContentBuilder
-			data={data}
+			data={items}
 			isLoading={isLoading}
 			isError={isError}
 			onRetry={refetch}
@@ -43,35 +46,29 @@ export const RepoPicker: FC<RepoPickerProps> = ({
 		>
 			{(repos) => (
 				<ul className={css.list}>
-					{repos.map((repo) => {
-						const [owner] = repo.fullName.split('/');
-						const isSelected =
-							selectedOwner === owner && selectedRepo === repo.name;
-
-						return (
-							<li key={repo.fullName}>
-								<button
-									type='button'
-									className={clsx(css.item, isSelected && css.itemSelected)}
-									onClick={() => onSelect(owner, repo.name)}
-									disabled={!repo.isTemplate}
-									aria-pressed={isSelected}
+					{repos.map((repo) => (
+						<li key={repo.fullName}>
+							<button
+								type='button'
+								className={clsx(css.item, repo.isSelected && css.itemSelected)}
+								onClick={() => handlers.select(repo.owner, repo.name)}
+								disabled={!repo.isTemplate}
+								aria-pressed={repo.isSelected}
+							>
+								<span className={css.name}>{repo.fullName}</span>
+								<Badge
+									variant='light'
+									color={repo.isTemplate ? 'mint' : 'gray'}
+									radius='sm'
+									size='sm'
 								>
-									<span className={css.name}>{repo.fullName}</span>
-									<Badge
-										variant='light'
-										color={repo.isTemplate ? 'mint' : 'gray'}
-										radius='sm'
-										size='sm'
-									>
-										{repo.isTemplate
-											? TEMPLATE_FORM_LABELS.repo.templateBadge
-											: TEMPLATE_FORM_LABELS.repo.notTemplateBadge}
-									</Badge>
-								</button>
-							</li>
-						);
-					})}
+									{repo.isTemplate
+										? TEMPLATE_FORM_LABELS.repo.templateBadge
+										: TEMPLATE_FORM_LABELS.repo.notTemplateBadge}
+								</Badge>
+							</button>
+						</li>
+					))}
 				</ul>
 			)}
 		</ContentBuilder>

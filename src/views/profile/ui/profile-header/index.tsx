@@ -3,6 +3,7 @@ import Link from 'next/link';
 import type { FC } from 'react';
 import type { TeamMemberUserType } from '@/entities/user';
 import { ROLE_LABEL } from '@/features/user-management/constants';
+import { formatLastLogin } from '@/shared/lib/format-last-login';
 import { getUserInitials } from '@/shared/lib/get-user-initials';
 import { PROFILE_LABELS } from '@/views/profile/constants';
 import { LogoutButton } from '@/views/profile/ui/logout-button';
@@ -10,19 +11,6 @@ import { AdminActions } from '@/views/profile/ui/profile-header/ui/admin-actions
 import { MetaItem } from '@/views/profile/ui/profile-header/ui/meta-item';
 import { NotificationsLink } from '@/views/profile/ui/profile-header/ui/notifications-link';
 import css from './index.module.css';
-
-const FORMATTER = new Intl.DateTimeFormat('ru-RU', {
-	day: 'numeric',
-	month: 'long',
-	year: 'numeric',
-	hour: '2-digit',
-	minute: '2-digit',
-});
-
-const formatLastLogin = (iso: string | undefined): string => {
-	if (!iso) return PROFILE_LABELS.neverLoggedIn;
-	return FORMATTER.format(new Date(iso));
-};
 
 type ProfileHeaderProps = {
 	user: TeamMemberUserType;
@@ -58,7 +46,10 @@ export const ProfileHeader: FC<ProfileHeaderProps> = ({
 						<MetaItem label={PROFILE_LABELS.lastLoginLabel}>
 							{user.lastLogin ? (
 								<time dateTime={user.lastLogin}>
-									{formatLastLogin(user.lastLogin)}
+									{formatLastLogin(
+										user.lastLogin,
+										PROFILE_LABELS.neverLoggedIn,
+									)}
 								</time>
 							) : (
 								<span className={css.muted}>

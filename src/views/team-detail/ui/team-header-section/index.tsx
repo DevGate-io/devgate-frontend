@@ -74,9 +74,7 @@ export const TeamHeaderSection: FC<TeamHeaderSectionProps> = ({ team }) => {
 				title={TEAM_DETAIL_LABELS.deleteConfirmTitle}
 				size='sm'
 			>
-				<p>
-					{TEAM_DETAIL_LABELS.deleteConfirmMessage.replace('{name}', team.name)}
-				</p>
+				<p>{state.deleteConfirmMessage}</p>
 				<div className={css.modalActions}>
 					<Button
 						variant='subtle'

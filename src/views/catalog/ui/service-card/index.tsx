@@ -1,17 +1,12 @@
-import { Badge } from '@mantine/core';
-import Link from 'next/link';
 import type { FC } from 'react';
 import type { ServiceType } from '@/entities/service';
-import { pageConfig } from '@/shared/config/page.config';
-import {
-	CATALOG_LABELS,
-	SERVICE_HEALTH_LABEL,
-} from '@/views/catalog/constants';
-import {
-	getHealthBadgeColor,
-	getHealthColor,
-} from '@/views/catalog/lib/get-health-color';
+import { formatLabel } from '@/shared/lib/format-label';
+import { CATALOG_LABELS } from '@/views/catalog/constants';
 import css from './index.module.css';
+import { ServiceCardActions } from './ui/service-card-actions';
+import { ServiceCardHeader } from './ui/service-card-header';
+import { ServiceCardMeta } from './ui/service-card-meta';
+import { ServiceCardTags } from './ui/service-card-tags';
 
 type ServiceCardProps = {
 	service: ServiceType;
@@ -20,105 +15,24 @@ type ServiceCardProps = {
 export const ServiceCard: FC<ServiceCardProps> = ({ service }) => {
 	return (
 		<article className={css.root}>
-			<header className={css.head}>
-				<div className={css.title}>
-					<span
-						className={css.dot}
-						style={
-							{ '--dot-color': getHealthColor(service.health) } as Record<
-								string,
-								string
-							>
-						}
-						aria-hidden='true'
-					/>
-					<h2 className={css.name}>
-						<Link
-							className={css.nameLink}
-							href={pageConfig.service(service.id)}
-						>
-							{service.name}
-						</Link>
-					</h2>
-				</div>
-				<Badge
-					variant='light'
-					color={getHealthBadgeColor(service.health)}
-					radius='sm'
-					size='sm'
-					className={css.healthBadge}
-				>
-					{SERVICE_HEALTH_LABEL[service.health]}
-				</Badge>
-			</header>
+			<ServiceCardHeader service={service} />
 
 			{service.description && (
 				<p className={css.description}>{service.description}</p>
 			)}
 
-			<dl className={css.meta}>
-				{service.language && (
-					<div className={css.metaItem}>
-						<dt className={css.metaLabel}>lang</dt>
-						<dd className={css.metaValue}>{service.language}</dd>
-					</div>
-				)}
-				<div className={css.metaItem}>
-					<dt className={css.metaLabel}>owner</dt>
-					<dd className={css.metaValue}>{service.ownerTeamId}</dd>
-				</div>
-				{service.slo && (
-					<div className={css.metaItem}>
-						<dt className={css.metaLabel}>SLO</dt>
-						<dd className={css.metaValue}>{service.slo.availability}%</dd>
-					</div>
-				)}
-			</dl>
+			<ServiceCardMeta service={service} />
 
-			{service.tags.length > 0 && (
-				<ul className={css.tags}>
-					{service.tags.map((tag) => (
-						<li key={tag}>
-							<Badge variant='light' color='lavender' radius='sm' size='xs'>
-								{tag}
-							</Badge>
-						</li>
-					))}
-				</ul>
-			)}
+			<ServiceCardTags tags={service.tags} />
 
-			<nav className={css.actions} aria-label={`Действия: ${service.name}`}>
-				{service.repoUrl && (
-					<a
-						className={css.actionLink}
-						href={service.repoUrl}
-						target='_blank'
-						rel='noopener noreferrer'
-					>
-						{CATALOG_LABELS.repoLinkLabel}
-					</a>
-				)}
-				{service.pipelineUrl && (
-					<a
-						className={css.actionLink}
-						href={service.pipelineUrl}
-						target='_blank'
-						rel='noopener noreferrer'
-					>
-						{CATALOG_LABELS.pipelineLinkLabel}
-					</a>
-				)}
-				{service.docsUrl && (
-					<a
-						className={css.actionLink}
-						href={service.docsUrl}
-						target='_blank'
-						rel='noopener noreferrer'
-					>
-						{CATALOG_LABELS.docsLinkLabel}
-					</a>
-				)}
-			</nav>
+			<ServiceCardActions
+				repoUrl={service.repoUrl}
+				pipelineUrl={service.pipelineUrl}
+				docsUrl={service.docsUrl}
+				ariaLabel={formatLabel(CATALOG_LABELS.actionsAriaLabel, {
+					name: service.name,
+				})}
+			/>
 		</article>
 	);
 };

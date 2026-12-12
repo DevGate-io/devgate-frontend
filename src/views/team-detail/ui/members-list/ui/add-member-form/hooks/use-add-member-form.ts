@@ -3,14 +3,16 @@
 import { useForm } from '@mantine/form';
 import { notifications } from '@mantine/notifications';
 import { useRouter } from 'next/navigation';
-import { useCallback } from 'react';
 import { useMutation, useQuery, useQueryClient } from 'react-query';
 import { TeamRole } from '@/entities/team';
 import { addTeamMember } from '@/shared/api/teams/add-team-member';
 import { TEAM_QUERY_KEYS } from '@/shared/api/teams/query-keys';
 import { getUsers } from '@/shared/api/users/get-users';
 import { USER_QUERY_KEYS } from '@/shared/api/users/query-keys';
-import { TEAM_DETAIL_LABELS } from '@/views/team-detail/constants';
+import {
+	TEAM_DETAIL_LABELS,
+	TEAM_ROLE_OPTIONS,
+} from '@/views/team-detail/constants';
 
 type AddMemberFormState = {
 	userId: string;
@@ -30,8 +32,6 @@ export const useAddMemberForm = (
 		() => getUsers(),
 		{ enabled: opened },
 	);
-
-	console.log(users);
 
 	const form = useForm<AddMemberFormState>({
 		mode: 'uncontrolled',
@@ -71,20 +71,26 @@ export const useAddMemberForm = (
 		},
 	);
 
-	const handleClose = useCallback(() => {
+	const handleClose = () => {
 		form.reset();
 		onClose();
-	}, [form, onClose]);
+	};
+
+	const userOptions = users.map((user) => ({
+		value: user.id,
+		label: `${user.fullName} (${user.email})`,
+	}));
 
 	return {
 		form,
-		users,
-		handlers: {
-			handleSubmit: (values: AddMemberFormState) => mutation.mutate(values),
-			handleClose,
-		},
 		state: {
 			isLoading: mutation.isLoading,
+			userOptions,
+			roleOptions: TEAM_ROLE_OPTIONS,
+		},
+		handlers: {
+			handleSubmit: form.onSubmit((values) => mutation.mutate(values)),
+			handleClose,
 		},
 	};
 };

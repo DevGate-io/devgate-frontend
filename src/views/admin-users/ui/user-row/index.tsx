@@ -5,12 +5,12 @@ import type { FC } from 'react';
 import type { TeamMemberUserType } from '@/entities/user';
 import { UserRoleSelect } from '@/features/user-management/ui/user-role-select';
 import { pageConfig } from '@/shared/config/page.config';
+import { formatLastLogin } from '@/shared/lib/format-last-login';
 import {
 	ADMIN_USERS_LABELS,
 	ADMIN_USERS_MODAL_LABELS,
 } from '@/views/admin-users/constants';
 import { PencilIcon, TrashIcon } from '@/views/admin-users/icons';
-import { formatLastLogin } from '@/views/admin-users/lib/format-last-login';
 import { getNameInitials } from '@/views/team-detail/lib/get-name-initials';
 import css from './index.module.css';
 
@@ -38,7 +38,7 @@ export const UserRow: FC<UserRowProps> = ({ user, onEdit, onDelete }) => {
 			<td className={css.lastLoginCell}>
 				{user.lastLogin ? (
 					<time dateTime={user.lastLogin}>
-						{formatLastLogin(user.lastLogin)}
+						{formatLastLogin(user.lastLogin, ADMIN_USERS_LABELS.neverLoggedIn)}
 					</time>
 				) : (
 					<span className={css.muted}>{ADMIN_USERS_LABELS.neverLoggedIn}</span>

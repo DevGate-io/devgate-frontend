@@ -2,8 +2,6 @@
 
 import { Badge, Loader, Pagination } from '@mantine/core';
 import type { FC } from 'react';
-import { useEffect, useState } from 'react';
-import { README_GENERATIONS_PAGE_SIZE } from '@/shared/api/readme/get-readme-generations';
 import { formatDate } from '@/shared/lib/format-date';
 import { ContentBuilder } from '@/shared/ui/content-builder';
 import {
@@ -14,7 +12,7 @@ import {
 	README_STATUS_LABEL,
 	README_TRIGGER_LABEL,
 } from '@/views/service-detail/ui/docs-tab/constants';
-import { useReadmeGenerations } from '@/views/service-detail/ui/docs-tab/hooks/use-readme-generations';
+import { useGenerationHistory } from '@/views/service-detail/ui/docs-tab/hooks/use-generation-history';
 import css from './index.module.css';
 
 type GenerationHistoryProps = {
@@ -26,31 +24,17 @@ export const GenerationHistory: FC<GenerationHistoryProps> = ({
 	serviceId,
 	onOpen,
 }) => {
-	const [page, setPage] = useState(1);
-	const generationsQuery = useReadmeGenerations(serviceId, page);
-	const totalPages = Math.max(
-		1,
-		Math.ceil(
-			(generationsQuery.data?.total ?? 0) / README_GENERATIONS_PAGE_SIZE,
-		),
-	);
-
-	useEffect(() => {
-		if (page > totalPages) {
-			setPage(totalPages);
-		}
-	}, [page, totalPages]);
+	const { items, isLoading, isError, refetch, page, totalPages, setPage } =
+		useGenerationHistory(serviceId);
 
 	return (
 		<section className={css.root}>
 			<h2 className={css.title}>{README_DOCS_LABELS.historyTitle}</h2>
 			<ContentBuilder
-				data={generationsQuery.data?.items}
-				isLoading={generationsQuery.isLoading}
-				isError={generationsQuery.isError}
-				onRetry={() => {
-					void generationsQuery.refetch();
-				}}
+				data={items}
+				isLoading={isLoading}
+				isError={isError}
+				onRetry={refetch}
 				empty={<p className={css.empty}>{README_DOCS_LABELS.historyEmpty}</p>}
 			>
 				{(generations) => (
@@ -116,7 +100,7 @@ export const GenerationHistory: FC<GenerationHistoryProps> = ({
 				>
 					<Pagination
 						total={totalPages}
-						value={Math.min(page, totalPages)}
+						value={page}
 						onChange={setPage}
 						radius='md'
 						color='lavender'

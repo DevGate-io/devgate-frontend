@@ -1,19 +1,13 @@
 'use client';
 
-import { type FC, useState } from 'react';
+import type { FC } from 'react';
 import type { TeamMemberUserType } from '@/entities/user';
-import { useDeleteUser } from '@/features/user-management/hooks/use-delete-user';
 import { UserDeleteModal } from '@/features/user-management/ui/user-delete-modal';
-import { ContentBuilder } from '@/shared/ui/content-builder';
 import { PageHeader } from '@/shared/ui/page-header';
-import {
-	ADMIN_USERS_LABELS,
-	ADMIN_USERS_MODAL_LABELS,
-} from '@/views/admin-users/constants';
-import { useCreateUser } from '@/views/admin-users/hooks/use-create-user';
-import { useUpdateUser } from '@/views/admin-users/hooks/use-update-user';
+import { ADMIN_USERS_LABELS } from '@/views/admin-users/constants';
+import { useAdminUsers } from '@/views/admin-users/hooks/use-admin-users';
 import { UserFormModal } from '@/views/admin-users/ui/user-form-modal';
-import { UserRow } from '@/views/admin-users/ui/user-row';
+import { UsersTable } from '@/views/admin-users/ui/users-table';
 import { UsersToolbar } from '@/views/admin-users/ui/users-toolbar';
 import css from './index.module.css';
 
@@ -22,21 +16,7 @@ type AdminUsersViewProps = {
 };
 
 export const AdminUsersView: FC<AdminUsersViewProps> = ({ users }) => {
-	const [createOpen, setCreateOpen] = useState(false);
-	const [editUser, setEditUser] = useState<TeamMemberUserType | null>(null);
-	const [deleteUser, setDeleteUser] = useState<TeamMemberUserType | null>(null);
-
-	const createMutation = useCreateUser();
-	const updateMutation = useUpdateUser();
-	const deleteMutation = useDeleteUser();
-
-	const handleEdit = (user: TeamMemberUserType) => {
-		setEditUser(user);
-	};
-
-	const handleDelete = (user: TeamMemberUserType) => {
-		setDeleteUser(user);
-	};
+	const { state, handlers } = useAdminUsers();
 
 	return (
 		<div className={css.root}>
@@ -45,113 +25,41 @@ export const AdminUsersView: FC<AdminUsersViewProps> = ({ users }) => {
 				description={ADMIN_USERS_LABELS.description}
 			/>
 
-			<UsersToolbar onAddUser={() => setCreateOpen(true)} />
+			<UsersToolbar onAddUser={handlers.openCreate} />
 
-			<ContentBuilder
-				data={users}
-				emptyState={{
-					title: ADMIN_USERS_LABELS.emptyTitle,
-					description: ADMIN_USERS_LABELS.emptyDescription,
-				}}
-			>
-				{(items) => (
-					<div className={css.tableWrap}>
-						<table className={css.table}>
-							<thead>
-								<tr>
-									<th scope='col' className={css.th}>
-										{ADMIN_USERS_LABELS.headerName}
-									</th>
-									<th scope='col' className={css.th}>
-										{ADMIN_USERS_LABELS.headerEmail}
-									</th>
-									<th scope='col' className={css.th}>
-										{ADMIN_USERS_LABELS.headerRole}
-									</th>
-									<th scope='col' className={css.th}>
-										{ADMIN_USERS_LABELS.headerLastLogin}
-									</th>
-									<th scope='col' className={css.th}>
-										{ADMIN_USERS_MODAL_LABELS.actions}
-									</th>
-								</tr>
-							</thead>
-							<tbody>
-								{items.map((user) => (
-									<UserRow
-										key={user.id}
-										user={user}
-										onEdit={handleEdit}
-										onDelete={handleDelete}
-									/>
-								))}
-							</tbody>
-						</table>
-					</div>
-				)}
-			</ContentBuilder>
+			<UsersTable
+				users={users}
+				onEdit={handlers.handleEdit}
+				onDelete={handlers.handleDelete}
+			/>
 
 			<UserFormModal
-				opened={createOpen}
-				onClose={() => setCreateOpen(false)}
-				onSubmit={(values) => {
-					createMutation.mutate(
-						{
-							fullName: values.fullName,
-							email: values.email,
-							password: values.password,
-							role: values.role ?? undefined,
-						},
-						{
-							onSuccess: () => setCreateOpen(false),
-						},
-					);
-				}}
-				loading={createMutation.isLoading}
+				opened={state.createOpen}
+				onClose={handlers.closeCreate}
+				onSubmit={handlers.handleCreate}
+				loading={state.isCreating}
 				mode='create'
 			/>
 
 			<UserFormModal
-				opened={editUser != null}
-				onClose={() => setEditUser(null)}
-				onSubmit={(values) => {
-					if (!editUser) {
-						return;
-					}
-					updateMutation.mutate(
-						{
-							fullName: values.fullName,
-							email: values.email,
-							password: values.password,
-							role: values.role ?? undefined,
-						},
-						{
-							onSuccess: () => setEditUser(null),
-						},
-					);
-				}}
-				loading={updateMutation.isLoading}
+				opened={state.editUser != null}
+				onClose={handlers.closeEdit}
+				onSubmit={handlers.handleUpdate}
+				loading={state.isUpdating}
 				mode='edit'
 				initialValues={{
-					fullName: editUser?.fullName,
-					email: editUser?.email,
-					role: editUser?.role,
+					fullName: state.editUser?.fullName,
+					email: state.editUser?.email,
+					role: state.editUser?.role,
 				}}
 			/>
 
 			<UserDeleteModal
-				opened={deleteUser != null}
-				onClose={() => setDeleteUser(null)}
-				onConfirm={() => {
-					if (!deleteUser) {
-						return;
-					}
-					deleteMutation.mutate(deleteUser.id, {
-						onSuccess: () => setDeleteUser(null),
-					});
-				}}
-				user={deleteUser}
-				loading={deleteMutation.isLoading}
+				opened={state.deleteUser != null}
+				onClose={handlers.closeDelete}
+				onConfirm={handlers.handleConfirmDelete}
+				user={state.deleteUser}
+				loading={state.isDeleting}
 			/>
 		</div>
 	);

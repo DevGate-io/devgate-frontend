@@ -8,6 +8,7 @@ import type { TemplateType } from '@/entities/template';
 import { deleteTemplate } from '@/shared/api/templates/delete-template';
 import { TEMPLATE_QUERY_KEYS } from '@/shared/api/templates/query-keys';
 import { pageConfig } from '@/shared/config/page.config';
+import { formatLabel } from '@/shared/lib/format-label';
 import { TEMPLATE_DETAIL_LABELS } from '@/views/template-detail/constants';
 
 export const useTemplateHeaderSection = (template: TemplateType) => {
@@ -52,6 +53,10 @@ export const useTemplateHeaderSection = (template: TemplateType) => {
 		state: {
 			isLoading: deleteMutation.isLoading,
 			deleteOpened,
+			deleteConfirmMessage: formatLabel(
+				TEMPLATE_DETAIL_LABELS.deleteConfirmMessage,
+				{ name: template.name },
+			),
 		},
 	};
 };

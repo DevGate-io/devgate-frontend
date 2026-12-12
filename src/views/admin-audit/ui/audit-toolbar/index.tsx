@@ -1,13 +1,12 @@
 'use client';
 
 import { Button, MultiSelect, TextInput } from '@mantine/core';
-import { usePathname, useRouter, useSearchParams } from 'next/navigation';
 import { type FC, useId } from 'react';
 import {
 	ACTION_OPTIONS,
 	ADMIN_AUDIT_LABELS,
-	ADMIN_AUDIT_PARAM_KEYS,
 } from '@/views/admin-audit/constants';
+import { useAuditFilters } from '@/views/admin-audit/hooks/use-audit-filters';
 import css from './index.module.css';
 
 type ActorOptionType = { value: string; label: string };
@@ -16,47 +15,12 @@ type AuditToolbarProps = {
 	actorOptions: ActorOptionType[];
 };
 
-const parseList = (raw: string | null): string[] =>
-	raw ? raw.split(',').filter(Boolean) : [];
-
 export const AuditToolbar: FC<AuditToolbarProps> = ({ actorOptions }) => {
-	const router = useRouter();
-	const pathname = usePathname();
-	const searchParams = useSearchParams();
 	const actionId = useId();
 	const actorId = useId();
 	const fromId = useId();
 	const toId = useId();
-
-	const action = parseList(searchParams.get(ADMIN_AUDIT_PARAM_KEYS.action));
-	const actor = parseList(searchParams.get(ADMIN_AUDIT_PARAM_KEYS.actor));
-	const from = searchParams.get(ADMIN_AUDIT_PARAM_KEYS.from) ?? '';
-	const to = searchParams.get(ADMIN_AUDIT_PARAM_KEYS.to) ?? '';
-
-	const updateParam = (key: string, value: string | string[] | null) => {
-		const next = new URLSearchParams(searchParams);
-		if (Array.isArray(value)) {
-			if (value.length > 0) {
-				next.set(key, value.join(','));
-			} else {
-				next.delete(key);
-			}
-		} else if (value && value.length > 0) {
-			next.set(key, value);
-		} else {
-			next.delete(key);
-		}
-		next.delete(ADMIN_AUDIT_PARAM_KEYS.page);
-		const query = next.toString();
-		router.replace(query ? `${pathname}?${query}` : pathname);
-	};
-
-	const resetAll = () => {
-		router.replace(pathname);
-	};
-
-	const hasFilters =
-		action.length > 0 || actor.length > 0 || from.length > 0 || to.length > 0;
+	const { filters, handlers } = useAuditFilters();
 
 	return (
 		<search className={css.root}>
@@ -68,10 +32,8 @@ export const AuditToolbar: FC<AuditToolbarProps> = ({ actorOptions }) => {
 					id={actionId}
 					placeholder={ADMIN_AUDIT_LABELS.allActions}
 					data={ACTION_OPTIONS}
-					value={action}
-					onChange={(value) =>
-						updateParam(ADMIN_AUDIT_PARAM_KEYS.action, value)
-					}
+					value={filters.action}
+					onChange={handlers.handleActionChange}
 					radius='md'
 					size='sm'
 					clearable
@@ -87,8 +49,8 @@ export const AuditToolbar: FC<AuditToolbarProps> = ({ actorOptions }) => {
 					id={actorId}
 					placeholder={ADMIN_AUDIT_LABELS.allActors}
 					data={actorOptions}
-					value={actor}
-					onChange={(value) => updateParam(ADMIN_AUDIT_PARAM_KEYS.actor, value)}
+					value={filters.actor}
+					onChange={handlers.handleActorChange}
 					radius='md'
 					size='sm'
 					clearable
@@ -103,9 +65,9 @@ export const AuditToolbar: FC<AuditToolbarProps> = ({ actorOptions }) => {
 				<TextInput
 					id={fromId}
 					type='date'
-					value={from}
+					value={filters.from}
 					onChange={(event) =>
-						updateParam(ADMIN_AUDIT_PARAM_KEYS.from, event.currentTarget.value)
+						handlers.handleFromChange(event.currentTarget.value)
 					}
 					radius='md'
 					size='sm'
@@ -119,21 +81,21 @@ export const AuditToolbar: FC<AuditToolbarProps> = ({ actorOptions }) => {
 				<TextInput
 					id={toId}
 					type='date'
-					value={to}
+					value={filters.to}
 					onChange={(event) =>
-						updateParam(ADMIN_AUDIT_PARAM_KEYS.to, event.currentTarget.value)
+						handlers.handleToChange(event.currentTarget.value)
 					}
 					radius='md'
 					size='sm'
 				/>
 			</div>
 
-			{hasFilters && (
+			{filters.hasFilters && (
 				<Button
 					type='button'
 					variant='subtle'
 					size='sm'
-					onClick={resetAll}
+					onClick={handlers.handleReset}
 					className={css.reset}
 				>
 					{ADMIN_AUDIT_LABELS.resetFilters}

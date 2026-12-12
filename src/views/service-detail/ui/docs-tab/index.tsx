@@ -1,12 +1,12 @@
 'use client';
 
-import { Badge, Button, Group, Loader } from '@mantine/core';
-import { IconRefresh, IconSettings } from '@tabler/icons-react';
+import { Group, Loader } from '@mantine/core';
 import type { FC } from 'react';
-import { useState } from 'react';
 import { ErrorState } from '@/shared/ui/error-state';
 import { README_DOCS_LABELS } from '@/views/service-detail/ui/docs-tab/constants';
-import { useReadmeDocs } from '@/views/service-detail/ui/docs-tab/hooks/use-readme-docs';
+import { useDocsTab } from '@/views/service-detail/ui/docs-tab/hooks/use-docs-tab';
+import { DocsTabHeader } from '@/views/service-detail/ui/docs-tab/ui/docs-tab-header';
+import { DocsTabNotices } from '@/views/service-detail/ui/docs-tab/ui/docs-tab-notices';
 import { GenerateModal } from '@/views/service-detail/ui/docs-tab/ui/generate-modal';
 import { GenerationDetailModal } from '@/views/service-detail/ui/docs-tab/ui/generation-detail-modal';
 import { GenerationHistory } from '@/views/service-detail/ui/docs-tab/ui/generation-history';
@@ -20,12 +20,9 @@ type DocsTabProps = {
 };
 
 export const DocsTab: FC<DocsTabProps> = ({ serviceId, docsUrl }) => {
-	const docs = useReadmeDocs(serviceId);
-	const [settingsOpen, setSettingsOpen] = useState(false);
-	const [generateOpen, setGenerateOpen] = useState(false);
-	const [generationId, setGenerationId] = useState<string | null>(null);
+	const { state, handlers } = useDocsTab(serviceId);
 
-	if (docs.isLoading) {
+	if (state.isLoading) {
 		return (
 			<Group component='output'>
 				<Loader size='sm' />
@@ -34,106 +31,69 @@ export const DocsTab: FC<DocsTabProps> = ({ serviceId, docsUrl }) => {
 		);
 	}
 
-	if (docs.isError || !docs.settings) {
-		return <ErrorState onRetry={docs.refetch} />;
+	if (state.isError || !state.settings) {
+		return <ErrorState onRetry={state.refetch} />;
 	}
 
-	const settings = docs.settings;
-	const pendingReviews = docs.generations.filter(
-		(generation) => generation.reviewStatus === 'pending',
-	).length;
+	const settings = state.settings;
 
 	return (
 		<section className={css.root}>
-			<header className={css.header}>
-				<div>
-					<h2 className={css.title}>{README_DOCS_LABELS.title}</h2>
-					<p className={css.description}>{README_DOCS_LABELS.description}</p>
-				</div>
-				<Group gap={8}>
-					<Badge
-						variant='light'
-						color={settings.enabled ? 'mint' : 'gray'}
-						radius='sm'
-					>
-						{settings.enabled
-							? README_DOCS_LABELS.enabled
-							: README_DOCS_LABELS.disabled}
-					</Badge>
-					{pendingReviews > 0 && (
-						<Badge variant='light' color='yellow' radius='sm'>
-							{README_DOCS_LABELS.reviewPendingCount}: {pendingReviews}
-						</Badge>
-					)}
-					{docs.isAdmin && (
-						<Button
-							variant='light'
-							leftSection={<IconSettings size={16} />}
-							onClick={() => setSettingsOpen(true)}
-						>
-							{README_DOCS_LABELS.configure}
-						</Button>
-					)}
-					<Button
-						leftSection={<IconRefresh size={16} />}
-						disabled={
-							!settings.configured || (!settings.enabled && !docs.isAdmin)
-						}
-						onClick={() => setGenerateOpen(true)}
-					>
-						{README_DOCS_LABELS.generate}
-					</Button>
-				</Group>
-			</header>
+			<DocsTabHeader
+				enabled={settings.enabled}
+				isAdmin={state.isAdmin}
+				isGenerateDisabled={state.isGenerateDisabled}
+				pendingReviews={state.pendingReviews}
+				onOpenSettings={handlers.openSettings}
+				onOpenGenerate={handlers.openGenerate}
+			/>
 
-			{!settings.configured && (
-				<p className={css.notice}>{README_DOCS_LABELS.notConfigured}</p>
-			)}
-			{settings.configured && !settings.enabled && (
-				<p className={css.notice}>{README_DOCS_LABELS.disabled}</p>
-			)}
+			<DocsTabNotices
+				configured={settings.configured}
+				enabled={settings.enabled}
+			/>
 
 			<ReadmeViewer
-				current={docs.current}
+				current={state.current}
 				settings={settings}
 				docsUrl={docsUrl}
 			/>
 			<GenerationHistory
 				key={serviceId}
 				serviceId={serviceId}
-				onOpen={setGenerationId}
+				onOpen={handlers.openGeneration}
 			/>
 
-			{settingsOpen && (
+			{state.settingsOpen && (
 				<SettingsModal
-					opened={settingsOpen}
+					opened={state.settingsOpen}
 					serviceId={serviceId}
 					settings={settings}
-					templates={docs.templates}
-					providers={docs.providers}
-					integrations={docs.integrations}
-					onClose={() => setSettingsOpen(false)}
+					templates={state.templates}
+					providers={state.providers}
+					integrations={state.integrations}
+					onClose={handlers.closeSettings}
 				/>
 			)}
-			{generateOpen && (
+			{state.generateOpen && (
 				<GenerateModal
 					serviceProvider={settings.provider}
 					serviceModel={settings.model ?? null}
-					opened={generateOpen}
+					opened={state.generateOpen}
 					serviceId={serviceId}
-					templates={docs.templates}
-					providers={docs.providers}
-					isAdmin={docs.isAdmin}
-					onClose={() => setGenerateOpen(false)}
+					templates={state.templates}
+					providers={state.providers}
+					isAdmin={state.isAdmin}
+					onClose={handlers.closeGenerate}
 				/>
 			)}
 			<GenerationDetailModal
 				serviceId={serviceId}
-				generationId={generationId}
-				isAdmin={docs.isAdmin}
-				isReviewer={docs.isReviewer}
-				userId={docs.session.data?.id}
-				onClose={() => setGenerationId(null)}
+				generationId={state.generationId}
+				isAdmin={state.isAdmin}
+				isReviewer={state.isReviewer}
+				userId={state.session.data?.id}
+				onClose={handlers.closeGeneration}
 			/>
 		</section>
 	);

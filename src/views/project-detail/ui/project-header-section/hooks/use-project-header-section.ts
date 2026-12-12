@@ -8,6 +8,7 @@ import type { ProjectType } from '@/entities/project';
 import { deleteProject } from '@/shared/api/projects/delete-project';
 import { PROJECT_QUERY_KEYS } from '@/shared/api/projects/query-keys';
 import { pageConfig } from '@/shared/config/page.config';
+import { formatLabel } from '@/shared/lib/format-label';
 import { PROJECT_DETAIL_LABELS } from '@/views/project-detail/constants';
 
 export const useProjectHeaderSection = (project: ProjectType) => {
@@ -52,6 +53,10 @@ export const useProjectHeaderSection = (project: ProjectType) => {
 		state: {
 			isLoading: deleteMutation.isLoading,
 			deleteOpened,
+			deleteConfirmMessage: formatLabel(
+				PROJECT_DETAIL_LABELS.deleteConfirmMessage,
+				{ name: project.name },
+			),
 		},
 	};
 };

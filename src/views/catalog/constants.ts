@@ -9,6 +9,10 @@ export const CATALOG_LABELS = {
 	repoLinkLabel: 'Репозиторий',
 	pipelineLinkLabel: 'Pipeline',
 	docsLinkLabel: 'Документация',
+	actionsAriaLabel: 'Действия: {name}',
+	metaLang: 'lang',
+	metaOwner: 'owner',
+	metaSlo: 'SLO',
 } as const;
 
 export const SERVICE_HEALTH_LABEL: Record<string, string> = {

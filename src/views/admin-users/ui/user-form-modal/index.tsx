@@ -1,30 +1,25 @@
 'use client';
 
 import { Button, Modal, PasswordInput, Select, TextInput } from '@mantine/core';
-import { isEmail, useForm } from '@mantine/form';
 import type { FC } from 'react';
-import type { Role } from '@/entities/user';
 import {
 	ROLE_OPTIONS,
 	USER_MANAGEMENT_LABELS,
 } from '@/features/user-management/constants';
 import { ADMIN_USERS_MODAL_LABELS } from '@/views/admin-users/constants';
+import {
+	type UserFormValuesType,
+	useUserFormModal,
+} from '@/views/admin-users/hooks/use-user-form-modal';
 import css from './index.module.css';
-
-type UserFormValues = {
-	fullName: string;
-	email: string;
-	password: string;
-	role: Role | null;
-};
 
 type UserFormModalProps = {
 	opened: boolean;
 	onClose: () => void;
-	onSubmit: (values: UserFormValues) => void;
+	onSubmit: (values: UserFormValuesType) => void;
 	loading?: boolean;
 	mode: 'create' | 'edit';
-	initialValues?: Partial<UserFormValues>;
+	initialValues?: Partial<UserFormValuesType>;
 };
 
 export const UserFormModal: FC<UserFormModalProps> = ({
@@ -35,47 +30,12 @@ export const UserFormModal: FC<UserFormModalProps> = ({
 	mode,
 	initialValues,
 }) => {
-	const form = useForm<UserFormValues>({
-		mode: 'uncontrolled',
-		validateInputOnBlur: true,
-		initialValues: {
-			fullName: initialValues?.fullName ?? '',
-			email: initialValues?.email ?? '',
-			password: '',
-			role: initialValues?.role ?? null,
-		},
-		validate: {
-			fullName: (value) =>
-				value.trim().length > 0
-					? null
-					: ADMIN_USERS_MODAL_LABELS.fullName.required,
-			email: (value) => {
-				if (value.trim().length === 0) {
-					return ADMIN_USERS_MODAL_LABELS.email.required;
-				}
-				const check = isEmail(ADMIN_USERS_MODAL_LABELS.email.invalid);
-				return check(value);
-			},
-			password: (value) => {
-				if (mode === 'edit' && value.length === 0) {
-					return null;
-				}
-				return value.length >= 8 ? null : ADMIN_USERS_MODAL_LABELS.password.min;
-			},
-			role: (value) =>
-				value != null ? null : ADMIN_USERS_MODAL_LABELS.role.field,
-		},
+	const { form, handleSubmit, title, submitLabel } = useUserFormModal({
+		opened,
+		mode,
+		initialValues,
+		onSubmit,
 	});
-
-	const title =
-		mode === 'create'
-			? ADMIN_USERS_MODAL_LABELS.createTitle
-			: ADMIN_USERS_MODAL_LABELS.editTitle;
-
-	const submitLabel =
-		mode === 'create'
-			? ADMIN_USERS_MODAL_LABELS.create
-			: ADMIN_USERS_MODAL_LABELS.save;
 
 	return (
 		<Modal
@@ -85,12 +45,7 @@ export const UserFormModal: FC<UserFormModalProps> = ({
 			radius='xl'
 			size='md'
 		>
-			<form
-				onSubmit={form.onSubmit((values) => {
-					onSubmit(values);
-					form.reset();
-				})}
-			>
+			<form onSubmit={handleSubmit}>
 				<div className={css.fields}>
 					<TextInput
 						{...form.getInputProps('fullName')}

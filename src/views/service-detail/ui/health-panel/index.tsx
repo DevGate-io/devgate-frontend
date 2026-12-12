@@ -3,6 +3,7 @@ import type { FC } from 'react';
 import type { ServiceType } from '@/entities/service';
 import { SERVICE_HEALTH_LABEL } from '@/views/catalog/constants';
 import {
+	getHealthBackgroundColor,
 	getHealthBadgeColor,
 	getHealthColor,
 } from '@/views/catalog/lib/get-health-color';
@@ -16,7 +17,7 @@ type HealthPanelProps = {
 
 export const HealthPanel: FC<HealthPanelProps> = ({ service }) => {
 	const { slo, health } = service;
-	const healthBgVar = getHealthColor(health).replace('-5)', '-0)');
+	const healthBgVar = getHealthBackgroundColor(health);
 
 	return (
 		<article className={css.root}>

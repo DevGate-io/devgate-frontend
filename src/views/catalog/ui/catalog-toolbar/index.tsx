@@ -1,11 +1,9 @@
 'use client';
 
 import { MultiSelect, Select, TextInput } from '@mantine/core';
-import { useDebouncedCallback } from '@mantine/hooks';
-import { type ChangeEvent, type FC, useId, useState } from 'react';
+import { type FC, useId } from 'react';
 import {
 	HEALTH_FILTER_OPTIONS,
-	SEARCH_DEBOUNCE_MS,
 	TOOLBAR_LABELS,
 } from '@/views/catalog/ui/catalog-toolbar/constants';
 import { useCatalogFilters } from '@/views/catalog/ui/catalog-toolbar/hooks/use-catalog-filters';
@@ -21,26 +19,6 @@ export const CatalogToolbar: FC<CatalogToolbarProps> = ({ availableTags }) => {
 	const healthInputId = useId();
 	const tagsInputId = useId();
 
-	const [searchDraft, setSearchDraft] = useState(filters.search);
-
-	const commitSearch = useDebouncedCallback((value: string) => {
-		filters.setSearch(value);
-	}, SEARCH_DEBOUNCE_MS);
-
-	const handleSearchChange = (event: ChangeEvent<HTMLInputElement>) => {
-		const value = event.currentTarget.value;
-		setSearchDraft(value);
-		commitSearch(value);
-	};
-
-	const handleHealthChange = (value: string | null) => {
-		filters.setHealth(value);
-	};
-
-	const handleTagsChange = (values: string[]) => {
-		filters.setTags(values);
-	};
-
 	return (
 		<search className={css.root}>
 			<div className={css.search}>
@@ -50,8 +28,8 @@ export const CatalogToolbar: FC<CatalogToolbarProps> = ({ availableTags }) => {
 				<TextInput
 					id={searchInputId}
 					placeholder={TOOLBAR_LABELS.search.placeholder}
-					value={searchDraft}
-					onChange={handleSearchChange}
+					value={filters.searchDraft}
+					onChange={filters.handleSearchChange}
 					radius='md'
 					size='sm'
 				/>
@@ -66,7 +44,7 @@ export const CatalogToolbar: FC<CatalogToolbarProps> = ({ availableTags }) => {
 					placeholder={TOOLBAR_LABELS.health.placeholder}
 					data={HEALTH_FILTER_OPTIONS}
 					value={filters.health || null}
-					onChange={handleHealthChange}
+					onChange={filters.setHealth}
 					radius='md'
 					size='sm'
 					clearable
@@ -82,7 +60,7 @@ export const CatalogToolbar: FC<CatalogToolbarProps> = ({ availableTags }) => {
 					placeholder={TOOLBAR_LABELS.tags.placeholder}
 					data={availableTags}
 					value={filters.tags}
-					onChange={handleTagsChange}
+					onChange={filters.setTags}
 					radius='md'
 					size='sm'
 					clearable

@@ -1,13 +1,9 @@
 'use client';
 
 import { Select, TextInput } from '@mantine/core';
-import { useDebouncedCallback } from '@mantine/hooks';
-import { type ChangeEvent, type FC, useId, useState } from 'react';
+import { type FC, useId } from 'react';
 import type { TeamType } from '@/entities/team';
-import {
-	PROJECTS_SEARCH_DEBOUNCE_MS,
-	PROJECTS_TOOLBAR_LABELS,
-} from '@/views/projects/ui/projects-toolbar/constants';
+import { PROJECTS_TOOLBAR_LABELS } from '@/views/projects/ui/projects-toolbar/constants';
 import { useProjectsFilters } from '@/views/projects/ui/projects-toolbar/hooks/use-projects-filters';
 import css from './index.module.css';
 
@@ -16,29 +12,9 @@ type ProjectsToolbarProps = {
 };
 
 export const ProjectsToolbar: FC<ProjectsToolbarProps> = ({ teams }) => {
-	const filters = useProjectsFilters();
+	const filters = useProjectsFilters(teams);
 	const searchInputId = useId();
 	const teamInputId = useId();
-	const [searchDraft, setSearchDraft] = useState(filters.search);
-
-	const commitSearch = useDebouncedCallback((value: string) => {
-		filters.setSearch(value);
-	}, PROJECTS_SEARCH_DEBOUNCE_MS);
-
-	const handleSearchChange = (event: ChangeEvent<HTMLInputElement>) => {
-		const value = event.currentTarget.value;
-		setSearchDraft(value);
-		commitSearch(value);
-	};
-
-	const handleTeamChange = (value: string | null) => {
-		filters.setTeam(value);
-	};
-
-	const teamOptions = teams.map((team) => ({
-		value: team.id,
-		label: team.name,
-	}));
 
 	return (
 		<search className={css.root}>
@@ -49,8 +25,8 @@ export const ProjectsToolbar: FC<ProjectsToolbarProps> = ({ teams }) => {
 				<TextInput
 					id={searchInputId}
 					placeholder={PROJECTS_TOOLBAR_LABELS.search.placeholder}
-					value={searchDraft}
-					onChange={handleSearchChange}
+					value={filters.searchDraft}
+					onChange={filters.handleSearchChange}
 					radius='md'
 					size='sm'
 				/>
@@ -63,9 +39,9 @@ export const ProjectsToolbar: FC<ProjectsToolbarProps> = ({ teams }) => {
 				<Select
 					id={teamInputId}
 					placeholder={PROJECTS_TOOLBAR_LABELS.team.placeholder}
-					data={teamOptions}
+					data={filters.teamOptions}
 					value={filters.team || null}
-					onChange={handleTeamChange}
+					onChange={filters.setTeam}
 					radius='md'
 					size='sm'
 					clearable

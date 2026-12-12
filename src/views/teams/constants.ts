@@ -19,4 +19,6 @@ export const TEAMS_LABELS = {
 	deleteSuccessMessage: 'Команда удалена из каталога.',
 	deleteErrorTitle: 'Не удалось удалить команду',
 	deleteError: 'Попробуйте ещё раз.',
+	cancel: 'Отмена',
+	confirmDelete: 'Удалить',
 } as const;

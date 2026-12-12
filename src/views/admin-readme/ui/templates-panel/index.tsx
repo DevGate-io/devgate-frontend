@@ -3,13 +3,11 @@
 import { Button } from '@mantine/core';
 import { IconPlus } from '@tabler/icons-react';
 import type { FC } from 'react';
-import { useState } from 'react';
 import type { ReadmeTemplateType } from '@/entities/readme';
 import { ConfirmDeleteModal } from '@/shared/ui/confirm-delete-modal';
 import { ContentBuilder } from '@/shared/ui/content-builder';
 import { ADMIN_README_LABELS } from '@/views/admin-readme/constants';
-import { useReadmeTemplateActions } from '@/views/admin-readme/hooks/use-readme-template-actions';
-import type { ReadmeTemplateFormSubmitType } from '@/views/admin-readme/hooks/use-readme-template-form';
+import { useReadmeTemplatesPanel } from '@/views/admin-readme/hooks/use-readme-templates-panel';
 import { TemplateCard } from '@/views/admin-readme/ui/template-card';
 import { TemplateFormModal } from '@/views/admin-readme/ui/template-form-modal';
 import css from './index.module.css';
@@ -19,51 +17,7 @@ type TemplatesPanelProps = {
 };
 
 export const TemplatesPanel: FC<TemplatesPanelProps> = ({ templates }) => {
-	const actions = useReadmeTemplateActions();
-	const [createOpen, setCreateOpen] = useState(false);
-	const [editTemplate, setEditTemplate] = useState<ReadmeTemplateType | null>(
-		null,
-	);
-	const [deleteTarget, setDeleteTarget] = useState<ReadmeTemplateType | null>(
-		null,
-	);
-
-	const handleCreate = async (dto: ReadmeTemplateFormSubmitType) => {
-		try {
-			await actions.create(dto);
-			setCreateOpen(false);
-		} catch {
-			return;
-		}
-	};
-
-	const handleUpdate = async (dto: ReadmeTemplateFormSubmitType) => {
-		if (!editTemplate) {
-			return;
-		}
-		const { isActive, ...rest } = dto;
-		try {
-			await actions.update({
-				id: editTemplate.id,
-				dto: { ...rest, isActive },
-			});
-			setEditTemplate(null);
-		} catch {
-			return;
-		}
-	};
-
-	const handleDelete = async () => {
-		if (!deleteTarget) {
-			return;
-		}
-		try {
-			await actions.remove(deleteTarget.id);
-			setDeleteTarget(null);
-		} catch {
-			return;
-		}
-	};
+	const { state, handlers } = useReadmeTemplatesPanel();
 
 	return (
 		<section className={css.root}>
@@ -76,7 +30,7 @@ export const TemplatesPanel: FC<TemplatesPanelProps> = ({ templates }) => {
 				</div>
 				<Button
 					leftSection={<IconPlus size={16} />}
-					onClick={() => setCreateOpen(true)}
+					onClick={handlers.handleOpenCreate}
 				>
 					{ADMIN_README_LABELS.templates.add}
 				</Button>
@@ -95,8 +49,8 @@ export const TemplatesPanel: FC<TemplatesPanelProps> = ({ templates }) => {
 							<li key={template.id}>
 								<TemplateCard
 									template={template}
-									onEdit={setEditTemplate}
-									onDelete={setDeleteTarget}
+									onEdit={handlers.handleOpenEdit}
+									onDelete={handlers.handleOpenDelete}
 								/>
 							</li>
 						))}
@@ -104,30 +58,30 @@ export const TemplatesPanel: FC<TemplatesPanelProps> = ({ templates }) => {
 				)}
 			</ContentBuilder>
 
-			{createOpen && (
+			{state.createOpen && (
 				<TemplateFormModal
-					opened={createOpen}
-					loading={actions.isCreating}
-					onClose={() => setCreateOpen(false)}
-					onSubmit={handleCreate}
+					opened={state.createOpen}
+					loading={state.isCreating}
+					onClose={handlers.handleCloseCreate}
+					onSubmit={handlers.handleCreate}
 				/>
 			)}
-			{editTemplate && (
+			{state.editTemplate && (
 				<TemplateFormModal
-					key={editTemplate.id}
+					key={state.editTemplate.id}
 					opened
-					template={editTemplate}
-					loading={actions.isUpdating}
-					onClose={() => setEditTemplate(null)}
-					onSubmit={handleUpdate}
+					template={state.editTemplate}
+					loading={state.isUpdating}
+					onClose={handlers.handleCloseEdit}
+					onSubmit={handlers.handleUpdate}
 				/>
 			)}
 			<ConfirmDeleteModal
-				opened={deleteTarget !== null}
-				entityName={deleteTarget?.name ?? ''}
-				loading={actions.isDeleting}
-				onClose={() => setDeleteTarget(null)}
-				onConfirm={() => void handleDelete()}
+				opened={state.deleteTarget !== null}
+				entityName={state.deleteTarget?.name ?? ''}
+				loading={state.isDeleting}
+				onClose={handlers.handleCloseDelete}
+				onConfirm={() => void handlers.handleDelete()}
 			/>
 		</section>
 	);

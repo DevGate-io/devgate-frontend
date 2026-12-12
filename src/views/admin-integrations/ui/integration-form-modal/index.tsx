@@ -1,33 +1,25 @@
 'use client';
 
 import { Button, Modal, Select, Textarea, TextInput } from '@mantine/core';
-import { useForm } from '@mantine/form';
 import type { FC } from 'react';
-import { IntegrationKind, IntegrationStatus } from '@/entities/integration';
 import {
 	ADMIN_INTEGRATIONS_MODAL_LABELS,
 	KIND_OPTIONS,
 	STATUS_OPTIONS,
 } from '@/views/admin-integrations/constants';
+import {
+	type IntegrationFormValuesType,
+	useIntegrationFormModal,
+} from '@/views/admin-integrations/hooks/use-integration-form-modal';
 import css from './index.module.css';
-
-type IntegrationFormValues = {
-	name: string;
-	provider: string;
-	kind: IntegrationKind;
-	status: IntegrationStatus;
-	description: string;
-	configUrl: string;
-	docsUrl: string;
-};
 
 type IntegrationFormModalProps = {
 	opened: boolean;
 	onClose: () => void;
-	onSubmit: (values: IntegrationFormValues) => void;
+	onSubmit: (values: IntegrationFormValuesType) => void;
 	loading?: boolean;
 	mode: 'create' | 'edit';
-	initialValues?: Partial<IntegrationFormValues>;
+	initialValues?: Partial<IntegrationFormValuesType>;
 };
 
 export const IntegrationFormModal: FC<IntegrationFormModalProps> = ({
@@ -38,43 +30,12 @@ export const IntegrationFormModal: FC<IntegrationFormModalProps> = ({
 	mode,
 	initialValues,
 }) => {
-	const form = useForm<IntegrationFormValues>({
-		mode: 'uncontrolled',
-		validateInputOnBlur: true,
-		initialValues: {
-			name: initialValues?.name ?? '',
-			provider: initialValues?.provider ?? '',
-			kind: initialValues?.kind ?? IntegrationKind.SCM,
-			status: initialValues?.status ?? IntegrationStatus.CONNECTED,
-			description: initialValues?.description ?? '',
-			configUrl: initialValues?.configUrl ?? '',
-			docsUrl: initialValues?.docsUrl ?? '',
-		},
-		validate: {
-			name: (value) =>
-				value.trim().length > 0
-					? null
-					: ADMIN_INTEGRATIONS_MODAL_LABELS.name.required,
-			provider: (value) =>
-				value.trim().length > 0
-					? null
-					: ADMIN_INTEGRATIONS_MODAL_LABELS.provider.required,
-			description: (value) =>
-				value.trim().length > 0
-					? null
-					: ADMIN_INTEGRATIONS_MODAL_LABELS.description.required,
-		},
+	const { form, handleSubmit, title, submitLabel } = useIntegrationFormModal({
+		opened,
+		mode,
+		initialValues,
+		onSubmit,
 	});
-
-	const title =
-		mode === 'create'
-			? ADMIN_INTEGRATIONS_MODAL_LABELS.createTitle
-			: ADMIN_INTEGRATIONS_MODAL_LABELS.editTitle;
-
-	const submitLabel =
-		mode === 'create'
-			? ADMIN_INTEGRATIONS_MODAL_LABELS.create
-			: ADMIN_INTEGRATIONS_MODAL_LABELS.save;
 
 	return (
 		<Modal
@@ -84,12 +45,7 @@ export const IntegrationFormModal: FC<IntegrationFormModalProps> = ({
 			radius='xl'
 			size='md'
 		>
-			<form
-				onSubmit={form.onSubmit((values) => {
-					onSubmit(values);
-					form.reset();
-				})}
-			>
+			<form onSubmit={handleSubmit}>
 				<div className={css.fields}>
 					<TextInput
 						{...form.getInputProps('name')}

@@ -1,3 +1,8 @@
+import {
+	README_COMMIT_MODE_LABEL,
+	README_TRIGGER_MODE_LABEL,
+} from '@/entities/readme/labels';
+
 export {
 	README_COMMIT_MODE_LABEL,
 	README_COMMIT_STATUS_LABEL,
@@ -137,3 +142,15 @@ export const README_DOCS_LABELS = {
 
 export const README_TEMPLATE_SECTIONS_HINT =
 	'Обязательные секции через запятую: например, Установка, Запуск';
+
+export const README_TRIGGER_MODE_OPTIONS = Object.entries(
+	README_TRIGGER_MODE_LABEL,
+).map(([value, label]) => ({ value, label }));
+
+export const README_COMMIT_MODE_OPTIONS = Object.entries(
+	README_COMMIT_MODE_LABEL,
+).map(([value, label]) => ({
+	value,
+	label,
+	disabled: value === 'pull_request',
+}));

@@ -7,6 +7,7 @@ import { SummaryTargetType } from '@/entities/summary';
 import { SUMMARY_TARGET_TYPE_LABEL } from '@/entities/summary/labels';
 import type { TeamType } from '@/entities/team';
 import { SUMMARY_CREATE_LABELS } from '@/views/summary-create/constants';
+import { buildTargetOptions } from '@/views/summary-create/lib/build-target-options';
 import { SUMMARY_TARGET_TYPE_OPTIONS } from '@/views/summary-create/models/summary-create-form.constants';
 import type { SummaryCreateFormStateType } from '@/views/summary-create/types';
 
@@ -25,18 +26,12 @@ export const SummaryCreateFormFields: FC<SummaryCreateFormFieldsProps> = ({
 }) => {
 	const targetType = form.values.targetType;
 
-	const targetOptions = (() => {
-		if (targetType === SummaryTargetType.SERVICE) {
-			return services.map((s) => ({ value: s.id, label: s.name }));
-		}
-		if (targetType === SummaryTargetType.TEAM) {
-			return teams.map((t) => ({ value: t.id, label: t.name }));
-		}
-		if (targetType === SummaryTargetType.PROJECT) {
-			return projects.map((p) => ({ value: p.id, label: p.name }));
-		}
-		return [];
-	})();
+	const targetOptions = buildTargetOptions({
+		targetType,
+		services,
+		teams,
+		projects,
+	});
 
 	return (
 		<>

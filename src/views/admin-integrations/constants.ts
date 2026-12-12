@@ -12,6 +12,8 @@ export const ADMIN_INTEGRATIONS_LABELS = {
 	addIntegration: 'Добавить интеграцию',
 	connectButton: 'Подключить',
 	reposButton: 'Репозитории',
+	kindLabel: 'тип',
+	actionsAriaLabel: 'Действия: {name}',
 } as const;
 
 export const KIND_LABEL: Record<IntegrationKind, string> = {

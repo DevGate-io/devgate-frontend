@@ -1,15 +1,11 @@
 'use client';
 
 import { Button } from '@mantine/core';
-import { useEffect, useRef, useState } from 'react';
+import type { FC } from 'react';
 import type { ReadmeGenerationEventType } from '@/entities/readme';
-import { formatDuration } from '@/shared/lib/format-duration';
-import { formatTime } from '@/shared/lib/format-time';
 import { README_DOCS_LABELS } from '@/views/service-detail/ui/docs-tab/constants';
-import { formatGenerationEvent } from './format-event';
+import { useGenerationLog } from '@/views/service-detail/ui/docs-tab/hooks/use-generation-log';
 import styles from './index.module.css';
-
-const STALE_AFTER_MS = 5 * 60 * 1000;
 
 type GenerationLogProps = {
 	events: ReadmeGenerationEventType[];
@@ -26,37 +22,19 @@ const levelClass = {
 	error: styles.levelError,
 } as const;
 
-export const GenerationLog = ({
+export const GenerationLog: FC<GenerationLogProps> = ({
 	events,
 	isActive,
 	since,
 	isLoading,
 	isError,
 	onRetry,
-}: GenerationLogProps) => {
-	const listRef = useRef<HTMLOListElement>(null);
-	const [now, setNow] = useState(Date.now);
-
-	useEffect(() => {
-		if (!isActive) {
-			return;
-		}
-		const timer = window.setInterval(() => setNow(Date.now()), 1000);
-		return () => window.clearInterval(timer);
-	}, [isActive]);
-
-	useEffect(() => {
-		const list = listRef.current;
-		if (list && events.length > 0) {
-			list.scrollTop = list.scrollHeight;
-		}
-	}, [events.length]);
-
-	const lastActivity = events.at(-1)?.createdAt ?? since;
-	const lastActivityAt = Date.parse(lastActivity);
-	const elapsed = now - lastActivityAt;
-	const isStale =
-		isActive && Number.isFinite(lastActivityAt) && elapsed > STALE_AFTER_MS;
+}) => {
+	const { listRef, items, staleLabel, activeHint } = useGenerationLog({
+		events,
+		isActive,
+		since,
+	});
 
 	return (
 		<section aria-labelledby='generation-log-title' className={styles.root}>
@@ -64,11 +42,7 @@ export const GenerationLog = ({
 				<h3 id='generation-log-title' className={styles.title}>
 					{README_DOCS_LABELS.journalTitle}
 				</h3>
-				{isActive ? (
-					<span className={styles.hint}>
-						{README_DOCS_LABELS.journalActiveHint}
-					</span>
-				) : null}
+				{activeHint ? <span className={styles.hint}>{activeHint}</span> : null}
 			</div>
 
 			{isError ? (
@@ -80,39 +54,39 @@ export const GenerationLog = ({
 				</div>
 			) : isLoading ? (
 				<p className={styles.empty}>{README_DOCS_LABELS.journalLoading}</p>
-			) : events.length === 0 ? (
+			) : items.length === 0 ? (
 				<p className={styles.empty}>{README_DOCS_LABELS.journalEmpty}</p>
 			) : (
 				<ol className={styles.list} ref={listRef}>
-					{events.map((event) => (
+					{items.map((item) => (
 						<li
-							key={event.id}
-							className={`${styles.row} ${levelClass[event.level]}`}
+							key={item.id}
+							className={`${styles.row} ${levelClass[item.level]}`}
 						>
-							<time className={styles.time} dateTime={event.createdAt}>
-								{formatTime(event.createdAt)}
+							<time className={styles.time} dateTime={item.dateTime}>
+								{item.time}
 							</time>
 							<span className={styles.message}>
-								{event.level === 'warning' ? (
+								{item.level === 'warning' ? (
 									<span className={styles.warning}>
 										{README_DOCS_LABELS.journalLevelWarning}:{' '}
 									</span>
 								) : null}
-								{event.level === 'error' ? (
+								{item.level === 'error' ? (
 									<span className={styles.error}>
 										{README_DOCS_LABELS.journalLevelError}:{' '}
 									</span>
 								) : null}
-								{formatGenerationEvent(event)}
+								{item.message}
 							</span>
 						</li>
 					))}
 				</ol>
 			)}
 
-			{isStale ? (
+			{staleLabel ? (
 				<p className={styles.stale}>
-					{README_DOCS_LABELS.journalStale} · {formatDuration(elapsed)} —{' '}
+					{README_DOCS_LABELS.journalStale} · {staleLabel} —{' '}
 					{README_DOCS_LABELS.journalStaleHint}
 				</p>
 			) : null}

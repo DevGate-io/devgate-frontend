@@ -57,12 +57,7 @@ export const ProjectHeaderSection: FC<ProjectHeaderSectionProps> = ({
 				title={PROJECT_DETAIL_LABELS.deleteConfirmTitle}
 				size='sm'
 			>
-				<p>
-					{PROJECT_DETAIL_LABELS.deleteConfirmMessage.replace(
-						'{name}',
-						project.name,
-					)}
-				</p>
+				<p>{state.deleteConfirmMessage}</p>
 				<div className={css.modalActions}>
 					<Button
 						variant='subtle'
