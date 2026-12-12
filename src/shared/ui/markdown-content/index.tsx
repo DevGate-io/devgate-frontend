@@ -71,6 +71,7 @@ export const MarkdownContent: FC<MarkdownContentProps> = ({ content }) => {
 				</ul>,
 			);
 			listItems.length = 0;
+			key += 1;
 		}
 	};
 
@@ -80,6 +81,7 @@ export const MarkdownContent: FC<MarkdownContentProps> = ({ content }) => {
 				<p key={key}>{renderInline(paragraph.join(' '), key * 100 + 1)}</p>,
 			);
 			paragraph.length = 0;
+			key += 1;
 		}
 	};
 
