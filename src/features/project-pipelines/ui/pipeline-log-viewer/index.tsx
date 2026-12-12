@@ -1,21 +1,12 @@
 'use client';
 
 import { Badge } from '@mantine/core';
-import { type FC, useEffect, useRef, useState } from 'react';
-import { useQuery } from 'react-query';
+import type { FC } from 'react';
 import type { PipelineJobType } from '@/entities/pipeline';
 import { PROJECT_PIPELINES_LABELS } from '@/features/project-pipelines/constants';
-import {
-	getPipelineStatusBadgeColor,
-	getPipelineStatusLabel,
-	isActiveJobStatus,
-} from '@/features/project-pipelines/lib/pipeline-status';
+import { usePipelineLogViewer } from '@/features/project-pipelines/hooks/use-pipeline-log-viewer';
 import { PipelineStreamStatus } from '@/features/project-pipelines/types';
-import { getPipelineJobLog } from '@/shared/api/pipelines/get-pipeline-job-log';
-import { PIPELINE_QUERY_KEYS } from '@/shared/api/pipelines/query-keys';
 import css from './index.module.css';
-
-const AUTO_SCROLL_THRESHOLD_PX = 40;
 
 type PipelineLogViewerProps = {
 	job: PipelineJobType | null;
@@ -34,53 +25,20 @@ export const PipelineLogViewer: FC<PipelineLogViewerProps> = ({
 	integrationId,
 	project,
 }) => {
-	const [stickToBottom, setStickToBottom] = useState(true);
-	const logRef = useRef<HTMLPreElement>(null);
-
-	const logQuery = useQuery(
-		[PIPELINE_QUERY_KEYS.LOG, integrationId, project, job?.id],
-		() =>
-			getPipelineJobLog({
-				integrationId: integrationId ?? '',
-				project,
-				jobId: job?.id ?? 0,
-			}),
-		{
-			enabled:
-				job !== null && job.status === 'completed' && streamedLog === undefined,
-		},
-	);
-
-	const logText = streamedLog ?? logQuery.data ?? '';
-
-	useEffect(() => {
-		if (stickToBottom && logRef.current && logText.length > 0) {
-			logRef.current.scrollTop = logRef.current.scrollHeight;
-		}
-	}, [logText, stickToBottom]);
-
-	const handleScroll = () => {
-		const logElement = logRef.current;
-
-		if (!logElement) {
-			return;
-		}
-
-		setStickToBottom(
-			logElement.scrollHeight - logElement.scrollTop - logElement.clientHeight <
-				AUTO_SCROLL_THRESHOLD_PX,
-		);
-	};
+	const {
+		logRef,
+		logText,
+		isLoadingLog,
+		isWaitingStream,
+		lineCount,
+		statusLabel,
+		statusColor,
+		handleScroll,
+	} = usePipelineLogViewer({ job, streamedLog, integrationId, project });
 
 	if (!job) {
 		return null;
 	}
-
-	const isJobActive = isActiveJobStatus(job.status);
-	const isLoadingLog = streamedLog === undefined && logQuery.isLoading;
-	const isWaitingStream = isJobActive && !logText;
-	const lineCount = logText ? logText.split('\n').length : 0;
-	const statusLabel = getPipelineStatusLabel(job.status, job.conclusion);
 
 	return (
 		<section
@@ -90,12 +48,7 @@ export const PipelineLogViewer: FC<PipelineLogViewerProps> = ({
 			<header className={css.header}>
 				<div className={css.headerGroup}>
 					<h3 className={css.title}>{job.name}</h3>
-					<Badge
-						variant='light'
-						color={getPipelineStatusBadgeColor(job.status, job.conclusion)}
-						radius='sm'
-						size='xs'
-					>
+					<Badge variant='light' color={statusColor} radius='sm' size='xs'>
 						{statusLabel}
 					</Badge>
 				</div>

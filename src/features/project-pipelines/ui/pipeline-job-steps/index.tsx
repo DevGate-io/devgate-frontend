@@ -1,34 +1,19 @@
 import { Badge } from '@mantine/core';
 import clsx from 'clsx';
 import type { FC } from 'react';
-import type { PipelineJobType, PipelineStepType } from '@/entities/pipeline';
+import type { PipelineJobType } from '@/entities/pipeline';
 import { PROJECT_PIPELINES_LABELS } from '@/features/project-pipelines/constants';
 import {
 	getPipelineStatusBadgeColor,
 	getPipelineStatusLabel,
 } from '@/features/project-pipelines/lib/pipeline-status';
+import { getStepTone } from './get-step-tone';
 import css from './index.module.css';
 
 type PipelineJobStepsProps = {
 	jobs: PipelineJobType[];
 	activeJobId: number | null;
 	onSelectJob: (jobId: number) => void;
-};
-
-const getStepTone = (step: PipelineStepType): string => {
-	if (step.conclusion === 'failure') {
-		return css.toneFailure;
-	}
-
-	if (step.status === 'in_progress') {
-		return css.toneProgress;
-	}
-
-	if (step.status === 'completed') {
-		return css.toneSuccess;
-	}
-
-	return css.toneIdle;
 };
 
 export const PipelineJobSteps: FC<PipelineJobStepsProps> = ({

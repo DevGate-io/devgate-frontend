@@ -2,12 +2,12 @@
 
 import { Select } from '@mantine/core';
 import type { FC } from 'react';
-import { Role, type TeamMemberUserType } from '@/entities/user';
+import type { TeamMemberUserType } from '@/entities/user';
 import {
 	ROLE_OPTIONS,
 	USER_MANAGEMENT_LABELS,
 } from '@/features/user-management/constants';
-import { useUpdateUserRole } from '@/features/user-management/hooks/use-update-user-role';
+import { useUserRoleSelect } from '@/features/user-management/hooks/use-user-role-select';
 
 type UserRoleSelectProps = {
 	user: TeamMemberUserType;
@@ -15,27 +15,12 @@ type UserRoleSelectProps = {
 	className?: string;
 };
 
-const isRole = (value: string): value is Role =>
-	(Object.values(Role) as string[]).includes(value);
-
 export const UserRoleSelect: FC<UserRoleSelectProps> = ({
 	user,
 	size = 'sm',
 	className,
 }) => {
-	const mutation = useUpdateUserRole();
-
-	const handleRoleChange = (value: string | null) => {
-		if (!value || !isRole(value) || value === user.role) {
-			return;
-		}
-
-		mutation.mutate({
-			userId: user.id,
-			role: value,
-			userLabel: user.fullName,
-		});
-	};
+	const { isUpdating, handleRoleChange } = useUserRoleSelect(user);
 
 	return (
 		<Select
@@ -44,7 +29,7 @@ export const UserRoleSelect: FC<UserRoleSelectProps> = ({
 			data={ROLE_OPTIONS}
 			value={user.role}
 			onChange={handleRoleChange}
-			disabled={mutation.isLoading}
+			disabled={isUpdating}
 			allowDeselect={false}
 			radius='md'
 			size={size}

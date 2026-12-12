@@ -3,17 +3,9 @@
 import { Button, Loader } from '@mantine/core';
 import Link from 'next/link';
 import type { FC } from 'react';
-import { useState } from 'react';
 import type { ServiceType } from '@/entities/service';
 import { PROJECT_PIPELINES_LABELS } from '@/features/project-pipelines/constants';
-import { usePipelineRuns } from '@/features/project-pipelines/hooks/use-pipeline-runs';
-import { usePipelineStream } from '@/features/project-pipelines/hooks/use-pipeline-stream';
-import {
-	getActiveRunEntry,
-	getEntryByKey,
-	getEntryKey,
-} from '@/features/project-pipelines/lib/pipeline-runs';
-import { isActiveJobStatus } from '@/features/project-pipelines/lib/pipeline-status';
+import { useProjectPipelines } from '@/features/project-pipelines/hooks/use-project-pipelines';
 import { PipelineJobSteps } from '@/features/project-pipelines/ui/pipeline-job-steps';
 import { PipelineLogViewer } from '@/features/project-pipelines/ui/pipeline-log-viewer';
 import { PipelineRunHeader } from '@/features/project-pipelines/ui/pipeline-run-header';
@@ -27,39 +19,20 @@ type ProjectPipelinesProps = {
 };
 
 export const ProjectPipelines: FC<ProjectPipelinesProps> = ({ services }) => {
-	const { entries, isLoading, isError, hasRepos, hasMatchingIntegration } =
-		usePipelineRuns(services);
-
-	const [selectedKey, setSelectedKey] = useState<string | null>(null);
-	const [activeJobId, setActiveJobId] = useState<number | null>(null);
-
-	const selectedEntry =
-		getEntryByKey(entries, selectedKey) ??
-		getActiveRunEntry(entries) ??
-		entries[0] ??
-		null;
-
-	const stream = usePipelineStream({
-		integrationId: selectedEntry?.integrationId ?? null,
-		project: selectedEntry?.path ?? '',
-		runId: selectedEntry?.run.id ?? null,
-	});
-
-	const jobs = stream.jobs;
-	const activeJob =
-		jobs.find((job) => job.id === activeJobId) ??
-		jobs.find((job) => isActiveJobStatus(job.status)) ??
-		jobs[0] ??
-		null;
-
-	const handleRunChange = (key: string | null) => {
-		setSelectedKey(key);
-		setActiveJobId(null);
-	};
-
-	const handleSelectJob = (jobId: number) => {
-		setActiveJobId(jobId);
-	};
+	const {
+		entries,
+		isLoading,
+		isError,
+		hasRepos,
+		hasMatchingIntegration,
+		selectedEntry,
+		selectedEntryKey,
+		stream,
+		jobs,
+		activeJob,
+		handleRunChange,
+		handleSelectJob,
+	} = useProjectPipelines(services);
 
 	if (!hasRepos) {
 		return (
@@ -114,7 +87,7 @@ export const ProjectPipelines: FC<ProjectPipelinesProps> = ({ services }) => {
 			<header className={css.head}>
 				<PipelineRunSelect
 					entries={entries}
-					value={getEntryKey(selectedEntry)}
+					value={selectedEntryKey}
 					onChange={handleRunChange}
 				/>
 			</header>
