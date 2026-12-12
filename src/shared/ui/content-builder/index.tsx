@@ -4,6 +4,7 @@ import { EmptyState } from '@/shared/ui/empty-state';
 import { ErrorState } from '@/shared/ui/error-state';
 import { CONTENT_BUILDER_LABELS } from './constants';
 import css from './index.module.css';
+import { isEmptyContent } from './lib';
 
 export type EmptyStateContentType = {
 	title?: string;
@@ -61,15 +62,7 @@ export const ContentBuilder = <TData,>({
 		/>
 	);
 
-	if (data == null) {
-		return emptyNode;
-	}
-
-	const isDataEmpty = isEmpty
-		? isEmpty(data)
-		: Array.isArray(data) && data.length === 0;
-
-	if (isDataEmpty) {
+	if (data == null || isEmptyContent(data, isEmpty)) {
 		return emptyNode;
 	}
 

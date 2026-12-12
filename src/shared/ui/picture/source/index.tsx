@@ -1,5 +1,6 @@
 import type { MEDIA_QUERIES } from '@/shared/config/media-queries';
 import type { RetinaImageProps } from '@/shared/types/picture.types';
+import { buildSrcSet } from '../lib';
 
 type SourceProps = {
 	source: RetinaImageProps;
@@ -11,17 +12,11 @@ export const Source = ({ source, mediaQuery }: SourceProps) => {
 
 	const type = source.x1.split('.').pop();
 
-	if (mediaQuery) {
-		const srcSet = source.x2
-			? `${source.x1} 1x, ${source.x2} 2x`
-			: `${source.x1}`;
-
-		return <source srcSet={srcSet} media={mediaQuery} type={`image/${type}`} />;
-	} else {
-		const srcSet = source.x2
-			? `${source.x1} 1x, ${source.x2} 2x`
-			: `${source.x1}`;
-
-		return <source srcSet={srcSet} type={`image/${type}`} />;
-	}
+	return (
+		<source
+			srcSet={buildSrcSet(source)}
+			media={mediaQuery}
+			type={`image/${type}`}
+		/>
+	);
 };

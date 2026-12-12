@@ -1,8 +1,8 @@
 import clsx from 'clsx';
 import type { ComponentProps, FC } from 'react';
-import { MEDIA_QUERIES } from '@/shared/config/media-queries';
 import type { ImageProps } from '@/shared/types/picture.types';
 import css from './index.module.css';
+import { buildPictureSources, getFallbackSrc } from './lib';
 import { Source } from './source';
 
 export type PosterImageProps = {
@@ -23,54 +23,22 @@ export const Picture: FC<PictureProps> = ({
 	className,
 	imageProps,
 	loading = 'lazy',
-	...props
 }) => {
 	if (!poster) return null;
 
-	const fallbackSrc =
-		poster?.original?.desktop?.x1 ||
-		poster?.original?.desktop?.x2 ||
-		poster?.original?.mobile?.x1 ||
-		poster?.original?.mobile?.x2 ||
-		poster?.original?.tablet?.x1 ||
-		poster?.original?.tablet?.x2;
+	const fallbackSrc = getFallbackSrc(poster.original);
+	const sources = buildPictureSources(poster);
 
 	return (
-		<picture className={clsx(css.root, className)} {...props}>
-			{poster?.webp?.mobile && (
-				<Source
-					source={poster?.webp?.mobile}
-					mediaQuery={MEDIA_QUERIES.mobile}
-				/>
-			)}
-			{poster?.webp?.tablet && (
-				<Source
-					source={poster?.webp?.tablet}
-					mediaQuery={MEDIA_QUERIES.tablet}
-				/>
-			)}
-			{poster?.webp?.desktop && <Source source={poster?.webp?.desktop} />}
-
-			{poster?.original?.mobile && (
-				<Source
-					source={poster?.original?.mobile}
-					mediaQuery={MEDIA_QUERIES.mobile}
-				/>
-			)}
-			{poster?.original?.tablet && (
-				<Source
-					source={poster?.original?.tablet}
-					mediaQuery={MEDIA_QUERIES.tablet}
-				/>
-			)}
-			{poster?.original?.desktop && (
-				<Source source={poster?.original?.desktop} />
-			)}
+		<picture className={clsx(css.root, className)}>
+			{sources.map(({ key, source, mediaQuery }) => (
+				<Source key={key} source={source} mediaQuery={mediaQuery} />
+			))}
 
 			<img
 				src={fallbackSrc}
 				className={css.image}
-				alt={`${poster.alt ?? 'img'}`}
+				alt={poster.alt ?? 'img'}
 				loading={loading}
 				{...imageProps}
 			/>

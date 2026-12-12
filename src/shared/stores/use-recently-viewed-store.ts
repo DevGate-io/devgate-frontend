@@ -10,7 +10,6 @@ const RECENTLY_VIEWED_LIMIT = 6;
 export type RecentlyViewedServiceType = {
 	id: string;
 	name: string;
-	// Optional: entries persisted before health was tracked don't have it.
 	health?: ServiceHealth;
 	viewedAt: string;
 };

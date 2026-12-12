@@ -7,6 +7,7 @@ import {
 	HEALTH_TILE_LABEL,
 } from '@/shared/ui/health-summary-panel/constants';
 import css from './index.module.css';
+import { buildHealthSegments } from './lib';
 
 type HealthSummaryPanelProps = {
 	summary: HealthSummaryType;
@@ -28,24 +29,21 @@ export const HealthSummaryPanel: FC<HealthSummaryPanelProps> = ({
 		);
 	}
 
+	const segments = buildHealthSegments(summary);
+
 	return (
 		<section className={css.root}>
 			<h2 className={css.title}>{title}</h2>
 
 			<div className={css.bar} aria-hidden='true'>
-				{HEALTH_ORDER.map((health) => {
-					const value = summary.counts[health];
-					if (value === 0) return null;
-					const widthPercent = (value / summary.total) * 100;
-					return (
-						<span
-							key={health}
-							className={css.barSegment}
-							data-health={health}
-							style={{ inlineSize: `${widthPercent}%` }}
-						/>
-					);
-				})}
+				{segments.map(({ health, widthPercent }) => (
+					<span
+						key={health}
+						className={css.barSegment}
+						data-health={health}
+						style={{ inlineSize: `${widthPercent}%` }}
+					/>
+				))}
 			</div>
 
 			<dl className={css.tiles}>

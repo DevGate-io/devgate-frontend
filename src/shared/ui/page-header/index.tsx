@@ -2,8 +2,8 @@
 
 import { ActionIcon, Group } from '@mantine/core';
 import { ArrowLeftIcon } from '@phosphor-icons/react';
-import { useRouter } from 'next/navigation';
 import type { FC, ReactNode } from 'react';
+import { usePageHeader } from './hooks/use-page-header';
 import css from './index.module.css';
 
 type PageHeaderProps = {
@@ -19,13 +19,13 @@ export const PageHeader: FC<PageHeaderProps> = ({
 	actions,
 	withBackButton = true,
 }) => {
-	const router = useRouter();
+	const { handleBack } = usePageHeader();
 
 	return (
 		<header className={css.root}>
 			<Group gap={20}>
 				{withBackButton && (
-					<ActionIcon variant='transparent' onClick={router.back}>
+					<ActionIcon variant='transparent' onClick={handleBack}>
 						<ArrowLeftIcon />
 					</ActionIcon>
 				)}

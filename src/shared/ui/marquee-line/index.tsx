@@ -1,7 +1,6 @@
 import cx from 'clsx';
 import type { ReactNode } from 'react';
-import { useRef } from 'react';
-
+import { getMarqueeAnimationParams } from './get-marquee-animation-params';
 import css from './index.module.css';
 
 type MarqueeLineProps = {
@@ -17,23 +16,10 @@ export const MarqueeLine = ({
 	className,
 	reverse,
 }: MarqueeLineProps) => {
-	const lineRef = useRef<HTMLDivElement>(null);
-
-	const animationParams = {
-		leftPart: {
-			animationDuration: `${speed}s`,
-			animationDelay: `-${speed}s`,
-			animationDirection: reverse ? 'reverse' : 'normal',
-		},
-		rightPart: {
-			animationDuration: `${speed}s`,
-			animationDelay: `-${speed / 2}s`,
-			animationDirection: reverse ? 'reverse' : 'normal',
-		},
-	};
+	const animationParams = getMarqueeAnimationParams(speed, reverse);
 
 	return (
-		<div className={cx(css.root, className)} ref={lineRef}>
+		<div className={cx(css.root, className)}>
 			<div className={css.leftPart} style={animationParams.leftPart}>
 				{children}
 			</div>

@@ -1,10 +1,13 @@
 import { VisuallyHidden } from '@mantine/core';
 import clsx from 'clsx';
 import type { FC } from 'react';
+import {
+	type DiffLineKind,
+	type DiffLineType,
+	useDiffView,
+} from '@/shared/hooks/use-diff-view';
 import { DIFF_LINE_MARKERS, DIFF_VIEW_LABELS } from './constants';
 import css from './index.module.css';
-import type { DiffLineKind, DiffLineType } from './parse-unified-diff';
-import { parseUnifiedDiff } from './parse-unified-diff';
 
 export type DiffViewProps = {
 	diff: string;
@@ -48,7 +51,7 @@ const DiffLine: FC<{ line: DiffLineType }> = ({ line }) => {
 };
 
 export const DiffView: FC<DiffViewProps> = ({ diff }) => {
-	const parsed = parseUnifiedDiff(diff);
+	const parsed = useDiffView(diff);
 
 	if (parsed.lines.length === 0) {
 		return null;

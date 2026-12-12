@@ -1,3 +1,5 @@
+'use client';
+
 const HUNK_HEADER_RE = /^@@ -(\d+)(?:,\d+)? \+(\d+)(?:,\d+)? @@/;
 
 export type DiffLineKind = 'file' | 'hunk' | 'add' | 'del' | 'context' | 'meta';
@@ -15,7 +17,7 @@ export type ParsedDiffType = {
 	removed: number;
 };
 
-export const parseUnifiedDiff = (diff: string): ParsedDiffType => {
+const parseUnifiedDiff = (diff: string): ParsedDiffType => {
 	const lines: DiffLineType[] = [];
 	let added = 0;
 	let removed = 0;
@@ -91,3 +93,5 @@ export const parseUnifiedDiff = (diff: string): ParsedDiffType => {
 
 	return { lines, added, removed };
 };
+
+export const useDiffView = (diff: string) => parseUnifiedDiff(diff);

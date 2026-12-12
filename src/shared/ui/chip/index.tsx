@@ -1,19 +1,15 @@
 import cx from 'clsx';
 import type { ComponentProps } from 'react';
 
+import type { ChipVariant } from './constants';
+import { CHIP_COLOR_CLASS } from './constants';
 import css from './index.module.css';
-
-type ChipVariant = 'primary';
 
 type ChipCustomProps = {
 	color?: ChipVariant;
 };
 
 type ChipProps = ComponentProps<'input'> & ChipCustomProps;
-
-const colors = {
-	primary: css.primary,
-};
 
 export const Chip = ({
 	className,
@@ -22,14 +18,12 @@ export const Chip = ({
 	color = 'primary',
 	...props
 }: ChipProps) => {
-	const classNames = cx(css.root, className, {
-		[colors[color]]: color,
-	});
+	const classNames = cx(css.root, className, CHIP_COLOR_CLASS[color]);
 
 	return (
 		<label className={css.label}>
-			<input className={cx(css.input)} type={type} {...props} />
-			<div className={cx(css.root, classNames)}>{children}</div>
+			<input className={css.input} type={type} {...props} />
+			<div className={classNames}>{children}</div>
 		</label>
 	);
 };
