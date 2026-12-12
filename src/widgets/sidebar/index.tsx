@@ -1,8 +1,7 @@
 'use client';
 
-import { useFeatureFlags } from '@/shared/config/app-providers/feature-flags-provider';
-import { SIDEBAR_SECTIONS } from '@/widgets/sidebar/constants';
 import { useIsSidebarCollapsed } from '@/widgets/sidebar/hooks/use-is-sidebar-collapsed';
+import { useSidebarSections } from '@/widgets/sidebar/hooks/use-sidebar-sections';
 import { Brand } from '@/widgets/sidebar/ui/brand';
 import { NavItem } from '@/widgets/sidebar/ui/nav-item';
 import { RecentlyViewedSection } from '@/widgets/sidebar/ui/recently-viewed-section';
@@ -15,13 +14,13 @@ export { MobileBackdrop } from '@/widgets/sidebar/ui/mobile-backdrop';
 // itself is a plain layout container — a nested <nav> would duplicate it.
 export const Sidebar = () => {
 	const isCollapsed = useIsSidebarCollapsed();
-	const featureFlags = useFeatureFlags();
+	const { sections } = useSidebarSections();
 
 	return (
 		<div className={css.root} data-collapsed={isCollapsed || undefined}>
 			<Brand isCollapsed={isCollapsed} />
 
-			{SIDEBAR_SECTIONS.map((section) => (
+			{sections.map((section) => (
 				<section
 					key={section.id}
 					className={css.section}
@@ -29,20 +28,16 @@ export const Sidebar = () => {
 				>
 					<h2 className={css.title}>{section.label}</h2>
 					<ul className={css.list}>
-						{section.items
-							.filter(
-								(item) => !item.featureFlag || featureFlags[item.featureFlag],
-							)
-							.map((item) => (
-								<li key={item.id}>
-									<NavItem
-										href={item.href}
-										label={item.label}
-										icon={item.icon}
-										isCollapsed={isCollapsed}
-									/>
-								</li>
-							))}
+						{section.items.map((item) => (
+							<li key={item.id}>
+								<NavItem
+									href={item.href}
+									label={item.label}
+									icon={item.icon}
+									isCollapsed={isCollapsed}
+								/>
+							</li>
+						))}
 					</ul>
 				</section>
 			))}

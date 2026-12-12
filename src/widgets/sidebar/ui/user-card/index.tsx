@@ -4,12 +4,9 @@ import { Menu } from '@mantine/core';
 import { SignOutIcon, UserCircleIcon } from '@phosphor-icons/react';
 import Link from 'next/link';
 import type { FC } from 'react';
-import { useLogout } from '@/features/logout/hooks/use-logout';
-import { useCurrentUser } from '@/shared/config/app-providers/auth-provider';
 import { pageConfig } from '@/shared/config/page.config';
-import { getUserInitials } from '@/shared/lib/get-user-initials';
-import { useSidebarStore } from '@/shared/stores/sidebar';
-import { ROLE_LABELS, SIDEBAR_LABELS } from '@/widgets/sidebar/constants';
+import { SIDEBAR_LABELS } from '@/widgets/sidebar/constants';
+import { useUserCard } from '@/widgets/sidebar/hooks/use-user-card';
 import css from './index.module.css';
 
 type UserCardProps = {
@@ -17,17 +14,8 @@ type UserCardProps = {
 };
 
 export const UserCard: FC<UserCardProps> = ({ isCollapsed }) => {
-	const { user } = useCurrentUser();
-	const { handleLogout } = useLogout();
-	const closeMobile = useSidebarStore((state) => state.closeMobile);
-
-	const initials = getUserInitials(user);
-	const fullName = user?.fullName ?? SIDEBAR_LABELS.userMenu.fallbackName;
-	const roleLabel = user ? ROLE_LABELS[user.role] : null;
-
-	const handleProfileClick = () => {
-		closeMobile();
-	};
+	const { initials, fullName, roleLabel, handleLogout, handleProfileClick } =
+		useUserCard();
 
 	return (
 		<Menu position='top-start' shadow='md' width={220}>

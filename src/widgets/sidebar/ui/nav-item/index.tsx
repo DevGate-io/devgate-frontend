@@ -3,10 +3,8 @@
 import type { Icon } from '@phosphor-icons/react';
 import clsx from 'clsx';
 import Link from 'next/link';
-import { usePathname } from 'next/navigation';
 import type { FC } from 'react';
-import { useSidebarStore } from '@/shared/stores/sidebar';
-import { isActiveHref } from '@/widgets/sidebar/lib/is-active';
+import { useNavItem } from '@/widgets/sidebar/hooks/use-nav-item';
 import css from './index.module.css';
 
 type NavItemProps = {
@@ -22,13 +20,7 @@ export const NavItem: FC<NavItemProps> = ({
 	icon: ItemIcon,
 	isCollapsed,
 }) => {
-	const pathname = usePathname();
-	const isActive = isActiveHref(pathname, href);
-	const closeMobile = useSidebarStore((state) => state.closeMobile);
-
-	const handleClick = () => {
-		closeMobile();
-	};
+	const { isActive, handleClick } = useNavItem(href);
 
 	return (
 		<Link
