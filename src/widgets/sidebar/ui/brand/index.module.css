@@ -20,7 +20,6 @@
 	block-size: 38px;
 	background: var(--devgate-accent-gradient);
 	border-radius: 12px;
-	box-shadow: var(--devgate-accent-glow);
 }
 
 .mark svg {
