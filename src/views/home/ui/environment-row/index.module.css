@@ -14,7 +14,10 @@
 
 .root[data-tone="sky"] {
 	--tone-base: var(--mantine-color-sky-5);
-	--tone-ink: light-dark(var(--mantine-color-sky-8), var(--mantine-color-sky-2));
+	--tone-ink: light-dark(
+		var(--mantine-color-sky-8),
+		var(--mantine-color-sky-2)
+	);
 }
 
 .root[data-tone="peach"] {
