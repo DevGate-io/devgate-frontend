@@ -31,7 +31,8 @@ export const useGenerationDetailModal = ({
 		serviceId,
 		onRetried: onClose,
 	});
-	const generation = query.data;
+	const generation =
+		query.data?.serviceId === serviceId ? query.data : undefined;
 	const status = generation?.status;
 	const activeStatus: 'queued' | 'running' | null =
 		status === 'queued' || status === 'running' ? status : null;
@@ -174,7 +175,7 @@ export const useGenerationDetailModal = ({
 			canCancel,
 			canRetry,
 			isLoading: query.isLoading,
-			isError: query.isError,
+			isError: query.isError || (query.data !== undefined && !generation),
 			events: eventsQuery.data ?? [],
 			isEventsLoading: eventsQuery.isLoading,
 			isEventsError: eventsQuery.isError,

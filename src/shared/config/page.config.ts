@@ -8,6 +8,13 @@ const USERS = '/users';
 const SUMMARIES = '/summaries';
 const SETUP = '/setup';
 
+export const CATALOG_SERVICE_PARAMS = {
+	tab: 'tab',
+	generation: 'generation',
+} as const;
+
+export const CATALOG_SERVICE_DOCS_TAB = 'docs';
+
 export const pageConfig = {
 	base: '/',
 	auth: {
@@ -22,6 +29,13 @@ export const pageConfig = {
 		list: CATALOG,
 		newService: `${CATALOG}/new`,
 		service: (id: string) => `${CATALOG}/${id}`,
+		serviceDocs: (id: string, generationId: string) => {
+			const query = new URLSearchParams({
+				[CATALOG_SERVICE_PARAMS.tab]: CATALOG_SERVICE_DOCS_TAB,
+				[CATALOG_SERVICE_PARAMS.generation]: generationId,
+			});
+			return `${CATALOG}/${encodeURIComponent(id)}?${query}`;
+		},
 		serviceEdit: (id: string) => `${CATALOG}/${id}/edit`,
 	},
 	teams: {

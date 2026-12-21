@@ -11,6 +11,7 @@ import {
 	SERVICE_DETAIL_LABELS,
 	SERVICE_DETAIL_TABS,
 } from '@/views/service-detail/constants';
+import { useServiceDetailNavigation } from '@/views/service-detail/hooks/use-service-detail-navigation';
 import type { ServiceGraphType } from '@/views/service-detail/lib/compute-service-graph';
 import { DependenciesTab } from '@/views/service-detail/ui/dependencies-tab';
 import { DocsTab } from '@/views/service-detail/ui/docs-tab';
@@ -36,6 +37,9 @@ export const ServiceDetailView: FC<ServiceDetailViewProps> = ({
 	ownerTeam,
 	project,
 }) => {
+	const { tab, generationId, handleTabChange, handleCloseGeneration } =
+		useServiceDetailNavigation();
+
 	useEffect(() => {
 		useRecentlyViewedStore
 			.getState()
@@ -47,7 +51,8 @@ export const ServiceDetailView: FC<ServiceDetailViewProps> = ({
 			<ServiceHeaderSection service={service} />
 
 			<Tabs
-				defaultValue={SERVICE_DETAIL_TABS.overview}
+				value={tab}
+				onChange={handleTabChange}
 				className={css.tabs}
 				keepMounted={false}
 			>
@@ -86,7 +91,12 @@ export const ServiceDetailView: FC<ServiceDetailViewProps> = ({
 				</Tabs.Panel>
 
 				<Tabs.Panel value={SERVICE_DETAIL_TABS.docs} pt='md'>
-					<DocsTab serviceId={service.id} docsUrl={service.docsUrl} />
+					<DocsTab
+						serviceId={service.id}
+						docsUrl={service.docsUrl}
+						linkedGenerationId={generationId}
+						onCloseLinkedGeneration={handleCloseGeneration}
+					/>
 				</Tabs.Panel>
 
 				<Tabs.Panel value={SERVICE_DETAIL_TABS.dependencies} pt='md'>

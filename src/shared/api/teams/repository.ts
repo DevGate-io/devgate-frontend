@@ -10,7 +10,10 @@ import type {
 import { API_URLS } from '@/shared/config/api-urls';
 
 export const teamsRepository = {
-	async list(filters: TeamsFiltersType = {}): Promise<TeamType[]> {
+	async list(
+		filters: TeamsFiltersType = {},
+		options: { throwOnError?: boolean } = {},
+	): Promise<TeamType[]> {
 		try {
 			const response = await apiClient.get<TeamType[]>(API_URLS.teams, {
 				params: filters,
@@ -18,6 +21,9 @@ export const teamsRepository = {
 
 			return response.data;
 		} catch (error) {
+			if (options.throwOnError) {
+				throw error;
+			}
 			console.error(error);
 			return [];
 		}

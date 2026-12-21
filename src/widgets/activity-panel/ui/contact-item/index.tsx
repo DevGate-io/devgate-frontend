@@ -1,43 +1,34 @@
-import { VisuallyHidden } from '@mantine/core';
+import { Avatar } from '@mantine/core';
+import Link from 'next/link';
 import type { FC } from 'react';
-import { ACTIVITY_PANEL_LABELS } from '@/widgets/activity-panel/constants';
-import { getToneStyle } from '@/widgets/activity-panel/lib/get-tone-style';
-import type { ActivityToneType } from '@/widgets/activity-panel/types';
+import { pageConfig } from '@/shared/config/page.config';
+import type { ContactItemType } from '@/widgets/activity-panel/types';
 import css from './index.module.css';
 
 type ContactItemProps = {
-	name: string;
-	role: string;
-	initials: string;
-	tone: ActivityToneType;
-	isOnline: boolean;
+	contact: ContactItemType;
 };
 
-export const ContactItem: FC<ContactItemProps> = ({
-	name,
-	role,
-	initials,
-	tone,
-	isOnline,
-}) => {
-	const presenceLabel = isOnline
-		? ACTIVITY_PANEL_LABELS.online
-		: ACTIVITY_PANEL_LABELS.offline;
-
+export const ContactItem: FC<ContactItemProps> = ({ contact }) => {
 	return (
 		<article className={css.root}>
-			<span
-				className={css.avatar}
-				data-online={isOnline}
-				style={getToneStyle(tone)}
+			<Avatar
+				component='span'
+				name={contact.name}
+				color='initials'
+				size='md'
+				radius='xl'
 				aria-hidden='true'
-			>
-				{initials}
-			</span>
+			/>
 			<p className={css.text}>
-				<span className={css.name}>{name}</span>
-				<span className={css.role}>{role}</span>
-				<VisuallyHidden>{presenceLabel}</VisuallyHidden>
+				<Link
+					className={css.name}
+					href={pageConfig.users.user(contact.id)}
+					prefetch={false}
+				>
+					{contact.name}
+				</Link>
+				<span className={css.teams}>{contact.teamNames}</span>
 			</p>
 		</article>
 	);

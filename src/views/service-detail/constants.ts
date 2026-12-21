@@ -1,3 +1,5 @@
+import { CATALOG_SERVICE_DOCS_TAB } from '@/shared/config/page.config';
+
 export const SERVICE_DETAIL_LABELS = {
 	tabOverview: 'Обзор',
 	tabPipeline: 'Pipeline',
@@ -43,7 +45,7 @@ export const SERVICE_DETAIL_LABELS = {
 export const SERVICE_DETAIL_TABS = {
 	overview: 'overview',
 	pipeline: 'pipeline',
-	docs: 'docs',
+	docs: CATALOG_SERVICE_DOCS_TAB,
 	dependencies: 'dependencies',
 } as const;
 

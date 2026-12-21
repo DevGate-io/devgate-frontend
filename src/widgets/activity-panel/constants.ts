@@ -10,8 +10,6 @@ import {
 	XCircleIcon,
 } from '@phosphor-icons/react';
 import type {
-	ActivityItemType,
-	ContactItemType,
 	NotificationAppearanceRuleType,
 	NotificationAppearanceType,
 } from '@/widgets/activity-panel/types';
@@ -23,10 +21,14 @@ export const ACTIVITY_PANEL_LABELS = {
 	unreadCount: 'Непрочитанных: ',
 	unread: 'Непрочитанное',
 	activities: 'Активность',
+	activitiesEmpty: 'У вас пока нет событий.',
+	activitiesError: 'Не удалось загрузить активность',
 	contacts: 'Команда',
-	online: 'В сети',
-	offline: 'Не в сети',
+	contactsEmpty: 'В ваших командах пока нет коллег.',
+	contactsError: 'Не удалось загрузить команду',
 } as const;
+
+export const RECENT_ACTIVITY_LIMIT = 5;
 
 export const NOTIFICATION_ICON_SIZE = 18;
 
@@ -51,64 +53,3 @@ export const DEFAULT_NOTIFICATION_APPEARANCE: NotificationAppearanceType = {
 	tone: 'lavender',
 	icon: BellIcon,
 };
-
-// TODO(mock-data): no per-user audit feed endpoint yet — replace ACTIVITIES with real audit events
-export const ACTIVITIES: ActivityItemType[] = [
-	{
-		id: 'activity-orders-worker',
-		text: 'Вы зарегистрировали сервис orders-worker',
-		occurredAt: '2026-05-03T10:42:00+03:00',
-		occurredAtLabel: 'сегодня, 10:42',
-		tone: 'lavender',
-	},
-	{
-		id: 'activity-template-nodejs',
-		text: 'Шаблон nodejs-service использован 3 раза',
-		occurredAt: '2026-05-02T18:00:00+03:00',
-		occurredAtLabel: 'вчера',
-		tone: 'sky',
-	},
-	{
-		id: 'activity-platform-owners',
-		text: 'Команда Platform добавила 2 новых владельцев',
-		occurredAt: '2026-05-01T12:00:00+03:00',
-		occurredAtLabel: '2 дня назад',
-		tone: 'mint',
-	},
-];
-
-// TODO(mock-data): no org members/presence API yet — replace CONTACTS (incl. isOnline) with real team members
-export const CONTACTS: ContactItemType[] = [
-	{
-		id: 'contact-anna-ivanova',
-		name: 'Анна Иванова',
-		role: 'Platform Lead',
-		initials: 'АИ',
-		tone: 'lavender',
-		isOnline: true,
-	},
-	{
-		id: 'contact-denis-kravtsov',
-		name: 'Денис Кравцов',
-		role: 'SRE',
-		initials: 'ДК',
-		tone: 'sky',
-		isOnline: true,
-	},
-	{
-		id: 'contact-olga-petrova',
-		name: 'Ольга Петрова',
-		role: 'QA Lead',
-		initials: 'ОП',
-		tone: 'mint',
-		isOnline: true,
-	},
-	{
-		id: 'contact-mikhail-orlov',
-		name: 'Михаил Орлов',
-		role: 'Tech Lead',
-		initials: 'МО',
-		tone: 'peach',
-		isOnline: false,
-	},
-];

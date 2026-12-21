@@ -5,20 +5,17 @@ export type ActivityToneType = 'lavender' | 'sky' | 'mint' | 'peach';
 export type NotificationToneType = ActivityToneType | 'danger';
 
 export type ActivityItemType = {
-	id: string;
+	id: number;
 	text: string;
 	occurredAt: string;
 	occurredAtLabel: string;
-	tone: ActivityToneType;
+	tone: NotificationToneType;
 };
 
 export type ContactItemType = {
 	id: string;
 	name: string;
-	role: string;
-	initials: string;
-	tone: ActivityToneType;
-	isOnline: boolean;
+	teamNames: string;
 };
 
 export type NotificationAppearanceType = {

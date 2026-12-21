@@ -55,7 +55,10 @@ export const useAddMemberForm = (
 					message: TEAM_DETAIL_LABELS.memberAddedMessage,
 				});
 
-				await queryClient.invalidateQueries([TEAM_QUERY_KEYS.DETAIL, teamId]);
+				await Promise.all([
+					queryClient.invalidateQueries([TEAM_QUERY_KEYS.DETAIL, teamId]),
+					queryClient.invalidateQueries([TEAM_QUERY_KEYS.LIST]),
+				]);
 
 				form.reset();
 				onClose();

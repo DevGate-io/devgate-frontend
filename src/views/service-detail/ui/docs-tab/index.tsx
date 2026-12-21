@@ -17,10 +17,21 @@ import css from './index.module.css';
 type DocsTabProps = {
 	serviceId: string;
 	docsUrl?: string;
+	linkedGenerationId: string | null;
+	onCloseLinkedGeneration: () => void;
 };
 
-export const DocsTab: FC<DocsTabProps> = ({ serviceId, docsUrl }) => {
-	const { state, handlers } = useDocsTab(serviceId);
+export const DocsTab: FC<DocsTabProps> = ({
+	serviceId,
+	docsUrl,
+	linkedGenerationId,
+	onCloseLinkedGeneration,
+}) => {
+	const { state, handlers } = useDocsTab(
+		serviceId,
+		linkedGenerationId,
+		onCloseLinkedGeneration,
+	);
 
 	if (state.isLoading) {
 		return (

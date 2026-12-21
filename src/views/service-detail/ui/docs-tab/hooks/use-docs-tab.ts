@@ -3,7 +3,11 @@
 import { useState } from 'react';
 import { useReadmeDocs } from '@/views/service-detail/ui/docs-tab/hooks/use-readme-docs';
 
-export const useDocsTab = (serviceId: string) => {
+export const useDocsTab = (
+	serviceId: string,
+	linkedGenerationId: string | null,
+	onCloseLinkedGeneration: () => void,
+) => {
 	const docs = useReadmeDocs(serviceId);
 	const [settingsOpen, setSettingsOpen] = useState(false);
 	const [generateOpen, setGenerateOpen] = useState(false);
@@ -21,7 +25,7 @@ export const useDocsTab = (serviceId: string) => {
 			...docs,
 			settingsOpen,
 			generateOpen,
-			generationId,
+			generationId: linkedGenerationId ?? generationId,
 			pendingReviews,
 			isGenerateDisabled,
 		},
@@ -31,7 +35,12 @@ export const useDocsTab = (serviceId: string) => {
 			openGenerate: () => setGenerateOpen(true),
 			closeGenerate: () => setGenerateOpen(false),
 			openGeneration: (id: string) => setGenerationId(id),
-			closeGeneration: () => setGenerationId(null),
+			closeGeneration: () => {
+				setGenerationId(null);
+				if (linkedGenerationId) {
+					onCloseLinkedGeneration();
+				}
+			},
 		},
 	};
 };

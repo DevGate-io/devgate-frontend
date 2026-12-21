@@ -13,10 +13,11 @@ export type NotificationType = {
 	// Raw string, not `AuditAction` — the backend consumer intentionally treats
 	// action as an untyped string so new event types never require a fix here.
 	action: string;
-	targetType?: string;
-	targetLabel?: string;
+	targetType?: string | null;
+	targetId?: string | null;
+	targetLabel?: string | null;
 	delivered: boolean;
-	readAt?: string;
+	readAt?: string | null;
 	createdAt: string;
 };
 

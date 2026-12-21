@@ -1,14 +1,15 @@
-import { VisuallyHidden } from '@mantine/core';
+import { ActionIcon, VisuallyHidden } from '@mantine/core';
+import { CheckIcon } from '@phosphor-icons/react';
+import Link from 'next/link';
 import type { FC } from 'react';
 import type { NotificationType } from '@/entities/notification';
-import { formatRelativeTime } from '@/shared/lib/format-relative-time';
 import {
 	ACTIVITY_PANEL_LABELS,
 	NOTIFICATION_ICON_SIZE,
 } from '@/widgets/activity-panel/constants';
-import { formatNotificationText } from '@/widgets/activity-panel/lib/format-notification-text';
-import { getNotificationAppearance } from '@/widgets/activity-panel/lib/get-notification-appearance';
 import { getToneStyle } from '@/widgets/activity-panel/lib/get-tone-style';
+import { NOTIFICATION_LABELS } from '@/widgets/activity-panel/notification-constants';
+import { useNotificationItem } from './hooks/use-notification-item';
 import css from './index.module.css';
 
 type NotificationItemProps = {
@@ -18,12 +19,17 @@ type NotificationItemProps = {
 export const NotificationItem: FC<NotificationItemProps> = ({
 	notification,
 }) => {
-	const { tone, icon: AppearanceIcon } = getNotificationAppearance(
-		notification.action,
-	);
-	const isUnread = !notification.readAt;
-	const text = formatNotificationText(notification);
-	const createdAtLabel = formatRelativeTime(notification.createdAt);
+	const {
+		tone,
+		icon: AppearanceIcon,
+		isUnread,
+		isMarkingRead,
+		href,
+		text,
+		createdAtLabel,
+		handleMarkRead,
+		handleOpen,
+	} = useNotificationItem(notification);
 
 	return (
 		<article
@@ -38,12 +44,33 @@ export const NotificationItem: FC<NotificationItemProps> = ({
 				{isUnread && (
 					<VisuallyHidden>{ACTIVITY_PANEL_LABELS.unread}</VisuallyHidden>
 				)}
-				<p className={css.text}>{text}</p>
+				<p className={css.text}>
+					{href ? (
+						<Link href={href} className={css.link} onNavigate={handleOpen}>
+							{text}
+						</Link>
+					) : (
+						text
+					)}
+				</p>
 				<time className={css.time} dateTime={notification.createdAt}>
 					{createdAtLabel}
 				</time>
 			</div>
-			{isUnread && <span className={css.unreadDot} aria-hidden='true' />}
+			{isUnread && (
+				<ActionIcon
+					type='button'
+					variant='subtle'
+					color='lavender'
+					size='lg'
+					aria-label={NOTIFICATION_LABELS.markRead}
+					title={NOTIFICATION_LABELS.markRead}
+					loading={isMarkingRead}
+					onClick={handleMarkRead}
+				>
+					<CheckIcon size={NOTIFICATION_ICON_SIZE} aria-hidden />
+				</ActionIcon>
+			)}
 		</article>
 	);
 };

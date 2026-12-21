@@ -1,14 +1,9 @@
 import type { FC } from 'react';
 import { getToneStyle } from '@/widgets/activity-panel/lib/get-tone-style';
-import type { ActivityToneType } from '@/widgets/activity-panel/types';
+import type { ActivityItemType } from '@/widgets/activity-panel/types';
 import css from './index.module.css';
 
-type TimelineItemProps = {
-	text: string;
-	occurredAt: string;
-	occurredAtLabel: string;
-	tone: ActivityToneType;
-};
+type TimelineItemProps = Omit<ActivityItemType, 'id'>;
 
 export const TimelineItem: FC<TimelineItemProps> = ({
 	text,

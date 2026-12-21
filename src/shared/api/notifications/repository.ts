@@ -14,18 +14,13 @@ import { API_URLS } from '@/shared/config/api-urls';
 export const notificationsRepository = {
 	async list(
 		filters: NotificationsFiltersType = {},
-	): Promise<NotificationType[]> {
-		try {
-			const response = await apiClient.get<NotificationsPageType>(
-				`${API_URLS.notifications}/me`,
-				{ params: filters },
-			);
+	): Promise<NotificationsPageType> {
+		const response = await apiClient.get<NotificationsPageType>(
+			`${API_URLS.notifications}/me`,
+			{ params: filters },
+		);
 
-			return response.data.content;
-		} catch (error) {
-			console.error(error);
-			return [];
-		}
+		return response.data;
 	},
 
 	async createSubscription(

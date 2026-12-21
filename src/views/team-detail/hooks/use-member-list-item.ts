@@ -24,7 +24,10 @@ export const useMemberListItem = (member: TeamMemberType, teamId: string) => {
 						name: member.userName,
 					}),
 				});
-				await queryClient.invalidateQueries([TEAM_QUERY_KEYS.DETAIL, teamId]);
+				await Promise.all([
+					queryClient.invalidateQueries([TEAM_QUERY_KEYS.DETAIL, teamId]),
+					queryClient.invalidateQueries([TEAM_QUERY_KEYS.LIST]),
+				]);
 				router.refresh();
 			},
 			onError: (error) => {

@@ -6,7 +6,10 @@ import { API_URLS } from '@/shared/config/api-urls';
 
 export const auditRepository = {
 	// The audit endpoint returns an unfiltered list.
-	async list(filters: AuditFiltersType = {}): Promise<AuditEventType[]> {
+	async list(
+		filters: AuditFiltersType = {},
+		options: { throwOnError?: boolean } = {},
+	): Promise<AuditEventType[]> {
 		try {
 			const response = await apiClient.get<AuditEventType[]>(
 				API_URLS.auditEvents,
@@ -14,6 +17,9 @@ export const auditRepository = {
 
 			return filterAuditEvents(response.data, filters);
 		} catch (error) {
+			if (options.throwOnError) {
+				throw error;
+			}
 			console.error(error);
 			return [];
 		}
