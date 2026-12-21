@@ -1,4 +1,4 @@
-import type { CreateTemplateDtoType } from '@/shared/api/templates/create-template';
+import type { CreateTemplateDtoType } from '@/shared/api/templates/types';
 import { trimOrUndefined } from '@/shared/lib/form-validators';
 import type { TemplateFormStateType } from '@/views/template-form/types';
 

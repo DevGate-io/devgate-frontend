@@ -2,8 +2,8 @@
 
 import { useQuery } from 'react-query';
 import { Role } from '@/entities/user';
-import { getReadmeProviders } from '@/shared/api/readme/get-readme-providers';
 import { README_QUERY_KEYS } from '@/shared/api/readme/query-keys';
+import { readmeRepository } from '@/shared/api/readme/repository';
 import { useSession } from '@/shared/hooks/use-session';
 
 export const useReadmeProviders = () => {
@@ -12,7 +12,7 @@ export const useReadmeProviders = () => {
 
 	const providersQuery = useQuery(
 		[README_QUERY_KEYS.PROVIDERS, 'admin'],
-		() => getReadmeProviders(true),
+		() => readmeRepository.getProviders(true),
 		{ enabled: isAdmin },
 	);
 

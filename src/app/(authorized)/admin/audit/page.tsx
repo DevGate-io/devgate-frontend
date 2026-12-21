@@ -1,6 +1,6 @@
 import { AuditAction } from '@/entities/audit-event';
-import { getAuditEvents } from '@/shared/api/audit/get-audit-events.server';
-import { getUsers } from '@/shared/api/users/get-users.server';
+import { auditServerRepository } from '@/shared/api/audit/repository.server';
+import { usersServerRepository } from '@/shared/api/users/repository.server';
 import { AdminAuditView } from '@/views/admin-audit';
 import { ADMIN_AUDIT_PAGE_SIZE } from '@/views/admin-audit/constants';
 
@@ -25,13 +25,13 @@ const AdminAuditPage = async ({ searchParams }: AdminAuditPageProps) => {
 	const parsedActorIds = params.actor?.split(',').filter(Boolean) ?? [];
 
 	const [events, users] = await Promise.all([
-		getAuditEvents({
+		auditServerRepository.list({
 			action: parsedActions,
 			actorIds: parsedActorIds,
 			from: params.from,
 			to: params.to,
 		}),
-		getUsers(),
+		usersServerRepository.list(),
 	]);
 
 	const totalPages = Math.max(

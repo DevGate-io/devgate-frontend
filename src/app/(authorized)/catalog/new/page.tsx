@@ -1,9 +1,12 @@
-import { getProjects } from '@/shared/api/projects/get-projects.server';
-import { getTeams } from '@/shared/api/teams/get-teams.server';
+import { projectsServerRepository } from '@/shared/api/projects/repository.server';
+import { teamsServerRepository } from '@/shared/api/teams/repository.server';
 import { CreateServiceView } from '@/views/service-form';
 
 const CatalogNewPage = async () => {
-	const [teams, projects] = await Promise.all([getTeams(), getProjects()]);
+	const [teams, projects] = await Promise.all([
+		teamsServerRepository.list(),
+		projectsServerRepository.list(),
+	]);
 
 	return <CreateServiceView teams={teams} projects={projects} />;
 };

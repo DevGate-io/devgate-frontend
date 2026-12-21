@@ -5,7 +5,7 @@ import type {
 import type {
 	CreateDepartmentDtoType,
 	CreateOrganizationDtoType,
-} from '@/shared/api/organizations/create-organization';
+} from '@/shared/api/organizations/types';
 import { trimOrUndefined } from '@/shared/lib/form-validators';
 
 const buildDepartmentDto = (

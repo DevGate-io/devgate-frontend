@@ -1,8 +1,8 @@
 import { notFound } from 'next/navigation';
-import { getProjects } from '@/shared/api/projects/get-projects.server';
-import { getServices } from '@/shared/api/services/get-services.server';
-import { getSummaryById } from '@/shared/api/summaries/get-summary-by-id.server';
-import { getTeams } from '@/shared/api/teams/get-teams.server';
+import { projectsServerRepository } from '@/shared/api/projects/repository.server';
+import { servicesServerRepository } from '@/shared/api/services/repository.server';
+import { summariesServerRepository } from '@/shared/api/summaries/repository.server';
+import { teamsServerRepository } from '@/shared/api/teams/repository.server';
 import { getFeatureFlags } from '@/shared/config/feature-flags/get-feature-flags';
 import { buildTargetLabelMap } from '@/shared/lib/build-target-label-map';
 import { getSummaryTargetLabel } from '@/shared/lib/get-summary-target-label';
@@ -20,10 +20,10 @@ const SummaryDetailPage = async ({ params }: SummaryDetailPageProps) => {
 	const { id } = await params;
 
 	const [summary, services, teams, projects] = await Promise.all([
-		getSummaryById(id),
-		getServices(),
-		getTeams(),
-		getProjects(),
+		summariesServerRepository.getById(id),
+		servicesServerRepository.list(),
+		teamsServerRepository.list(),
+		projectsServerRepository.list(),
 	]);
 
 	if (!summary) {

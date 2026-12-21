@@ -1,5 +1,5 @@
 import { SummaryTargetType } from '@/entities/summary';
-import type { CreateSummaryType } from '@/shared/api/summaries/create-summary';
+import type { CreateSummaryType } from '@/shared/api/summaries/types';
 import { trimOrUndefined } from '@/shared/lib/form-validators';
 import type { SummaryCreateFormStateType } from '@/views/summary-create/types';
 

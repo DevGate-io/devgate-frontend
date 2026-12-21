@@ -1,4 +1,4 @@
-import type { CreateDepartmentInOrganizationDtoType } from '@/shared/api/organizations/create-department';
+import type { CreateDepartmentInOrganizationDtoType } from '@/shared/api/organizations/types';
 import { trimOrUndefined } from '@/shared/lib/form-validators';
 import type { DepartmentFormValuesType } from '@/views/admin-organization/types';
 

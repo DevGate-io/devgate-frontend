@@ -3,11 +3,9 @@
 import { notifications } from '@mantine/notifications';
 import { useRouter } from 'next/navigation';
 import { useMutation, useQueryClient } from 'react-query';
-import {
-	type CreateDepartmentInOrganizationDtoType,
-	createDepartment,
-} from '@/shared/api/organizations/create-department';
 import { ORGANIZATION_QUERY_KEYS } from '@/shared/api/organizations/query-keys';
+import { organizationsRepository } from '@/shared/api/organizations/repository';
+import type { CreateDepartmentInOrganizationDtoType } from '@/shared/api/organizations/types';
 import {
 	ADMIN_ORGANIZATION_LABELS,
 	DEPARTMENT_FORM_LABELS,
@@ -19,7 +17,7 @@ export const useCreateDepartment = (organizationId: string) => {
 
 	return useMutation(
 		(dto: CreateDepartmentInOrganizationDtoType) =>
-			createDepartment(organizationId, dto),
+			organizationsRepository.createDepartment(organizationId, dto),
 		{
 			onSuccess: async () => {
 				notifications.show({

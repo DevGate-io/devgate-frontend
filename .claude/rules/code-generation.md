@@ -16,7 +16,7 @@ A component > 80 lines of JSX, or with 3+ blocks → split into `<parent>/ui/<ch
 CSS Modules only. **Logical properties only** (`margin-block-*`, `padding-inline-*`). Colors via `light-dark()` + `--mantine-color-*` tokens — no hardcoded colors, no physical spacing. Responsive via the `@mixin responsive` (see `docs/responsive.md`). No inline styles except genuinely dynamic values (use CSS custom props, e.g. `style={{ '--dot-color': … }}`).
 
 ## API
-One request per file: `shared/api/<domain>/<verb-resource>.ts` (kebab-case). React Query keys in `query-keys.ts` as `UPPER_SNAKE_CASE`. `useQuery`/`useMutation` live in feature hooks.
+Group domain requests as methods in `shared/api/<domain>/repository.ts`. Use `repository.server.ts` for direct backend calls from Server Components. Keep DTOs in `types.ts` and React Query keys in `query-keys.ts` as `UPPER_SNAKE_CASE`. `useQuery`/`useMutation` live in feature hooks.
 
 ## Auth
 access + refresh in HttpOnly cookies. 401 → `/auth/refresh` → retry with `_retry`; on repeat failure clear cookies + redirect + invalidate queries. `useSession()` via react-query with `AUTH_QUERY_KEYS.CURRENT_USER`.

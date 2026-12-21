@@ -6,8 +6,8 @@ import {
 	getPipelineStatusLabel,
 	isActiveJobStatus,
 } from '@/features/project-pipelines/lib/pipeline-status';
-import { getPipelineJobLog } from '@/shared/api/pipelines/get-pipeline-job-log';
 import { PIPELINE_QUERY_KEYS } from '@/shared/api/pipelines/query-keys';
+import { pipelinesRepository } from '@/shared/api/pipelines/repository';
 
 const AUTO_SCROLL_THRESHOLD_PX = 40;
 
@@ -30,7 +30,7 @@ export const usePipelineLogViewer = ({
 	const logQuery = useQuery(
 		[PIPELINE_QUERY_KEYS.LOG, integrationId, project, job?.id],
 		() =>
-			getPipelineJobLog({
+			pipelinesRepository.getJobLog({
 				integrationId: integrationId ?? '',
 				project,
 				jobId: job?.id ?? 0,

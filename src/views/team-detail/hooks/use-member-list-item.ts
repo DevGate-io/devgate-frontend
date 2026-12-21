@@ -5,8 +5,7 @@ import { useRouter } from 'next/navigation';
 import { useMutation, useQueryClient } from 'react-query';
 import type { TeamMemberType, TeamRole } from '@/entities/team';
 import { TEAM_QUERY_KEYS } from '@/shared/api/teams/query-keys';
-import { removeTeamMember } from '@/shared/api/teams/remove-team-member';
-import { updateTeamMemberRole } from '@/shared/api/teams/update-team-member-role';
+import { teamsRepository } from '@/shared/api/teams/repository';
 import { formatLabel } from '@/shared/lib/format-label';
 import { TEAM_DETAIL_LABELS } from '@/views/team-detail/constants';
 
@@ -15,7 +14,7 @@ export const useMemberListItem = (member: TeamMemberType, teamId: string) => {
 	const queryClient = useQueryClient();
 
 	const deleteMutation = useMutation(
-		() => removeTeamMember(teamId, member.id),
+		() => teamsRepository.removeMember(teamId, member.id),
 		{
 			onSuccess: async () => {
 				notifications.show({
@@ -42,7 +41,8 @@ export const useMemberListItem = (member: TeamMemberType, teamId: string) => {
 	);
 
 	const roleMutation = useMutation(
-		(role: TeamRole) => updateTeamMemberRole(teamId, member.id, { role }),
+		(role: TeamRole) =>
+			teamsRepository.updateMemberRole(teamId, member.id, { role }),
 		{
 			onSuccess: async () => {
 				await queryClient.invalidateQueries([TEAM_QUERY_KEYS.DETAIL, teamId]);

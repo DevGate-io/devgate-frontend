@@ -4,8 +4,8 @@ import { useRouter } from 'next/navigation';
 import { useEffect } from 'react';
 import { useQuery } from 'react-query';
 import { Role } from '@/entities/user';
-import { getOrganizations } from '@/shared/api/organizations/get-organizations';
 import { ORGANIZATION_QUERY_KEYS } from '@/shared/api/organizations/query-keys';
+import { organizationsRepository } from '@/shared/api/organizations/repository';
 import { useCurrentUser } from '@/shared/config/app-providers/auth-provider';
 import { pageConfig } from '@/shared/config/page.config';
 
@@ -19,7 +19,7 @@ export const useOrganizationSetupGate = () => {
 
 	const { data: organizations } = useQuery(
 		[ORGANIZATION_QUERY_KEYS.LIST],
-		getOrganizations,
+		organizationsRepository.list,
 		{ enabled: isAdmin },
 	);
 

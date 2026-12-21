@@ -2,14 +2,10 @@
 
 import { useQuery } from 'react-query';
 import { Role } from '@/entities/user';
-import { getIntegrations } from '@/shared/api/integrations/get-integrations';
 import { INTEGRATION_QUERY_KEYS } from '@/shared/api/integrations/query-keys';
-import { getCurrentReadme } from '@/shared/api/readme/get-current-readme';
-import { getReadmeGenerations } from '@/shared/api/readme/get-readme-generations';
-import { getReadmeProviders } from '@/shared/api/readme/get-readme-providers';
-import { getReadmeSettings } from '@/shared/api/readme/get-readme-settings';
-import { getReadmeTemplates } from '@/shared/api/readme/get-readme-templates';
+import { integrationsRepository } from '@/shared/api/integrations/repository';
 import { README_QUERY_KEYS } from '@/shared/api/readme/query-keys';
+import { readmeRepository } from '@/shared/api/readme/repository';
 import { useSession } from '@/shared/hooks/use-session';
 
 const ACTIVE_STATUSES = new Set(['queued', 'running']);
@@ -25,7 +21,7 @@ export const useReadmeDocs = (serviceId: string) => {
 	const generationsQuery = useQuery(
 		[README_QUERY_KEYS.GENERATIONS, serviceId],
 		async () => {
-			const page = await getReadmeGenerations(serviceId, {
+			const page = await readmeRepository.getGenerations(serviceId, {
 				limit: 20,
 				offset: 0,
 			});
@@ -45,25 +41,25 @@ export const useReadmeDocs = (serviceId: string) => {
 
 	const settingsQuery = useQuery(
 		[README_QUERY_KEYS.SETTINGS, serviceId],
-		() => getReadmeSettings(serviceId),
+		() => readmeRepository.getSettings(serviceId),
 		{ refetchInterval: hasActiveGeneration ? 4000 : false },
 	);
 	const currentQuery = useQuery(
 		[README_QUERY_KEYS.CURRENT, serviceId],
-		() => getCurrentReadme(serviceId),
+		() => readmeRepository.getCurrent(serviceId),
 		{ refetchInterval: hasActiveGeneration ? 4000 : false },
 	);
 	const templatesQuery = useQuery([README_QUERY_KEYS.TEMPLATES], () =>
-		getReadmeTemplates(),
+		readmeRepository.getTemplates(),
 	);
 	const providersQuery = useQuery(
 		[README_QUERY_KEYS.PROVIDERS],
-		() => getReadmeProviders(),
+		() => readmeRepository.getProviders(),
 		{ enabled: isAdmin },
 	);
 	const integrationsQuery = useQuery(
 		INTEGRATION_QUERY_KEYS.LIST,
-		getIntegrations,
+		integrationsRepository.list,
 		{
 			enabled: isAdmin,
 		},

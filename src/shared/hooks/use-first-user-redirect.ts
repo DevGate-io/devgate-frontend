@@ -2,7 +2,7 @@
 
 import { usePathname, useRouter } from 'next/navigation';
 import { useEffect } from 'react';
-import { isNeedRegister } from '@/shared/api/auth/is-need-register';
+import { authRepository } from '@/shared/api/auth/repository';
 import { pageConfig } from '@/shared/config/page.config';
 
 export const useFirstUserRedirect = () => {
@@ -14,7 +14,7 @@ export const useFirstUserRedirect = () => {
 			let needRegister = false;
 
 			try {
-				needRegister = await isNeedRegister();
+				needRegister = await authRepository.isNeedRegister();
 			} catch {
 				return;
 			}

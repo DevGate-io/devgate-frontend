@@ -1,4 +1,4 @@
-import { getUsers } from '@/shared/api/users/get-users.server';
+import { usersServerRepository } from '@/shared/api/users/repository.server';
 import { AdminUsersView } from '@/views/admin-users';
 
 type AdminUsersPageProps = {
@@ -7,7 +7,7 @@ type AdminUsersPageProps = {
 
 const AdminUsersPage = async ({ searchParams }: AdminUsersPageProps) => {
 	const params = await searchParams;
-	const users = await getUsers({ search: params.q });
+	const users = await usersServerRepository.list({ search: params.q });
 
 	return <AdminUsersView users={users} />;
 };

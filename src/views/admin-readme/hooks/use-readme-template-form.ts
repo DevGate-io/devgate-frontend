@@ -2,7 +2,7 @@
 
 import { useForm } from '@mantine/form';
 import type { ReadmeTemplateType } from '@/entities/readme';
-import type { ReadmeTemplateCreateType } from '@/shared/api/readme/create-readme-template';
+import type { ReadmeTemplateCreateType } from '@/shared/api/readme/types';
 import { README_TEMPLATE_DEFAULT_CONTENT } from '@/views/admin-readme/constants';
 
 export type ReadmeTemplateFormValuesType = {

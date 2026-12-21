@@ -1,5 +1,5 @@
 import type { RegisterFormState } from '@/features/register-form/types';
-import { register } from '@/shared/api/auth/register';
+import { authRepository } from '@/shared/api/auth/repository';
 import type {
 	AuthenticatedResponse,
 	RegisterDto,
@@ -15,5 +15,5 @@ export const performRegister = async (
 		password: data.password,
 	};
 
-	return register(registerDto);
+	return authRepository.register(registerDto);
 };

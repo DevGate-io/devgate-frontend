@@ -1,5 +1,5 @@
-import { getServices } from '@/shared/api/services/get-services.server';
-import { getTeams } from '@/shared/api/teams/get-teams.server';
+import { servicesServerRepository } from '@/shared/api/services/repository.server';
+import { teamsServerRepository } from '@/shared/api/teams/repository.server';
 import { TeamsView } from '@/views/teams';
 
 type TeamsSearchParamsType = {
@@ -13,8 +13,8 @@ type TeamsPageProps = {
 const TeamsPage = async ({ searchParams }: TeamsPageProps) => {
 	const params = await searchParams;
 	const [teams, services] = await Promise.all([
-		getTeams({ search: params.q }),
-		getServices(),
+		teamsServerRepository.list({ search: params.q }),
+		servicesServerRepository.list(),
 	]);
 
 	return <TeamsView teams={teams} services={services} />;

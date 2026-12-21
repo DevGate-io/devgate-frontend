@@ -4,11 +4,9 @@ import { useForm } from '@mantine/form';
 import { notifications } from '@mantine/notifications';
 import { useRouter } from 'next/navigation';
 import { useMutation, useQueryClient } from 'react-query';
-import {
-	type CreateTeamDtoType,
-	createTeam,
-} from '@/shared/api/teams/create-team';
 import { TEAM_QUERY_KEYS } from '@/shared/api/teams/query-keys';
+import { teamsRepository } from '@/shared/api/teams/repository';
+import type { CreateTeamDtoType } from '@/shared/api/teams/types';
 import { pageConfig } from '@/shared/config/page.config';
 import { TEAM_FORM_LABELS } from '@/views/team-form/constants';
 import { buildCreateTeamDto } from '@/views/team-form/lib/build-create-team-dto';
@@ -34,7 +32,9 @@ export const useCreateTeamForm = () => {
 
 	const mutation = useMutation(
 		(state: TeamFormStateType) =>
-			createTeam(buildCreateTeamDto(state) satisfies CreateTeamDtoType),
+			teamsRepository.create(
+				buildCreateTeamDto(state) satisfies CreateTeamDtoType,
+			),
 		{
 			onSuccess: async (created) => {
 				notifications.show({

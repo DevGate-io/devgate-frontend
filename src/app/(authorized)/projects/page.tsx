@@ -1,6 +1,6 @@
-import { getProjects } from '@/shared/api/projects/get-projects.server';
-import { getServices } from '@/shared/api/services/get-services.server';
-import { getTeams } from '@/shared/api/teams/get-teams.server';
+import { projectsServerRepository } from '@/shared/api/projects/repository.server';
+import { servicesServerRepository } from '@/shared/api/services/repository.server';
+import { teamsServerRepository } from '@/shared/api/teams/repository.server';
 import { ProjectsView } from '@/views/projects';
 
 type ProjectsSearchParamsType = {
@@ -15,9 +15,9 @@ type ProjectsPageProps = {
 const ProjectsPage = async ({ searchParams }: ProjectsPageProps) => {
 	const params = await searchParams;
 	const [projects, teams, services] = await Promise.all([
-		getProjects({ search: params.q, teamId: params.team }),
-		getTeams(),
-		getServices(),
+		projectsServerRepository.list({ search: params.q, teamId: params.team }),
+		teamsServerRepository.list(),
+		servicesServerRepository.list(),
 	]);
 
 	return <ProjectsView projects={projects} teams={teams} services={services} />;

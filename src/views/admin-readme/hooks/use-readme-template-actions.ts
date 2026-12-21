@@ -2,10 +2,8 @@
 
 import { notifications } from '@mantine/notifications';
 import { useMutation, useQueryClient } from 'react-query';
-import { createReadmeTemplate } from '@/shared/api/readme/create-readme-template';
-import { deleteReadmeTemplate } from '@/shared/api/readme/delete-readme-template';
 import { README_QUERY_KEYS } from '@/shared/api/readme/query-keys';
-import { updateReadmeTemplate } from '@/shared/api/readme/update-readme-template';
+import { readmeRepository } from '@/shared/api/readme/repository';
 import { getApiErrorMessage } from '@/shared/lib/get-api-error-message';
 import { ADMIN_README_LABELS } from '@/views/admin-readme/constants';
 
@@ -29,7 +27,7 @@ export const useReadmeTemplateActions = () => {
 		});
 	};
 
-	const createMutation = useMutation(createReadmeTemplate, {
+	const createMutation = useMutation(readmeRepository.createTemplate, {
 		onSuccess: async () => {
 			await invalidate();
 		},
@@ -41,11 +39,11 @@ export const useReadmeTemplateActions = () => {
 			dto,
 		}: {
 			id: string;
-			dto: Parameters<typeof updateReadmeTemplate>[1];
-		}) => updateReadmeTemplate(id, dto),
+			dto: Parameters<typeof readmeRepository.updateTemplate>[1];
+		}) => readmeRepository.updateTemplate(id, dto),
 		{ onSuccess: invalidate, onError },
 	);
-	const deleteMutation = useMutation(deleteReadmeTemplate, {
+	const deleteMutation = useMutation(readmeRepository.deleteTemplate, {
 		onSuccess: invalidate,
 		onError,
 	});

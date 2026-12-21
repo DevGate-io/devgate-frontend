@@ -4,8 +4,8 @@ import { useForm } from '@mantine/form';
 import { notifications } from '@mantine/notifications';
 import { useRouter } from 'next/navigation';
 import { useMutation, useQueryClient } from 'react-query';
-import { createSummary } from '@/shared/api/summaries/create-summary';
 import { SUMMARY_QUERY_KEYS } from '@/shared/api/summaries/query-keys';
+import { summariesRepository } from '@/shared/api/summaries/repository';
 import { pageConfig } from '@/shared/config/page.config';
 import { SUMMARY_CREATE_LABELS } from '@/views/summary-create/constants';
 import { buildCreateSummaryDto } from '@/views/summary-create/lib/build-create-summary-dto';
@@ -31,7 +31,7 @@ export const useCreateSummaryForm = () => {
 
 	const mutation = useMutation(
 		(state: SummaryCreateFormStateType) =>
-			createSummary(buildCreateSummaryDto(state)),
+			summariesRepository.create(buildCreateSummaryDto(state)),
 		{
 			onSuccess: async (created) => {
 				notifications.show({

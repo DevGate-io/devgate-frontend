@@ -4,10 +4,8 @@ import { notifications } from '@mantine/notifications';
 import { useRouter } from 'next/navigation';
 import { useMutation, useQueryClient } from 'react-query';
 import { ORGANIZATION_QUERY_KEYS } from '@/shared/api/organizations/query-keys';
-import {
-	type UpdateDepartmentDtoType,
-	updateDepartment,
-} from '@/shared/api/organizations/update-department';
+import { organizationsRepository } from '@/shared/api/organizations/repository';
+import type { UpdateDepartmentDtoType } from '@/shared/api/organizations/types';
 import {
 	ADMIN_ORGANIZATION_LABELS,
 	DEPARTMENT_FORM_LABELS,
@@ -24,7 +22,11 @@ export const useUpdateDepartment = (organizationId: string) => {
 
 	return useMutation(
 		({ departmentId, dto }: UpdateDepartmentVariablesType) =>
-			updateDepartment(organizationId, departmentId, dto),
+			organizationsRepository.updateDepartment(
+				organizationId,
+				departmentId,
+				dto,
+			),
 		{
 			onSuccess: async () => {
 				notifications.show({

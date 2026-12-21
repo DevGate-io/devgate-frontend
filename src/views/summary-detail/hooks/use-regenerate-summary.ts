@@ -4,14 +4,14 @@ import { notifications } from '@mantine/notifications';
 import { useRouter } from 'next/navigation';
 import { useMutation, useQueryClient } from 'react-query';
 import { SUMMARY_QUERY_KEYS } from '@/shared/api/summaries/query-keys';
-import { regenerateSummary } from '@/shared/api/summaries/regenerate-summary';
+import { summariesRepository } from '@/shared/api/summaries/repository';
 import { SUMMARY_DETAIL_LABELS } from '@/views/summary-detail/constants';
 
 export const useRegenerateSummary = (id: string) => {
 	const router = useRouter();
 	const queryClient = useQueryClient();
 
-	return useMutation(() => regenerateSummary(id), {
+	return useMutation(() => summariesRepository.regenerate(id), {
 		onSuccess: async () => {
 			notifications.show({
 				color: 'green',

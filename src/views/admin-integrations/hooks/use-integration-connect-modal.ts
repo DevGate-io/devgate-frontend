@@ -3,7 +3,7 @@
 import { useRouter } from 'next/navigation';
 import { type FormEvent, useState } from 'react';
 import type { IntegrationType } from '@/entities/integration';
-import type { ConnectIntegrationResponseType } from '@/shared/api/integrations/connect-integration';
+import type { ConnectIntegrationResponseType } from '@/shared/api/integrations/types';
 import {
 	gitlabTokenCreateUrl,
 	isGitlabProvider,

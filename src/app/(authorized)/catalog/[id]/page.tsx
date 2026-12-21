@@ -1,11 +1,10 @@
 import { notFound } from 'next/navigation';
 import { AuditTargetType } from '@/entities/audit-event';
-import { getAuditEvents } from '@/shared/api/audit/get-audit-events.server';
-import { getProjects } from '@/shared/api/projects/get-projects.server';
-import { getServiceById } from '@/shared/api/services/get-service-by-id.server';
-import { getServices } from '@/shared/api/services/get-services.server';
-import { getTeams } from '@/shared/api/teams/get-teams.server';
-import { getUsers } from '@/shared/api/users/get-users.server';
+import { auditServerRepository } from '@/shared/api/audit/repository.server';
+import { projectsServerRepository } from '@/shared/api/projects/repository.server';
+import { servicesServerRepository } from '@/shared/api/services/repository.server';
+import { teamsServerRepository } from '@/shared/api/teams/repository.server';
+import { usersServerRepository } from '@/shared/api/users/repository.server';
 import { ServiceDetailView } from '@/views/service-detail';
 import { computeServiceGraph } from '@/views/service-detail/lib/compute-service-graph';
 
@@ -17,18 +16,18 @@ type ServiceDetailPageProps = {
 
 const ServiceDetailPage = async ({ params }: ServiceDetailPageProps) => {
 	const { id } = await params;
-	const service = await getServiceById(id);
+	const service = await servicesServerRepository.getById(id);
 
 	if (!service) {
 		notFound();
 	}
 
 	const [allServices, allEvents, users, teams, projects] = await Promise.all([
-		getServices(),
-		getAuditEvents(),
-		getUsers(),
-		getTeams(),
-		getProjects(),
+		servicesServerRepository.list(),
+		auditServerRepository.list(),
+		usersServerRepository.list(),
+		teamsServerRepository.list(),
+		projectsServerRepository.list(),
 	]);
 
 	const serviceGraph = computeServiceGraph(service.id, allServices);

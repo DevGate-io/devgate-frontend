@@ -29,3 +29,10 @@ export type SummaryFiltersType = {
 	targetType?: SummaryTargetType;
 	targetId?: string;
 };
+
+export type CreateSummaryType = {
+	targetType: SummaryTargetType;
+	targetId: string;
+	periodStart?: string;
+	periodEnd?: string;
+};

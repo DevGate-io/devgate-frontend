@@ -6,10 +6,8 @@ import { useRouter } from 'next/navigation';
 import { useMutation, useQueryClient } from 'react-query';
 import type { TemplateType } from '@/entities/template';
 import { SERVICE_QUERY_KEYS } from '@/shared/api/services/query-keys';
-import {
-	type RunTemplateDtoType,
-	runTemplate,
-} from '@/shared/api/templates/run-template';
+import { templatesRepository } from '@/shared/api/templates/repository';
+import type { RunTemplateDtoType } from '@/shared/api/templates/types';
 import { pageConfig } from '@/shared/config/page.config';
 import { getApiErrorMessage } from '@/shared/lib/get-api-error-message';
 import { TEMPLATE_RUN_LABELS } from '@/views/template-run/constants';
@@ -35,7 +33,7 @@ export const useTemplateRunForm = (template: TemplateType) => {
 
 	const mutation = useMutation(
 		(state: TemplateRunFormStateType) =>
-			runTemplate(
+			templatesRepository.run(
 				template.id,
 				buildRunTemplateDto(state) satisfies RunTemplateDtoType,
 			),

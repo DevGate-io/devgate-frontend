@@ -26,7 +26,7 @@
 | Файлы стилей | `index.module.css` | `widgets/header/index.module.css` |
 | Файлы хуков | `use-<feature>.ts` (kebab-case) | `use-auth-form.ts` |
 | Файлы утилит | kebab-case | `check-is-safari.ts`, `add-utm-to-url.ts` |
-| Файлы запросов API | `<verb-resource>.ts` (kebab-case) | `login.ts`, `get-services.ts`, `update-service.ts` |
+| Файлы репозиториев API | `repository.ts`, `repository.server.ts` | `shared/api/services/repository.ts` |
 | Файлы типов | `types.ts` | рядом с компонентом |
 | Файлы констант | `constants.ts` (или `<name>.constants.ts` в models/) | рядом с компонентом |
 | Компоненты | PascalCase | `AuthForm`, `ActivityPanel` |
@@ -55,7 +55,7 @@ src/
   features/           Пользовательские сценарии (auth-form, service-create-form)
   entities/           Бизнес-сущности (Service, Team, User) + DTO
   shared/
-    api/<domain>/     Запросы (по файлу на запрос)
+    api/<domain>/     Репозитории по доменам
     config/           Конфиги, theme, page.config
     constants/        Глобальные константы (по файлу на тему)
     hooks/            Кастомные хуки
@@ -203,11 +203,9 @@ widgets/header/
 
 ## 10. API
 
-- **Каждый запрос — отдельный файл** в `shared/api/<domain>/<verb-resource>.ts` (kebab-case).
-  - `shared/api/auth/login.ts`, `logout.ts`, `refresh.ts`
-  - `shared/api/services/get-services.ts`, `get-service-by-id.ts`, `create-service.ts`, `update-service.ts`, `delete-service.ts`
-- Внутри файла: функция запроса + типы ответа/тела + локальные константы.
-- Импорт через единый `apiClient` из `shared/api/client.ts`.
+- Запросы домена сгруппированы в `shared/api/<domain>/repository.ts`, например `servicesRepository.list()` и `servicesRepository.getById(id)`.
+- Запросы из браузера идут через `shared/api/client.ts`. Для прямых запросов из Server Components используются `repository.server.ts` и `shared/api/client.server.ts`.
+- Типы запроса и ответа хранятся рядом в `types.ts`. Функции Next.js с директивой `'use server'` остаются в модулях действий и доступны через методы репозитория.
 - React Query keys — в `shared/api/<domain>/query-keys.ts` как UPPER_SNAKE_CASE-объект:
   ```ts
   export const SERVICE_QUERY_KEYS = {
@@ -218,7 +216,7 @@ widgets/header/
 - Inversely использовать `queryKey: [SERVICE_QUERY_KEYS.LIST, filters]`.
 - `useQuery` / `useMutation` — в **хуках фичи**, не прямо в компоненте.
 - Custom поля axios (`withToken`, `_retry`) — через `declare module 'axios'` в `shared/api/types.d.ts`.
-- Server Components используют сервисы напрямую (`await getServices()`). Client Components — через хуки react-query.
+- Server Components используют серверные репозитории напрямую (`await servicesServerRepository.list()`). Client Components — через хуки react-query.
 
 ---
 
@@ -295,16 +293,7 @@ export const useTopicStore = create<TopicStateType>()(
 
 ## 11. Auth
 
-**Тестовый вход без бэкенда.** Пока бэк недоступен, в системе живёт демо-пользователь:
-- `shared/lib/test-auth.ts` хранит `TEST_USER`, `TEST_AUTH_EMAIL`, `TEST_AUTH_PASSWORD`, sentinel-токен `TEST_ACCESS_TOKEN` и хелперы `isTestCredentials` / `isTestAccessToken`.
-- В `features/auth-form/lib/perform-login.ts` тест-креды короткозамыкают вызов `AuthService.login` — возвращают `{ accessToken: TEST_ACCESS_TOKEN, user: TEST_USER }` напрямую.
-- В `shared/api/auth/get-current-user.ts` server action проверяет cookie: при sentinel-токене возвращает `TEST_USER`, минуя axios.
-- Подсказка с демо-кредами выводится в `views/auth/ui/form` под формой.
-
-После появления реального `/auth/login` и `/auth/me` тестовый bypass можно оставить (удобно для локального разработчика и для UI-тестов) или убрать одной правкой `perform-login` + `get-current-user`.
-
-
-
+- Для входа используется `authRepository.login()`. Текущего пользователя загружают через `authRepository.getCurrentUser()` в браузере или `authServerRepository.getCurrentUser()` на сервере.
 - **Access токен** — в HttpOnly cookie (через server actions). Браузеру он недоступен.
 - **Refresh токен** — также HttpOnly cookie, выставляется бэком.
 - **Request interceptor** (server-only) — подмешивает `Authorization: Bearer <token>` из cookie. Уже реализовано в `shared/api/interceptors/server.ts`.
@@ -399,7 +388,6 @@ export const useTopicStore = create<TopicStateType>()(
 - `entities/user.ts`: `enum Role` → `UserRoleEnum` (с обновлением потребителей).
 - `entities/user.ts`: `type User` → `type UserType`. Аналогично для DTO.
 - `shared/constants.ts` → разнести по `shared/constants/<topic>.ts`.
-- `shared/api/auth/index.ts`: `AuthService`-объект → отдельные файлы `login.ts`, `logout.ts`, `refresh.ts`, `register.ts`.
 - Refresh-token интерсептор отсутствует — добавить при появлении бэка `/auth/refresh`.
 - `widgets/header` — иконки inline в файле компонента → вынести в `widgets/header/icons/<name>.tsx`. Тексты UI → `constants.ts`.
 - Mock-данные `views/home`, `widgets/activity-panel` — вынести в `constants.ts` соответствующих модулей.

@@ -1,4 +1,4 @@
-import type { UpdateDepartmentDtoType } from '@/shared/api/organizations/update-department';
+import type { UpdateDepartmentDtoType } from '@/shared/api/organizations/types';
 import type { DepartmentFormValuesType } from '@/views/admin-organization/types';
 
 // Description is always sent so that clearing the field actually clears it.

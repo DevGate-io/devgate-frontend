@@ -4,11 +4,9 @@ import { useForm } from '@mantine/form';
 import { notifications } from '@mantine/notifications';
 import { useRouter } from 'next/navigation';
 import { useMutation, useQueryClient } from 'react-query';
-import {
-	type CreateProjectDtoType,
-	createProject,
-} from '@/shared/api/projects/create-project';
 import { PROJECT_QUERY_KEYS } from '@/shared/api/projects/query-keys';
+import { projectsRepository } from '@/shared/api/projects/repository';
+import type { CreateProjectDtoType } from '@/shared/api/projects/types';
 import { pageConfig } from '@/shared/config/page.config';
 import { PROJECT_FORM_LABELS } from '@/views/project-form/constants';
 import { buildCreateProjectDto } from '@/views/project-form/lib/build-create-project-dto';
@@ -35,7 +33,7 @@ export const useCreateProjectForm = () => {
 
 	const mutation = useMutation(
 		(state: ProjectFormStateType) =>
-			createProject(
+			projectsRepository.create(
 				buildCreateProjectDto(state) satisfies CreateProjectDtoType,
 			),
 		{

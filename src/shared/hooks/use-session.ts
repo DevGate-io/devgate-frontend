@@ -3,13 +3,13 @@
 import { useEffect, useRef } from 'react';
 import { useQuery } from 'react-query';
 import type { User } from '@/entities/user';
-import { getCurrentUser } from '@/shared/api/auth/get-current-user';
 import { AUTH_QUERY_KEYS } from '@/shared/api/auth/query-keys';
+import { authRepository } from '@/shared/api/auth/repository';
 import { pageConfig } from '@/shared/config/page.config';
 
 const fetchSession = async (): Promise<User | null> => {
 	try {
-		return await getCurrentUser();
+		return await authRepository.getCurrentUser();
 	} catch {
 		return null;
 	}

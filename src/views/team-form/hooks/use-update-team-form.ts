@@ -6,7 +6,7 @@ import { useRouter } from 'next/navigation';
 import { useMutation, useQueryClient } from 'react-query';
 import type { TeamType } from '@/entities/team';
 import { TEAM_QUERY_KEYS } from '@/shared/api/teams/query-keys';
-import { updateTeam } from '@/shared/api/teams/update-team';
+import { teamsRepository } from '@/shared/api/teams/repository';
 import { pageConfig } from '@/shared/config/page.config';
 import { TEAM_FORM_LABELS } from '@/views/team-form/constants';
 import { buildUpdateTeamDto } from '@/views/team-form/lib/build-update-team-dto';
@@ -30,7 +30,7 @@ export const useUpdateTeamForm = (team: TeamType) => {
 
 	const mutation = useMutation(
 		(state: TeamFormStateType) =>
-			updateTeam(team.id, buildUpdateTeamDto(state)),
+			teamsRepository.update(team.id, buildUpdateTeamDto(state)),
 		{
 			onSuccess: async (updated) => {
 				notifications.show({

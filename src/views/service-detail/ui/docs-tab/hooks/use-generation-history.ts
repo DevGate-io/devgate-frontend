@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect, useState } from 'react';
-import { README_GENERATIONS_PAGE_SIZE } from '@/shared/api/readme/get-readme-generations';
+import { README_GENERATIONS_PAGE_SIZE } from '@/shared/api/readme/constants';
 import { useReadmeGenerations } from '@/views/service-detail/ui/docs-tab/hooks/use-readme-generations';
 
 export const useGenerationHistory = (serviceId: string) => {

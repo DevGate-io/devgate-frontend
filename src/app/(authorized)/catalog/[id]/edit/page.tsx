@@ -1,7 +1,7 @@
 import { notFound } from 'next/navigation';
-import { getProjects } from '@/shared/api/projects/get-projects.server';
-import { getServiceById } from '@/shared/api/services/get-service-by-id.server';
-import { getTeams } from '@/shared/api/teams/get-teams.server';
+import { projectsServerRepository } from '@/shared/api/projects/repository.server';
+import { servicesServerRepository } from '@/shared/api/services/repository.server';
+import { teamsServerRepository } from '@/shared/api/teams/repository.server';
 import { EditServiceView } from '@/views/service-form/edit';
 
 type EditServicePageProps = {
@@ -11,9 +11,9 @@ type EditServicePageProps = {
 const EditServicePage = async ({ params }: EditServicePageProps) => {
 	const { id } = await params;
 	const [service, teams, projects] = await Promise.all([
-		getServiceById(id),
-		getTeams(),
-		getProjects(),
+		servicesServerRepository.getById(id),
+		teamsServerRepository.list(),
+		projectsServerRepository.list(),
 	]);
 
 	if (!service) {

@@ -5,7 +5,7 @@ import { notifications } from '@mantine/notifications';
 import { useMutation, useQueryClient } from 'react-query';
 import type { ReadmeSettingsType } from '@/entities/readme';
 import { README_QUERY_KEYS } from '@/shared/api/readme/query-keys';
-import { updateReadmeSettings } from '@/shared/api/readme/update-readme-settings';
+import { readmeRepository } from '@/shared/api/readme/repository';
 import { getApiErrorMessage } from '@/shared/lib/get-api-error-message';
 import { README_DOCS_LABELS } from '@/views/service-detail/ui/docs-tab/constants';
 
@@ -83,7 +83,7 @@ export const useReadmeSettingsForm = ({
 
 	const mutation = useMutation(
 		(values: ReadmeSettingsFormValuesType) =>
-			updateReadmeSettings(serviceId, {
+			readmeRepository.updateSettings(serviceId, {
 				...values,
 				repoFullName: values.repoFullName.trim() || null,
 			}),

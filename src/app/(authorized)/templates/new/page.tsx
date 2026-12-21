@@ -1,9 +1,9 @@
 import { IntegrationKind } from '@/entities/integration';
-import { getIntegrations } from '@/shared/api/integrations/get-integrations.server';
+import { integrationsServerRepository } from '@/shared/api/integrations/repository.server';
 import { CreateTemplateView } from '@/views/template-form';
 
 const TemplatesNewPage = async () => {
-	const integrations = await getIntegrations();
+	const integrations = await integrationsServerRepository.list();
 	const scmIntegrations = integrations.filter(
 		(integration) => integration.kind === IntegrationKind.SCM,
 	);

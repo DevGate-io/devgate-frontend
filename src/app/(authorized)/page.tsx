@@ -1,6 +1,6 @@
-import { getAuditEvents } from '@/shared/api/audit/get-audit-events.server';
-import { getServices } from '@/shared/api/services/get-services.server';
-import { getTeams } from '@/shared/api/teams/get-teams.server';
+import { auditServerRepository } from '@/shared/api/audit/repository.server';
+import { servicesServerRepository } from '@/shared/api/services/repository.server';
+import { teamsServerRepository } from '@/shared/api/teams/repository.server';
 import { HomeView } from '@/views/home';
 import { parseHomePeriod } from '@/views/home/lib/parse-home-period';
 
@@ -15,9 +15,9 @@ type HomePageProps = {
 const HomePage = async ({ searchParams }: HomePageProps) => {
 	const [params, services, events, teams] = await Promise.all([
 		searchParams,
-		getServices(),
-		getAuditEvents(),
-		getTeams(),
+		servicesServerRepository.list(),
+		auditServerRepository.list(),
+		teamsServerRepository.list(),
 	]);
 
 	return (

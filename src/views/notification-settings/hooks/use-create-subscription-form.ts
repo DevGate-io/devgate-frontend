@@ -6,11 +6,9 @@ import { useRouter } from 'next/navigation';
 import { useState } from 'react';
 import { useMutation, useQueryClient } from 'react-query';
 import { NotificationChannel } from '@/entities/notification';
-import {
-	type CreateSubscriptionDtoType,
-	createSubscription,
-} from '@/shared/api/notifications/create-subscription';
 import { NOTIFICATION_QUERY_KEYS } from '@/shared/api/notifications/query-keys';
+import { notificationsRepository } from '@/shared/api/notifications/repository';
+import type { CreateSubscriptionDtoType } from '@/shared/api/notifications/types';
 import { NOTIFICATION_SETTINGS_LABELS } from '@/views/notification-settings/constants';
 import { buildCreateSubscriptionDto } from '@/views/notification-settings/lib/build-create-subscription-dto';
 import {
@@ -42,7 +40,7 @@ export const useCreateSubscriptionForm = () => {
 
 	const mutation = useMutation(
 		(state: SubscriptionFormStateType) =>
-			createSubscription(
+			notificationsRepository.createSubscription(
 				buildCreateSubscriptionDto(state) satisfies CreateSubscriptionDtoType,
 			),
 		{

@@ -1,8 +1,8 @@
 'use client';
 
 import { useQuery } from 'react-query';
-import { getIntegrationRepos } from '@/shared/api/integrations/get-integration-repos';
 import { INTEGRATION_QUERY_KEYS } from '@/shared/api/integrations/query-keys';
+import { integrationsRepository } from '@/shared/api/integrations/repository';
 
 export const useIntegrationRepos = (
 	id: string | undefined,
@@ -10,7 +10,7 @@ export const useIntegrationRepos = (
 ) => {
 	return useQuery(
 		[INTEGRATION_QUERY_KEYS.REPOS, id],
-		() => getIntegrationRepos(id as string),
+		() => integrationsRepository.getRepositories(id as string),
 		{ enabled: enabled && id != null },
 	);
 };

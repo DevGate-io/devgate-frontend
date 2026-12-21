@@ -6,7 +6,7 @@ import { useRouter } from 'next/navigation';
 import { useMutation, useQueryClient } from 'react-query';
 import type { ServiceType } from '@/entities/service';
 import { SERVICE_QUERY_KEYS } from '@/shared/api/services/query-keys';
-import { updateService } from '@/shared/api/services/update-service';
+import { servicesRepository } from '@/shared/api/services/repository';
 import { pageConfig } from '@/shared/config/page.config';
 import { SERVICE_FORM_LABELS } from '@/views/service-form/constants';
 import { buildUpdateServiceDto } from '@/views/service-form/lib/build-update-service-dto';
@@ -35,7 +35,10 @@ export const useUpdateServiceForm = (service: ServiceType) => {
 
 	const mutation = useMutation(
 		(state: ServiceFormStateType) =>
-			updateService(service.id, buildUpdateServiceDto(state, service)),
+			servicesRepository.update(
+				service.id,
+				buildUpdateServiceDto(state, service),
+			),
 		{
 			onSuccess: async (updated) => {
 				notifications.show({

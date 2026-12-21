@@ -3,13 +3,8 @@
 import { notifications } from '@mantine/notifications';
 import { useMutation, useQuery, useQueryClient } from 'react-query';
 import type { ReadmeGenerationStatus } from '@/entities/readme';
-import { approveReadmeGeneration } from '@/shared/api/readme/approve-readme-generation';
-import { cancelReadmeGeneration } from '@/shared/api/readme/cancel-readme-generation';
-import { getReadmeGeneration } from '@/shared/api/readme/get-readme-generation';
 import { README_QUERY_KEYS } from '@/shared/api/readme/query-keys';
-import { rejectReadmeGeneration } from '@/shared/api/readme/reject-readme-generation';
-import { retryReadmeGeneration } from '@/shared/api/readme/retry-readme-generation';
-import { updateReadmeGenerationContent } from '@/shared/api/readme/update-readme-generation-content';
+import { readmeRepository } from '@/shared/api/readme/repository';
 import { getApiErrorMessage } from '@/shared/lib/get-api-error-message';
 import { README_DOCS_LABELS } from '@/views/service-detail/ui/docs-tab/constants';
 
@@ -21,7 +16,7 @@ export const README_ACTIVE_STATUSES = new Set<ReadmeGenerationStatus>([
 export const useReadmeGeneration = (generationId: string | null) =>
 	useQuery(
 		[README_QUERY_KEYS.GENERATION, generationId],
-		() => getReadmeGeneration(generationId ?? ''),
+		() => readmeRepository.getGeneration(generationId ?? ''),
 		{
 			enabled: generationId !== null,
 			refetchInterval: (data) =>
@@ -60,7 +55,7 @@ export const useReadmeGenerationActions = ({
 			content: string;
 			comment?: string | null;
 		}) =>
-			updateReadmeGenerationContent(generationId, {
+			readmeRepository.updateGenerationContent(generationId, {
 				content,
 				comment: comment ?? null,
 			}),
@@ -90,7 +85,7 @@ export const useReadmeGenerationActions = ({
 		}: {
 			generationId: string;
 			comment?: string | null;
-		}) => approveReadmeGeneration(generationId, comment),
+		}) => readmeRepository.approveGeneration(generationId, comment),
 		{
 			onSuccess: async (generation) => {
 				if (generation.commitStatus === 'committed') {
@@ -131,7 +126,7 @@ export const useReadmeGenerationActions = ({
 		}: {
 			generationId: string;
 			comment?: string | null;
-		}) => rejectReadmeGeneration(generationId, comment),
+		}) => readmeRepository.rejectGeneration(generationId, comment),
 		{
 			onSuccess: async () => {
 				notifications.show({
@@ -151,7 +146,7 @@ export const useReadmeGenerationActions = ({
 		},
 	);
 
-	const cancelMutation = useMutation(cancelReadmeGeneration, {
+	const cancelMutation = useMutation(readmeRepository.cancelGeneration, {
 		onSettled: invalidate,
 		onError: (error) => {
 			notifications.show({
@@ -162,7 +157,7 @@ export const useReadmeGenerationActions = ({
 		},
 	});
 
-	const retryMutation = useMutation(retryReadmeGeneration, {
+	const retryMutation = useMutation(readmeRepository.retryGeneration, {
 		onSuccess: async () => {
 			notifications.show({
 				color: 'green',

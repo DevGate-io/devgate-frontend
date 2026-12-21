@@ -4,11 +4,9 @@ import { useForm } from '@mantine/form';
 import { notifications } from '@mantine/notifications';
 import { useRouter } from 'next/navigation';
 import { useMutation, useQueryClient } from 'react-query';
-import {
-	type CreateTemplateDtoType,
-	createTemplate,
-} from '@/shared/api/templates/create-template';
 import { TEMPLATE_QUERY_KEYS } from '@/shared/api/templates/query-keys';
+import { templatesRepository } from '@/shared/api/templates/repository';
+import type { CreateTemplateDtoType } from '@/shared/api/templates/types';
 import { pageConfig } from '@/shared/config/page.config';
 import { TEMPLATE_FORM_LABELS } from '@/views/template-form/constants';
 import { buildCreateTemplateDto } from '@/views/template-form/lib/build-create-template-dto';
@@ -37,7 +35,7 @@ export const useCreateTemplateForm = () => {
 
 	const mutation = useMutation(
 		(state: TemplateFormStateType) =>
-			createTemplate(
+			templatesRepository.create(
 				buildCreateTemplateDto(state) satisfies CreateTemplateDtoType,
 			),
 		{

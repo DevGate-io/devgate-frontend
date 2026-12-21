@@ -1,5 +1,5 @@
 import { notFound } from 'next/navigation';
-import { getTemplateById } from '@/shared/api/templates/get-template-by-id.server';
+import { templatesServerRepository } from '@/shared/api/templates/repository.server';
 import { TemplateDetailView } from '@/views/template-detail';
 
 type TemplateDetailPageProps = {
@@ -8,7 +8,7 @@ type TemplateDetailPageProps = {
 
 const TemplateDetailPage = async ({ params }: TemplateDetailPageProps) => {
 	const { id } = await params;
-	const template = await getTemplateById(id);
+	const template = await templatesServerRepository.getById(id);
 
 	if (!template) {
 		notFound();

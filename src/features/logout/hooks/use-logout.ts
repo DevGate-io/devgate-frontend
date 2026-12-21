@@ -1,14 +1,14 @@
 'use client';
 
 import { useTransition } from 'react';
-import { logout } from '@/shared/api/auth/logout';
+import { authRepository } from '@/shared/api/auth/repository';
 
 export const useLogout = () => {
 	const [isPending, startTransition] = useTransition();
 
 	const handleLogout = () => {
 		startTransition(async () => {
-			await logout();
+			await authRepository.logout();
 		});
 	};
 

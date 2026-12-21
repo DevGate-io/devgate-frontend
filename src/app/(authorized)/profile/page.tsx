@@ -1,6 +1,6 @@
 import { redirect } from 'next/navigation';
 import type { User } from '@/entities/user';
-import { getCurrentUser } from '@/shared/api/auth/get-current-user.server';
+import { authServerRepository } from '@/shared/api/auth/repository.server';
 import { pageConfig } from '@/shared/config/page.config';
 import { ProfileView } from '@/views/profile';
 import { loadUserProfileData } from '@/views/profile/lib/load-user-profile-data';
@@ -9,7 +9,7 @@ const ProfilePage = async () => {
 	let user: User;
 
 	try {
-		user = await getCurrentUser();
+		user = await authServerRepository.getCurrentUser();
 	} catch (error) {
 		console.error(error);
 		redirect(pageConfig.auth.login);

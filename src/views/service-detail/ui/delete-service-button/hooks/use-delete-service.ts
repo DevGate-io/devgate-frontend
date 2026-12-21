@@ -3,8 +3,8 @@
 import { notifications } from '@mantine/notifications';
 import { useRouter } from 'next/navigation';
 import { useMutation, useQueryClient } from 'react-query';
-import { deleteService } from '@/shared/api/services/delete-service';
 import { SERVICE_QUERY_KEYS } from '@/shared/api/services/query-keys';
+import { servicesRepository } from '@/shared/api/services/repository';
 import { pageConfig } from '@/shared/config/page.config';
 import { DELETE_SERVICE_LABELS } from '@/views/service-detail/ui/delete-service-button/constants';
 
@@ -12,7 +12,7 @@ export const useDeleteService = (serviceId: string) => {
 	const router = useRouter();
 	const queryClient = useQueryClient();
 
-	const mutation = useMutation(() => deleteService(serviceId), {
+	const mutation = useMutation(() => servicesRepository.delete(serviceId), {
 		onSuccess: async () => {
 			notifications.show({
 				color: 'green',

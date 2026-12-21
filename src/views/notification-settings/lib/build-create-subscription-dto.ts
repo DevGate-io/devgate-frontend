@@ -1,5 +1,5 @@
 import { NotificationChannel } from '@/entities/notification';
-import type { CreateSubscriptionDtoType } from '@/shared/api/notifications/create-subscription';
+import type { CreateSubscriptionDtoType } from '@/shared/api/notifications/types';
 import type { SubscriptionFormStateType } from '@/views/notification-settings/types';
 
 const trimOrUndefined = (value: string): string | undefined => {

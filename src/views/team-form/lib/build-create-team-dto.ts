@@ -1,4 +1,4 @@
-import type { CreateTeamDtoType } from '@/shared/api/teams/create-team';
+import type { CreateTeamDtoType } from '@/shared/api/teams/types';
 import { trimOrUndefined } from '@/shared/lib/form-validators';
 import type { TeamFormStateType } from '@/views/team-form/types';
 

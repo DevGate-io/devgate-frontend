@@ -9,10 +9,10 @@ import {
 import type { ServiceType } from '@/entities/service';
 import { parseRepoUrl } from '@/features/project-pipelines/lib/parse-repo-url';
 import type { PipelineRunsEntryType } from '@/features/project-pipelines/types';
-import { getIntegrations } from '@/shared/api/integrations/get-integrations';
 import { INTEGRATION_QUERY_KEYS } from '@/shared/api/integrations/query-keys';
-import { getPipelineRuns } from '@/shared/api/pipelines/get-pipeline-runs';
+import { integrationsRepository } from '@/shared/api/integrations/repository';
 import { PIPELINE_QUERY_KEYS } from '@/shared/api/pipelines/query-keys';
+import { pipelinesRepository } from '@/shared/api/pipelines/repository';
 import { normalizeHost } from '@/shared/lib/scm-provider';
 
 const RUNS_REFETCH_INTERVAL_MS = 15_000;
@@ -55,7 +55,7 @@ export const usePipelineRuns = (
 
 	const integrationsQuery = useQuery(
 		INTEGRATION_QUERY_KEYS.LIST,
-		getIntegrations,
+		integrationsRepository.list,
 		{ enabled: repos.length > 0 },
 	);
 
@@ -79,7 +79,7 @@ export const usePipelineRuns = (
 					repo.path,
 				],
 				queryFn: () =>
-					getPipelineRuns({
+					pipelinesRepository.getRuns({
 						integrationId: integration?.id ?? '',
 						project: repo.path,
 					}),

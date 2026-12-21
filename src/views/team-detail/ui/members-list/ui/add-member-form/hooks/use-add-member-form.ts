@@ -5,10 +5,10 @@ import { notifications } from '@mantine/notifications';
 import { useRouter } from 'next/navigation';
 import { useMutation, useQuery, useQueryClient } from 'react-query';
 import { TeamRole } from '@/entities/team';
-import { addTeamMember } from '@/shared/api/teams/add-team-member';
 import { TEAM_QUERY_KEYS } from '@/shared/api/teams/query-keys';
-import { getUsers } from '@/shared/api/users/get-users';
+import { teamsRepository } from '@/shared/api/teams/repository';
 import { USER_QUERY_KEYS } from '@/shared/api/users/query-keys';
+import { usersRepository } from '@/shared/api/users/repository';
 import {
 	TEAM_DETAIL_LABELS,
 	TEAM_ROLE_OPTIONS,
@@ -29,7 +29,7 @@ export const useAddMemberForm = (
 
 	const { data: users = [] } = useQuery(
 		USER_QUERY_KEYS.LIST,
-		() => getUsers(),
+		() => usersRepository.list(),
 		{ enabled: opened },
 	);
 
@@ -43,7 +43,10 @@ export const useAddMemberForm = (
 
 	const mutation = useMutation(
 		(state: AddMemberFormState) =>
-			addTeamMember(teamId, { userId: state.userId, role: state.role }),
+			teamsRepository.addMember(teamId, {
+				userId: state.userId,
+				role: state.role,
+			}),
 		{
 			onSuccess: async () => {
 				notifications.show({

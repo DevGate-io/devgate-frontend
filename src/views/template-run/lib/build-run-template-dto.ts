@@ -1,4 +1,4 @@
-import type { RunTemplateDtoType } from '@/shared/api/templates/run-template';
+import type { RunTemplateDtoType } from '@/shared/api/templates/types';
 import type { TemplateRunFormStateType } from '@/views/template-run/types';
 
 const trimOrUndefined = (value: string): string | undefined => {

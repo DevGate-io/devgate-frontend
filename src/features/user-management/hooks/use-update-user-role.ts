@@ -6,7 +6,7 @@ import { useMutation, useQueryClient } from 'react-query';
 import type { Role } from '@/entities/user';
 import { USER_MANAGEMENT_LABELS } from '@/features/user-management/constants';
 import { USER_QUERY_KEYS } from '@/shared/api/users/query-keys';
-import { updateUserRole } from '@/shared/api/users/update-user-role';
+import { usersRepository } from '@/shared/api/users/repository';
 
 type UpdateRoleArgs = {
 	userId: string;
@@ -19,7 +19,8 @@ export const useUpdateUserRole = () => {
 	const queryClient = useQueryClient();
 
 	return useMutation(
-		({ userId, role }: UpdateRoleArgs) => updateUserRole(userId, { role }),
+		({ userId, role }: UpdateRoleArgs) =>
+			usersRepository.updateRole(userId, { role }),
 		{
 			onSuccess: async (updated, vars) => {
 				notifications.show({

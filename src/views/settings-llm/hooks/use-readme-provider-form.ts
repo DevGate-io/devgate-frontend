@@ -3,7 +3,7 @@
 import { useForm } from '@mantine/form';
 import { useMutation } from 'react-query';
 import type { ReadmeProviderKind, ReadmeProviderType } from '@/entities/readme';
-import { discoverReadmeModels } from '@/shared/api/readme/discover-readme-models';
+import { readmeRepository } from '@/shared/api/readme/repository';
 import { SETTINGS_LLM_LABELS } from '@/views/settings-llm/constants';
 
 export type ReadmeProviderFormValuesType = {
@@ -96,7 +96,7 @@ export const useReadmeProviderForm = ({
 		},
 	});
 
-	const discovery = useMutation(discoverReadmeModels);
+	const discovery = useMutation(readmeRepository.discoverModels);
 	const { baseUrl, kind, apiKey, clearApiKey } = form.values;
 	const discoveryConfig = {
 		providerId: provider?.id,

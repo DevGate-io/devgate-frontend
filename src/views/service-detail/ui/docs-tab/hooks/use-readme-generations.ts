@@ -1,11 +1,9 @@
 'use client';
 
 import { useQuery } from 'react-query';
-import {
-	getReadmeGenerations,
-	README_GENERATIONS_PAGE_SIZE,
-} from '@/shared/api/readme/get-readme-generations';
+import { README_GENERATIONS_PAGE_SIZE } from '@/shared/api/readme/constants';
 import { README_QUERY_KEYS } from '@/shared/api/readme/query-keys';
+import { readmeRepository } from '@/shared/api/readme/repository';
 
 const ACTIVE_STATUSES = new Set(['queued', 'running']);
 
@@ -13,7 +11,7 @@ export const useReadmeGenerations = (serviceId: string, page: number) =>
 	useQuery(
 		[README_QUERY_KEYS.GENERATIONS, serviceId, 'page', page],
 		() =>
-			getReadmeGenerations(serviceId, {
+			readmeRepository.getGenerations(serviceId, {
 				limit: README_GENERATIONS_PAGE_SIZE,
 				offset: (page - 1) * README_GENERATIONS_PAGE_SIZE,
 			}),

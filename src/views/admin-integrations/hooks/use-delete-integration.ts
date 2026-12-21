@@ -3,15 +3,15 @@
 import { notifications } from '@mantine/notifications';
 import { useRouter } from 'next/navigation';
 import { useMutation, useQueryClient } from 'react-query';
-import { deleteIntegration } from '@/shared/api/integrations/delete-integration';
 import { INTEGRATION_QUERY_KEYS } from '@/shared/api/integrations/query-keys';
+import { integrationsRepository } from '@/shared/api/integrations/repository';
 import { ADMIN_INTEGRATIONS_MODAL_LABELS } from '@/views/admin-integrations/constants';
 
 export const useDeleteIntegration = () => {
 	const router = useRouter();
 	const queryClient = useQueryClient();
 
-	return useMutation((id: string) => deleteIntegration(id), {
+	return useMutation((id: string) => integrationsRepository.delete(id), {
 		onSuccess: async () => {
 			notifications.show({
 				color: 'green',

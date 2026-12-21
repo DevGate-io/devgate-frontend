@@ -1,8 +1,8 @@
-import { getTemplates } from '@/shared/api/templates/get-templates.server';
+import { templatesServerRepository } from '@/shared/api/templates/repository.server';
 import { TemplatesView } from '@/views/templates';
 
 const TemplatesPage = async () => {
-	const templates = await getTemplates();
+	const templates = await templatesServerRepository.list();
 
 	return <TemplatesView templates={templates} />;
 };

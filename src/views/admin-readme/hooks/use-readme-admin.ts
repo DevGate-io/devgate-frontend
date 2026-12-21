@@ -2,9 +2,8 @@
 
 import { useQuery } from 'react-query';
 import { Role } from '@/entities/user';
-import { getReadmePushEvents } from '@/shared/api/readme/get-readme-push-events';
-import { getReadmeTemplates } from '@/shared/api/readme/get-readme-templates';
 import { README_QUERY_KEYS } from '@/shared/api/readme/query-keys';
+import { readmeRepository } from '@/shared/api/readme/repository';
 import { useSession } from '@/shared/hooks/use-session';
 
 export const useReadmeAdmin = () => {
@@ -13,12 +12,12 @@ export const useReadmeAdmin = () => {
 
 	const templatesQuery = useQuery(
 		[README_QUERY_KEYS.TEMPLATES, 'admin'],
-		() => getReadmeTemplates(true),
+		() => readmeRepository.getTemplates(true),
 		{ enabled: isAdmin },
 	);
 	const pushEventsQuery = useQuery(
 		[README_QUERY_KEYS.PUSH_EVENTS],
-		() => getReadmePushEvents(),
+		() => readmeRepository.getPushEvents(),
 		{ enabled: isAdmin },
 	);
 

@@ -1,7 +1,7 @@
 import { notFound } from 'next/navigation';
 import { IntegrationKind } from '@/entities/integration';
-import { getIntegrations } from '@/shared/api/integrations/get-integrations.server';
-import { getTemplateById } from '@/shared/api/templates/get-template-by-id.server';
+import { integrationsServerRepository } from '@/shared/api/integrations/repository.server';
+import { templatesServerRepository } from '@/shared/api/templates/repository.server';
 import { EditTemplateView } from '@/views/template-form/edit';
 
 type TemplateEditPageProps = {
@@ -11,8 +11,8 @@ type TemplateEditPageProps = {
 const TemplateEditPage = async ({ params }: TemplateEditPageProps) => {
 	const { id } = await params;
 	const [template, integrations] = await Promise.all([
-		getTemplateById(id),
-		getIntegrations(),
+		templatesServerRepository.getById(id),
+		integrationsServerRepository.list(),
 	]);
 
 	if (!template) {

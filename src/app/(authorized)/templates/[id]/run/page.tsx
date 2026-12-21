@@ -1,7 +1,7 @@
 import { notFound } from 'next/navigation';
-import { getProjects } from '@/shared/api/projects/get-projects.server';
-import { getTeams } from '@/shared/api/teams/get-teams.server';
-import { getTemplateById } from '@/shared/api/templates/get-template-by-id.server';
+import { projectsServerRepository } from '@/shared/api/projects/repository.server';
+import { teamsServerRepository } from '@/shared/api/teams/repository.server';
+import { templatesServerRepository } from '@/shared/api/templates/repository.server';
 import { TemplateRunView } from '@/views/template-run';
 
 type TemplateRunPageProps = {
@@ -11,9 +11,9 @@ type TemplateRunPageProps = {
 const TemplateRunPage = async ({ params }: TemplateRunPageProps) => {
 	const { id } = await params;
 	const [template, teams, projects] = await Promise.all([
-		getTemplateById(id),
-		getTeams(),
-		getProjects(),
+		templatesServerRepository.getById(id),
+		teamsServerRepository.list(),
+		projectsServerRepository.list(),
 	]);
 
 	if (!template) {

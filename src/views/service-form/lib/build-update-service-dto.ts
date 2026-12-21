@@ -1,5 +1,5 @@
 import type { ServiceEnvironmentType, ServiceType } from '@/entities/service';
-import type { UpdateServiceDtoType } from '@/shared/api/services/update-service';
+import type { UpdateServiceDtoType } from '@/shared/api/services/types';
 import { buildCreateServiceDto } from '@/views/service-form/lib/build-create-service-dto';
 import type { ServiceFormStateType } from '@/views/service-form/types';
 

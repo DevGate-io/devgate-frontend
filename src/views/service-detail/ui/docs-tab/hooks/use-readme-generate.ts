@@ -3,8 +3,8 @@
 import { useForm } from '@mantine/form';
 import { notifications } from '@mantine/notifications';
 import { useMutation, useQueryClient } from 'react-query';
-import { generateReadme } from '@/shared/api/readme/generate-readme';
 import { README_QUERY_KEYS } from '@/shared/api/readme/query-keys';
+import { readmeRepository } from '@/shared/api/readme/repository';
 import { getApiErrorMessage } from '@/shared/lib/get-api-error-message';
 import { README_DOCS_LABELS } from '@/views/service-detail/ui/docs-tab/constants';
 
@@ -37,7 +37,7 @@ export const useReadmeGenerate = ({
 
 	const mutation = useMutation(
 		(values: ReadmeGenerateFormValuesType) =>
-			generateReadme(serviceId, {
+			readmeRepository.generate(serviceId, {
 				templateId: values.templateId,
 				providerId: values.providerId,
 				model: values.model,

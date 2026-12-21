@@ -1,6 +1,6 @@
 import { redirect } from 'next/navigation';
 import { Role, type User } from '@/entities/user';
-import { getCurrentUser } from '@/shared/api/auth/get-current-user.server';
+import { authServerRepository } from '@/shared/api/auth/repository.server';
 import { pageConfig } from '@/shared/config/page.config';
 import { OrganizationCreateView } from '@/views/organization-create';
 
@@ -8,7 +8,7 @@ const NewOrganizationPage = async () => {
 	let user: User;
 
 	try {
-		user = await getCurrentUser();
+		user = await authServerRepository.getCurrentUser();
 	} catch (error) {
 		console.error(error);
 		redirect(pageConfig.auth.login);

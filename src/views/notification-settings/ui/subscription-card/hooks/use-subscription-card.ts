@@ -8,9 +8,8 @@ import { useMutation, useQueryClient } from 'react-query';
 import type { AuditAction } from '@/entities/audit-event';
 import { AUDIT_ACTION_LABEL } from '@/entities/audit-event/labels';
 import type { NotificationSubscriptionType } from '@/entities/notification';
-import { deleteSubscription } from '@/shared/api/notifications/delete-subscription';
 import { NOTIFICATION_QUERY_KEYS } from '@/shared/api/notifications/query-keys';
-import { updateSubscription } from '@/shared/api/notifications/update-subscription';
+import { notificationsRepository } from '@/shared/api/notifications/repository';
 import { NOTIFICATION_SETTINGS_LABELS } from '@/views/notification-settings/constants';
 
 export const useSubscriptionCard = (
@@ -32,7 +31,8 @@ export const useSubscriptionCard = (
 	};
 
 	const updateMutation = useMutation(
-		(enabled: boolean) => updateSubscription(subscription.id, { enabled }),
+		(enabled: boolean) =>
+			notificationsRepository.updateSubscription(subscription.id, { enabled }),
 		{
 			onSuccess: async () => {
 				await queryClient.invalidateQueries([
@@ -45,7 +45,7 @@ export const useSubscriptionCard = (
 	);
 
 	const deleteMutation = useMutation(
-		() => deleteSubscription(subscription.id),
+		() => notificationsRepository.deleteSubscription(subscription.id),
 		{
 			onSuccess: async () => {
 				notifications.show({

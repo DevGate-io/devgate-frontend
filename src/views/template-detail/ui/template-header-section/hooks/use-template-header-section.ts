@@ -5,8 +5,8 @@ import { notifications } from '@mantine/notifications';
 import { useRouter } from 'next/navigation';
 import { useMutation, useQueryClient } from 'react-query';
 import type { TemplateType } from '@/entities/template';
-import { deleteTemplate } from '@/shared/api/templates/delete-template';
 import { TEMPLATE_QUERY_KEYS } from '@/shared/api/templates/query-keys';
+import { templatesRepository } from '@/shared/api/templates/repository';
 import { pageConfig } from '@/shared/config/page.config';
 import { formatLabel } from '@/shared/lib/format-label';
 import { TEMPLATE_DETAIL_LABELS } from '@/views/template-detail/constants';
@@ -17,28 +17,31 @@ export const useTemplateHeaderSection = (template: TemplateType) => {
 	const [deleteOpened, { open: openDelete, close: closeDelete }] =
 		useDisclosure(false);
 
-	const deleteMutation = useMutation(() => deleteTemplate(template.id), {
-		onSuccess: async () => {
-			notifications.show({
-				color: 'green',
-				title: TEMPLATE_DETAIL_LABELS.deleteSuccessTitle,
-				message: TEMPLATE_DETAIL_LABELS.deleteSuccessMessage,
-			});
-			await queryClient.invalidateQueries([TEMPLATE_QUERY_KEYS.LIST]);
-			router.push(pageConfig.templates.list);
-			router.refresh();
+	const deleteMutation = useMutation(
+		() => templatesRepository.delete(template.id),
+		{
+			onSuccess: async () => {
+				notifications.show({
+					color: 'green',
+					title: TEMPLATE_DETAIL_LABELS.deleteSuccessTitle,
+					message: TEMPLATE_DETAIL_LABELS.deleteSuccessMessage,
+				});
+				await queryClient.invalidateQueries([TEMPLATE_QUERY_KEYS.LIST]);
+				router.push(pageConfig.templates.list);
+				router.refresh();
+			},
+			onError: (error) => {
+				notifications.show({
+					color: 'danger',
+					title: TEMPLATE_DETAIL_LABELS.deleteErrorTitle,
+					message:
+						error instanceof Error
+							? error.message
+							: TEMPLATE_DETAIL_LABELS.deleteError,
+				});
+			},
 		},
-		onError: (error) => {
-			notifications.show({
-				color: 'danger',
-				title: TEMPLATE_DETAIL_LABELS.deleteErrorTitle,
-				message:
-					error instanceof Error
-						? error.message
-						: TEMPLATE_DETAIL_LABELS.deleteError,
-			});
-		},
-	});
+	);
 
 	return {
 		handlers: {

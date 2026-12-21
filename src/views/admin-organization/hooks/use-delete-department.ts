@@ -3,8 +3,8 @@
 import { notifications } from '@mantine/notifications';
 import { useRouter } from 'next/navigation';
 import { useMutation, useQueryClient } from 'react-query';
-import { deleteDepartment } from '@/shared/api/organizations/delete-department';
 import { ORGANIZATION_QUERY_KEYS } from '@/shared/api/organizations/query-keys';
+import { organizationsRepository } from '@/shared/api/organizations/repository';
 import {
 	ADMIN_ORGANIZATION_LABELS,
 	DELETE_DEPARTMENT_LABELS,
@@ -15,7 +15,8 @@ export const useDeleteDepartment = (organizationId: string) => {
 	const queryClient = useQueryClient();
 
 	return useMutation(
-		(departmentId: string) => deleteDepartment(organizationId, departmentId),
+		(departmentId: string) =>
+			organizationsRepository.deleteDepartment(organizationId, departmentId),
 		{
 			onSuccess: async () => {
 				notifications.show({

@@ -11,10 +11,9 @@ import {
 	PipelineStreamStatus,
 	type UsePipelineStreamParamsType,
 } from '@/features/project-pipelines/types';
-import { refreshSession } from '@/shared/api/auth/refresh-session';
-import { getPipelineJobLog } from '@/shared/api/pipelines/get-pipeline-job-log';
+import { authRepository } from '@/shared/api/auth/repository';
+import { pipelinesRepository } from '@/shared/api/pipelines/repository';
 
-const STREAM_URL_PREFIX = '/api/pipelines';
 const RECONNECT_DELAY_MS = 3_000;
 const MAX_RECONNECT_ATTEMPTS = 5;
 
@@ -77,7 +76,8 @@ export const usePipelineStream = ({
 
 			requestedJobs.add(jobId);
 
-			getPipelineJobLog({ integrationId, project, jobId })
+			pipelinesRepository
+				.getJobLog({ integrationId, project, jobId })
 				.then((log) => {
 					if (!controller.signal.aborted) {
 						basesByJob = { ...basesByJob, [jobId]: log };
@@ -93,7 +93,8 @@ export const usePipelineStream = ({
 					continue;
 				}
 
-				getPipelineJobLog({ integrationId, project, jobId: job.id })
+				pipelinesRepository
+					.getJobLog({ integrationId, project, jobId: job.id })
 					.then((log) => {
 						if (!controller.signal.aborted) {
 							basesByJob = { ...basesByJob, [job.id]: log };
@@ -164,16 +165,16 @@ export const usePipelineStream = ({
 				status: PipelineStreamStatus.CONNECTING,
 			}));
 
-			const streamUrl = `${STREAM_URL_PREFIX}/${integrationId}/runs/${runId}/stream?project=${encodeURIComponent(project)}`;
-			const response = await fetch(streamUrl, {
-				signal: controller.signal,
-			});
+			const response = await pipelinesRepository.openRunStream(
+				{ integrationId, runId, project },
+				controller.signal,
+			);
 
 			if (response.status === 401 && !refreshed) {
 				refreshed = true;
 
 				try {
-					await refreshSession();
+					await authRepository.refreshSession();
 				} catch {
 					// Refresh failed — fall through to the retry/error path below.
 				}

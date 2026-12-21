@@ -2,11 +2,8 @@
 
 import { notifications } from '@mantine/notifications';
 import { useMutation, useQueryClient } from 'react-query';
-import { createReadmeProvider } from '@/shared/api/readme/create-readme-provider';
-import { deleteReadmeProvider } from '@/shared/api/readme/delete-readme-provider';
 import { README_QUERY_KEYS } from '@/shared/api/readme/query-keys';
-import { testReadmeProvider } from '@/shared/api/readme/test-readme-provider';
-import { updateReadmeProvider } from '@/shared/api/readme/update-readme-provider';
+import { readmeRepository } from '@/shared/api/readme/repository';
 import { getApiErrorMessage } from '@/shared/lib/get-api-error-message';
 import { SETTINGS_LLM_LABELS } from '@/views/settings-llm/constants';
 
@@ -30,7 +27,7 @@ export const useReadmeProviderActions = () => {
 		});
 	};
 
-	const createMutation = useMutation(createReadmeProvider, {
+	const createMutation = useMutation(readmeRepository.createProvider, {
 		onSuccess: async () => {
 			notifications.show({
 				color: 'green',
@@ -47,8 +44,8 @@ export const useReadmeProviderActions = () => {
 			dto,
 		}: {
 			id: string;
-			dto: Parameters<typeof updateReadmeProvider>[1];
-		}) => updateReadmeProvider(id, dto),
+			dto: Parameters<typeof readmeRepository.updateProvider>[1];
+		}) => readmeRepository.updateProvider(id, dto),
 		{
 			onSuccess: async () => {
 				notifications.show({
@@ -61,11 +58,11 @@ export const useReadmeProviderActions = () => {
 			onError,
 		},
 	);
-	const deleteMutation = useMutation(deleteReadmeProvider, {
+	const deleteMutation = useMutation(readmeRepository.deleteProvider, {
 		onSuccess: invalidate,
 		onError,
 	});
-	const testMutation = useMutation(testReadmeProvider, {
+	const testMutation = useMutation(readmeRepository.testProvider, {
 		onSuccess: (result) => {
 			notifications.show({
 				color: result.ok ? 'green' : 'danger',

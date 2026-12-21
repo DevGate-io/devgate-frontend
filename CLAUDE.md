@@ -46,7 +46,7 @@ UX direction (spec §13): top-nav `Catalog / Templates / My Services / Teams / M
 - **Семантика > div.** Перед каждым `<div>` спросить: `<section>` / `<article>` / `<aside>` / `<header>` / `<nav>` / `<main>` / `<ul>`+`<li>` / `<dl>`+`<dt>`+`<dd>` / `<form>` / `<button>` / `<a>` / `<time>`?
 - **Декомпозиция.** Компонент >80 строк JSX или с 3+ блоками → разбить на под-компоненты (`<parent>/ui/<child>/index.tsx`). **Логика — не в UI:** компонент только рендерит готовые данные и пробрасывает `handle*`. `useQuery`/`useMutation`/`useForm`/`useEffect`/таймеры, парсинг, фильтрация/сортировка, сборка DTO, тексты ошибок → `hooks/use-<feature>.ts` / `lib/`. Mock-данные и UI-тексты → `constants.ts`.
 - **Naming строго:** папки lower-kebab-case; компоненты PascalCase; props `<Component>Props`; типы данных `<Name>Type`; enums — PascalCase без суффикса (как `Role`, `ServiceHealth`); константы UPPER_SNAKE_CASE; CSS-классы lowerCamelCase; CSS-переменные kebab-case; обработчики `handle*`; файлы хуков/утилит kebab-case (`use-foo.ts`, `do-bar.ts`).
-- **API:** каждый запрос — отдельный файл в `shared/api/<domain>/<verb-resource>.ts` (`login.ts`, `get-services.ts`). React Query keys в `query-keys.ts` как UPPER_SNAKE_CASE. `useQuery`/`useMutation` — в хуках фичи.
+- **API:** запросы домена — методы объекта в `shared/api/<domain>/repository.ts`, например `servicesRepository.list()`. Для прямых запросов с сервера используется `repository.server.ts`. React Query keys в `query-keys.ts` как UPPER_SNAKE_CASE. `useQuery`/`useMutation` — в хуках фичи.
 - **Auth:** access+refresh — HttpOnly cookie. Refresh-interceptor: 401 → `/auth/refresh` → retry с `_retry`; на повторный fail — `clearAuthCookie` + redirect + `queryClient.invalidateQueries`. `useSession()` через react-query с `AUTH_QUERY_KEYS.CURRENT_USER`.
 - **CSS:** только модули, **только логические свойства** (`margin-block-*`, `padding-inline-*`), цвета через `light-dark()` + `--mantine-color-*` токены. Адаптив — `@mixin responsive prop, mobile, tablet, desktop` (см. `docs/responsive.md`).
 - **React Compiler включён** — НЕ использовать `useMemo`/`useCallback` без явной причины.
@@ -112,9 +112,9 @@ Higher layers may import from lower layers, never the reverse. `app/` files shou
 
 ### API layer
 
-- `shared/api/client.ts` exports an `axios` instance with `baseURL = process.env.NEXT_PUBLIC_API_URL` and `withCredentials: true`.
-- `shared/api/interceptors/server.ts` is a `'use server'` request interceptor that reads the `jwtToken` cookie via `next/headers` and sets `Authorization` via `shared/lib/generateAuthorizationHeader`. Because it uses server-only `cookies()`, the client is intended to be called from server components / server actions.
-- Endpoint paths are centralized in `shared/config/api-urls.ts`. Per `docs/plans/agent-rules.md`, target shape is **one file per request** in `shared/api/<domain>/<verb-resource>.ts` (kebab-case). The current `AuthService`-as-object in `shared/api/auth/index.ts` is legacy — split into separate files when touching that area.
+- `shared/api/client.ts` sends browser requests through `/api`. `shared/api/client.server.ts` sends requests directly to `NEXT_PUBLIC_API_URL`.
+- `shared/api/interceptors/server.ts` reads the access token cookie via `next/headers` and sets the `Authorization` header for the server client.
+- Endpoint paths are centralized in `shared/config/api-urls.ts`. Domain repositories expose their methods in `shared/api/<domain>/repository.ts`. Server Components use `repository.server.ts` for direct backend requests. Keep domain types and query keys next to the repository.
 - `ACCESS_TOKEN_KEY` and `COLOR_SCHEME_COOKIE` live in `shared/constants.ts` (single-file legacy — should migrate to `shared/constants/<topic>.ts` when next touched). `proxy.ts` reads the same constant.
 
 ### Stack notes

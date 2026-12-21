@@ -2,8 +2,10 @@
 
 import { useState } from 'react';
 import type { ReadmeProviderType } from '@/entities/readme';
-import type { ReadmeProviderCreateType } from '@/shared/api/readme/create-readme-provider';
-import type { ReadmeProviderUpdateType } from '@/shared/api/readme/update-readme-provider';
+import type {
+	ReadmeProviderCreateType,
+	ReadmeProviderUpdateType,
+} from '@/shared/api/readme/types';
 import { useReadmeProviderActions } from '@/views/settings-llm/hooks/use-readme-provider-actions';
 import type { ReadmeProviderFormSubmitType } from '@/views/settings-llm/hooks/use-readme-provider-form';
 

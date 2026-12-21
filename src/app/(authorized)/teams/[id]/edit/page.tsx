@@ -1,5 +1,5 @@
 import { notFound } from 'next/navigation';
-import { getTeamById } from '@/shared/api/teams/get-team-by-id.server';
+import { teamsServerRepository } from '@/shared/api/teams/repository.server';
 import { EditTeamView } from '@/views/team-form/edit';
 
 type EditTeamPageProps = {
@@ -8,7 +8,7 @@ type EditTeamPageProps = {
 
 const EditTeamPage = async ({ params }: EditTeamPageProps) => {
 	const { id } = await params;
-	const team = await getTeamById(id);
+	const team = await teamsServerRepository.getById(id);
 
 	if (!team) {
 		notFound();

@@ -1,7 +1,7 @@
 import type { AuditEventType } from '@/entities/audit-event';
 import type { TeamRole, TeamType } from '@/entities/team';
-import { getAuditEvents } from '@/shared/api/audit/get-audit-events.server';
-import { getTeams } from '@/shared/api/teams/get-teams.server';
+import { auditServerRepository } from '@/shared/api/audit/repository.server';
+import { teamsServerRepository } from '@/shared/api/teams/repository.server';
 
 const ACTIVITY_LIMIT = 5;
 
@@ -19,8 +19,8 @@ export const loadUserProfileData = async (
 	userId: string,
 ): Promise<UserProfileDataType> => {
 	const [allTeams, actorEvents] = await Promise.all([
-		getTeams(),
-		getAuditEvents({ actorIds: [userId] }),
+		teamsServerRepository.list(),
+		auditServerRepository.list({ actorIds: [userId] }),
 	]);
 
 	const teams: TeamMembershipType[] = [];

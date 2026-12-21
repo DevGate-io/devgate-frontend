@@ -4,11 +4,9 @@ import { useForm } from '@mantine/form';
 import { notifications } from '@mantine/notifications';
 import { useRouter } from 'next/navigation';
 import { useMutation, useQueryClient } from 'react-query';
-import {
-	type CreateServiceDtoType,
-	createService,
-} from '@/shared/api/services/create-service';
 import { SERVICE_QUERY_KEYS } from '@/shared/api/services/query-keys';
+import { servicesRepository } from '@/shared/api/services/repository';
+import type { CreateServiceDtoType } from '@/shared/api/services/types';
 import { pageConfig } from '@/shared/config/page.config';
 import { SERVICE_FORM_LABELS } from '@/views/service-form/constants';
 import { buildCreateServiceDto } from '@/views/service-form/lib/build-create-service-dto';
@@ -39,7 +37,7 @@ export const useCreateServiceForm = () => {
 
 	const mutation = useMutation(
 		(state: ServiceFormStateType) =>
-			createService(
+			servicesRepository.create(
 				buildCreateServiceDto(state) satisfies CreateServiceDtoType,
 			),
 		{

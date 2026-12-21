@@ -3,11 +3,9 @@
 import { notifications } from '@mantine/notifications';
 import { useRouter } from 'next/navigation';
 import { useMutation, useQueryClient } from 'react-query';
-import {
-	type CreateIntegrationDtoType,
-	createIntegration,
-} from '@/shared/api/integrations/create-integration';
 import { INTEGRATION_QUERY_KEYS } from '@/shared/api/integrations/query-keys';
+import { integrationsRepository } from '@/shared/api/integrations/repository';
+import type { CreateIntegrationDtoType } from '@/shared/api/integrations/types';
 import { ADMIN_INTEGRATIONS_MODAL_LABELS } from '@/views/admin-integrations/constants';
 
 export const useCreateIntegration = () => {
@@ -15,7 +13,7 @@ export const useCreateIntegration = () => {
 	const queryClient = useQueryClient();
 
 	return useMutation(
-		(dto: CreateIntegrationDtoType) => createIntegration(dto),
+		(dto: CreateIntegrationDtoType) => integrationsRepository.create(dto),
 		{
 			onSuccess: async () => {
 				notifications.show({

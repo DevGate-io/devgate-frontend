@@ -1,4 +1,4 @@
-import type { CreateProjectDtoType } from '@/shared/api/projects/create-project';
+import type { CreateProjectDtoType } from '@/shared/api/projects/types';
 import { trimOrUndefined } from '@/shared/lib/form-validators';
 import type { ProjectFormStateType } from '@/views/project-form/types';
 

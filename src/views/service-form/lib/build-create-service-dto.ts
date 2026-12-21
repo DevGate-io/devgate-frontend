@@ -1,4 +1,4 @@
-import type { CreateServiceDtoType } from '@/shared/api/services/create-service';
+import type { CreateServiceDtoType } from '@/shared/api/services/types';
 import { trimOrUndefined } from '@/shared/lib/form-validators';
 import type { ServiceFormStateType } from '@/views/service-form/types';
 

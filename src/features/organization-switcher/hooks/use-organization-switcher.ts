@@ -4,8 +4,8 @@ import { useQuery } from 'react-query';
 import type { OrganizationType } from '@/entities/organization';
 import { getSelectedOrganization } from '@/entities/organization/lib/get-selected-organization';
 import { Role } from '@/entities/user';
-import { getOrganizations } from '@/shared/api/organizations/get-organizations';
 import { ORGANIZATION_QUERY_KEYS } from '@/shared/api/organizations/query-keys';
+import { organizationsRepository } from '@/shared/api/organizations/repository';
 import { useCurrentUser } from '@/shared/config/app-providers/auth-provider';
 import { useHydrated } from '@/shared/hooks/use-hydrated';
 import { useOrganizationStore } from '@/shared/stores/use-organization-store';
@@ -22,7 +22,7 @@ export const useOrganizationSwitcher = () => {
 
 	const { data, isError } = useQuery<OrganizationType[]>(
 		[ORGANIZATION_QUERY_KEYS.LIST],
-		getOrganizations,
+		organizationsRepository.list,
 		{ refetchOnWindowFocus: false },
 	);
 

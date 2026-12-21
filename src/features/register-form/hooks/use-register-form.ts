@@ -8,7 +8,7 @@ import {
 	REGISTER_FORM_VALIDATORS,
 } from '@/features/register-form/models/register-form.constants';
 import type { RegisterFormState } from '@/features/register-form/types';
-import { setAuthCookies } from '@/shared/api/auth/actions';
+import { authRepository } from '@/shared/api/auth/repository';
 import type { AuthenticatedResponse } from '@/shared/api/auth/types';
 import { pageConfig } from '@/shared/config/page.config';
 
@@ -33,7 +33,7 @@ export const useRegisterForm = () => {
 		RegisterFormState
 	>((data) => performRegister(data), {
 		onSuccess: async ({ accessToken, refreshToken }) => {
-			await setAuthCookies(accessToken, refreshToken);
+			await authRepository.setAuthCookies(accessToken, refreshToken);
 			router.replace(pageConfig.onboarding.organization);
 			router.refresh();
 		},

@@ -1,0 +1,1 @@
+export const README_GENERATIONS_PAGE_SIZE = 10;

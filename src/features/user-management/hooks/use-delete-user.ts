@@ -4,8 +4,8 @@ import { notifications } from '@mantine/notifications';
 import { useRouter } from 'next/navigation';
 import { useMutation, useQueryClient } from 'react-query';
 import { USER_MANAGEMENT_LABELS } from '@/features/user-management/constants';
-import { deleteUser } from '@/shared/api/users/delete-user';
 import { USER_QUERY_KEYS } from '@/shared/api/users/query-keys';
+import { usersRepository } from '@/shared/api/users/repository';
 
 type UseDeleteUserOptionsType = {
 	redirectTo?: string;
@@ -15,7 +15,7 @@ export const useDeleteUser = (options?: UseDeleteUserOptionsType) => {
 	const router = useRouter();
 	const queryClient = useQueryClient();
 
-	return useMutation((id: string) => deleteUser(id), {
+	return useMutation((id: string) => usersRepository.delete(id), {
 		onSuccess: async () => {
 			notifications.show({
 				color: 'green',

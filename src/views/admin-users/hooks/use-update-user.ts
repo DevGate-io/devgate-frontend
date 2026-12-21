@@ -5,17 +5,15 @@ import { useRouter } from 'next/navigation';
 import { useMutation, useQueryClient } from 'react-query';
 import { USER_MANAGEMENT_LABELS } from '@/features/user-management/constants';
 import { USER_QUERY_KEYS } from '@/shared/api/users/query-keys';
-import {
-	type UpdateUserDtoType,
-	updateUser,
-} from '@/shared/api/users/update-user';
+import { usersRepository } from '@/shared/api/users/repository';
+import type { UpdateUserDtoType } from '@/shared/api/users/types';
 import { ADMIN_USERS_MODAL_LABELS } from '@/views/admin-users/constants';
 
 export const useUpdateUser = () => {
 	const router = useRouter();
 	const queryClient = useQueryClient();
 
-	return useMutation((dto: UpdateUserDtoType) => updateUser(dto), {
+	return useMutation((dto: UpdateUserDtoType) => usersRepository.update(dto), {
 		onSuccess: async () => {
 			notifications.show({
 				color: 'green',

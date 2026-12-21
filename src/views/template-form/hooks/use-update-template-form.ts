@@ -6,7 +6,7 @@ import { useRouter } from 'next/navigation';
 import { useMutation, useQueryClient } from 'react-query';
 import type { TemplateType } from '@/entities/template';
 import { TEMPLATE_QUERY_KEYS } from '@/shared/api/templates/query-keys';
-import { updateTemplate } from '@/shared/api/templates/update-template';
+import { templatesRepository } from '@/shared/api/templates/repository';
 import { pageConfig } from '@/shared/config/page.config';
 import { TEMPLATE_FORM_LABELS } from '@/views/template-form/constants';
 import { buildUpdateTemplateDto } from '@/views/template-form/lib/build-update-template-dto';
@@ -33,7 +33,7 @@ export const useUpdateTemplateForm = (template: TemplateType) => {
 
 	const mutation = useMutation(
 		(state: TemplateFormStateType) =>
-			updateTemplate(template.id, buildUpdateTemplateDto(state)),
+			templatesRepository.update(template.id, buildUpdateTemplateDto(state)),
 		{
 			onSuccess: async (updated) => {
 				notifications.show({

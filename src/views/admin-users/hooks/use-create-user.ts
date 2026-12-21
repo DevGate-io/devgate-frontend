@@ -4,18 +4,16 @@ import { notifications } from '@mantine/notifications';
 import { useRouter } from 'next/navigation';
 import { useMutation, useQueryClient } from 'react-query';
 import { USER_MANAGEMENT_LABELS } from '@/features/user-management/constants';
-import {
-	type CreateUserDtoType,
-	createUser,
-} from '@/shared/api/users/create-user';
 import { USER_QUERY_KEYS } from '@/shared/api/users/query-keys';
+import { usersRepository } from '@/shared/api/users/repository';
+import type { CreateUserDtoType } from '@/shared/api/users/types';
 import { ADMIN_USERS_MODAL_LABELS } from '@/views/admin-users/constants';
 
 export const useCreateUser = () => {
 	const router = useRouter();
 	const queryClient = useQueryClient();
 
-	return useMutation((dto: CreateUserDtoType) => createUser(dto), {
+	return useMutation((dto: CreateUserDtoType) => usersRepository.create(dto), {
 		onSuccess: async () => {
 			notifications.show({
 				color: 'green',

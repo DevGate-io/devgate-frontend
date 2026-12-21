@@ -6,7 +6,7 @@ import { useRouter } from 'next/navigation';
 import { useMutation, useQueryClient } from 'react-query';
 import type { ProjectType } from '@/entities/project';
 import { PROJECT_QUERY_KEYS } from '@/shared/api/projects/query-keys';
-import { updateProject } from '@/shared/api/projects/update-project';
+import { projectsRepository } from '@/shared/api/projects/repository';
 import { pageConfig } from '@/shared/config/page.config';
 import { PROJECT_FORM_LABELS } from '@/views/project-form/constants';
 import { buildUpdateProjectDto } from '@/views/project-form/lib/build-update-project-dto';
@@ -31,7 +31,7 @@ export const useUpdateProjectForm = (project: ProjectType) => {
 
 	const mutation = useMutation(
 		(state: ProjectFormStateType) =>
-			updateProject(project.id, buildUpdateProjectDto(state)),
+			projectsRepository.update(project.id, buildUpdateProjectDto(state)),
 		{
 			onSuccess: async (updated) => {
 				notifications.show({
