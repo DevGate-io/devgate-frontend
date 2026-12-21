@@ -28,7 +28,7 @@ export const MemberListItem: FC<MemberListItemProps> = ({ member, teamId }) => {
 				{getNameInitials(member.userName)}
 			</span>
 			<div className={css.identity}>
-				<Link className={css.name} href={pageConfig.user(member.userId)}>
+				<Link className={css.name} href={pageConfig.users.user(member.userId)}>
 					{member.userName}
 				</Link>
 				{member.userEmail && (

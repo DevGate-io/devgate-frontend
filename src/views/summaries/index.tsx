@@ -29,7 +29,7 @@ export const SummariesView: FC<SummariesViewProps> = ({
 				title={SUMMARIES_LABELS.title}
 				description={SUMMARIES_LABELS.description}
 				actions={
-					<Button onClick={() => router.push(pageConfig.newSummary)}>
+					<Button onClick={() => router.push(pageConfig.summaries.newSummary)}>
 						{SUMMARIES_LABELS.createAction}
 					</Button>
 				}

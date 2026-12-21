@@ -28,7 +28,7 @@ export const TopServicesPanel: FC<TopServicesPanelProps> = ({
 			title={HOME_LABELS.topServicesTitle}
 			subtitle={HOME_LABELS.topServicesSubtitle(periodLabel)}
 			action={
-				<Link className={css.link} href={pageConfig.catalog}>
+				<Link className={css.link} href={pageConfig.catalog.list}>
 					{HOME_LABELS.allServicesLink}
 					<ArrowUpRightIcon
 						size={LINK_ICON_SIZE}

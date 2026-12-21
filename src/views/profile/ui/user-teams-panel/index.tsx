@@ -38,7 +38,10 @@ export const UserTeamsPanel: FC<UserTeamsPanelProps> = ({
 					<ul className={css.list}>
 						{items.map(({ team, role }) => (
 							<li key={team.id} className={css.item}>
-								<Link className={css.link} href={pageConfig.team(team.id)}>
+								<Link
+									className={css.link}
+									href={pageConfig.teams.team(team.id)}
+								>
 									<span className={css.name}>{team.name}</span>
 									<span className={css.slug}>{team.slug}</span>
 								</Link>

@@ -20,7 +20,7 @@ type SummaryCardProps = {
 };
 
 export const SummaryCard: FC<SummaryCardProps> = ({ summary, targetLabel }) => {
-	const href = pageConfig.summary(summary.id);
+	const href = pageConfig.summaries.summary(summary.id);
 
 	return (
 		<article className={css.root}>

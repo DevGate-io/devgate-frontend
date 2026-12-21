@@ -18,7 +18,7 @@ export const OrganizationCreateFormCard = () => {
 
 			<OrganizationSetupForm
 				className={css.form}
-				redirectTo={pageConfig.adminOrganization}
+				redirectTo={pageConfig.admin.organization}
 			/>
 		</Card>
 	);

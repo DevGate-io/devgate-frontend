@@ -34,7 +34,7 @@ export const TemplateCard: FC<TemplateCardProps> = ({ template }) => {
 				<h2 className={css.name}>
 					<Link
 						className={css.nameLink}
-						href={pageConfig.template(template.id)}
+						href={pageConfig.templates.template(template.id)}
 					>
 						{template.name}
 					</Link>

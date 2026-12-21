@@ -50,7 +50,7 @@ export const useCreateServiceForm = () => {
 					message: SERVICE_FORM_LABELS.successMessage,
 				});
 				await queryClient.invalidateQueries([SERVICE_QUERY_KEYS.LIST]);
-				router.push(pageConfig.service(created.id));
+				router.push(pageConfig.catalog.service(created.id));
 				router.refresh();
 			},
 			onError: (error) => {
@@ -70,7 +70,7 @@ export const useCreateServiceForm = () => {
 		form,
 		handlers: {
 			handleSubmit: (state: ServiceFormStateType) => mutation.mutate(state),
-			handleCancel: () => router.push(pageConfig.catalog),
+			handleCancel: () => router.push(pageConfig.catalog.list),
 		},
 		state: {
 			isLoading: mutation.isLoading,

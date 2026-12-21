@@ -42,7 +42,7 @@ export const useSession = () => {
 				hasTriedRefetch.current = true;
 				void query.refetch();
 			} else {
-				window.location.href = pageConfig.auth;
+				window.location.href = pageConfig.auth.login;
 			}
 		}
 	}, [query]);

@@ -25,7 +25,7 @@ export const useTemplateHeaderSection = (template: TemplateType) => {
 				message: TEMPLATE_DETAIL_LABELS.deleteSuccessMessage,
 			});
 			await queryClient.invalidateQueries([TEMPLATE_QUERY_KEYS.LIST]);
-			router.push(pageConfig.templates);
+			router.push(pageConfig.templates.list);
 			router.refresh();
 		},
 		onError: (error) => {
@@ -42,7 +42,8 @@ export const useTemplateHeaderSection = (template: TemplateType) => {
 
 	return {
 		handlers: {
-			handleEdit: () => router.push(pageConfig.templateEdit(template.id)),
+			handleEdit: () =>
+				router.push(pageConfig.templates.templateEdit(template.id)),
 			handleOpenDelete: openDelete,
 			handleCloseDelete: closeDelete,
 			handleConfirmDelete: () => {

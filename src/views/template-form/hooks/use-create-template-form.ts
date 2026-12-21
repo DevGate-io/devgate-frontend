@@ -48,7 +48,7 @@ export const useCreateTemplateForm = () => {
 					message: TEMPLATE_FORM_LABELS.successMessage,
 				});
 				await queryClient.invalidateQueries([TEMPLATE_QUERY_KEYS.LIST]);
-				router.push(pageConfig.template(created.id));
+				router.push(pageConfig.templates.template(created.id));
 				router.refresh();
 			},
 			onError: (error) => {
@@ -68,7 +68,7 @@ export const useCreateTemplateForm = () => {
 		form,
 		handlers: {
 			handleSubmit: (state: TemplateFormStateType) => mutation.mutate(state),
-			handleCancel: () => router.push(pageConfig.templates),
+			handleCancel: () => router.push(pageConfig.templates.list),
 		},
 		state: {
 			isLoading: mutation.isLoading,

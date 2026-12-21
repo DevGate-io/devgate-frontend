@@ -35,7 +35,10 @@ export const AuditRow: FC<AuditRowProps> = ({ event, actorName }) => {
 			</td>
 			<td className={css.actorCell}>
 				{actorName ? (
-					<Link className={css.actorLink} href={pageConfig.user(event.actorId)}>
+					<Link
+						className={css.actorLink}
+						href={pageConfig.users.user(event.actorId)}
+					>
 						{actorName}
 					</Link>
 				) : (

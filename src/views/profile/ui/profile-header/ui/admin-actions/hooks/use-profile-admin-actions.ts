@@ -7,7 +7,7 @@ import { pageConfig } from '@/shared/config/page.config';
 
 export const useProfileAdminActions = (user: TeamMemberUserType) => {
 	const [isDeleteOpen, setIsDeleteOpen] = useState(false);
-	const deleteMutation = useDeleteUser({ redirectTo: pageConfig.adminUsers });
+	const deleteMutation = useDeleteUser({ redirectTo: pageConfig.admin.users });
 
 	return {
 		state: {

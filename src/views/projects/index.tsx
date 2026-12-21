@@ -36,7 +36,7 @@ export const ProjectsView: FC<ProjectsViewProps> = ({
 				title={PROJECTS_LABELS.title}
 				description={PROJECTS_LABELS.description}
 				actions={
-					<Button onClick={() => router.push(pageConfig.newProject)}>
+					<Button onClick={() => router.push(pageConfig.projects.newProject)}>
 						{PROJECTS_LABELS.createProject}
 					</Button>
 				}

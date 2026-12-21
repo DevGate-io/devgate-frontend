@@ -52,7 +52,8 @@ export const useProjectCard = ({
 		},
 	});
 
-	const handleEdit = () => router.push(pageConfig.projectEdit(project.id));
+	const handleEdit = () =>
+		router.push(pageConfig.projects.projectEdit(project.id));
 
 	const handleOpenDelete = open;
 	const handleCloseDelete = close;

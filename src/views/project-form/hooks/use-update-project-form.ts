@@ -44,7 +44,7 @@ export const useUpdateProjectForm = (project: ProjectType) => {
 					PROJECT_QUERY_KEYS.DETAIL,
 					updated.id,
 				]);
-				router.push(pageConfig.project(updated.id));
+				router.push(pageConfig.projects.project(updated.id));
 				router.refresh();
 			},
 			onError: (error) => {
@@ -64,7 +64,7 @@ export const useUpdateProjectForm = (project: ProjectType) => {
 		form,
 		handlers: {
 			handleSubmit: (state: ProjectFormStateType) => mutation.mutate(state),
-			handleCancel: () => router.push(pageConfig.project(project.id)),
+			handleCancel: () => router.push(pageConfig.projects.project(project.id)),
 		},
 		state: {
 			isLoading: mutation.isLoading,

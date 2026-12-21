@@ -27,7 +27,7 @@ export const useOrganizationSetupGate = () => {
 
 	useEffect(() => {
 		if (isSetupRequired) {
-			router.replace(pageConfig.setupOrganization);
+			router.replace(pageConfig.onboarding.organization);
 		}
 	}, [isSetupRequired, router]);
 };

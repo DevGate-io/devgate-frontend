@@ -25,7 +25,7 @@ export const useTeamHeaderSection = (team: TeamType) => {
 				message: TEAM_DETAIL_LABELS.deleteSuccessMessage,
 			});
 			await queryClient.invalidateQueries([TEAM_QUERY_KEYS.LIST]);
-			router.push(pageConfig.teams);
+			router.push(pageConfig.teams.list);
 			router.refresh();
 		},
 		onError: (error) => {
@@ -42,7 +42,7 @@ export const useTeamHeaderSection = (team: TeamType) => {
 
 	return {
 		handlers: {
-			handleEdit: () => router.push(pageConfig.teamEdit(team.id)),
+			handleEdit: () => router.push(pageConfig.teams.teamEdit(team.id)),
 			handleOpenDelete: openDelete,
 			handleCloseDelete: closeDelete,
 			handleConfirmDelete: () => {

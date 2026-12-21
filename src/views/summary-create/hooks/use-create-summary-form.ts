@@ -40,7 +40,7 @@ export const useCreateSummaryForm = () => {
 					message: SUMMARY_CREATE_LABELS.successMessage,
 				});
 				await queryClient.invalidateQueries([SUMMARY_QUERY_KEYS.LIST]);
-				router.push(pageConfig.summary(created.id));
+				router.push(pageConfig.summaries.summary(created.id));
 				router.refresh();
 			},
 			onError: (error) => {
@@ -61,7 +61,7 @@ export const useCreateSummaryForm = () => {
 		handlers: {
 			handleSubmit: (state: SummaryCreateFormStateType) =>
 				mutation.mutate(state),
-			handleCancel: () => router.push(pageConfig.summaries),
+			handleCancel: () => router.push(pageConfig.summaries.list),
 		},
 		state: {
 			isLoading: mutation.isLoading,

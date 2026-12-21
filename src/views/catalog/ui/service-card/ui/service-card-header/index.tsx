@@ -29,7 +29,10 @@ export const ServiceCardHeader: FC<ServiceCardHeaderProps> = ({ service }) => {
 					aria-hidden='true'
 				/>
 				<h2 className={css.name}>
-					<Link className={css.nameLink} href={pageConfig.service(service.id)}>
+					<Link
+						className={css.nameLink}
+						href={pageConfig.catalog.service(service.id)}
+					>
 						{service.name}
 					</Link>
 				</h2>

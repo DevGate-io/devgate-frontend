@@ -41,7 +41,7 @@ export const useTeamCard = (team: TeamType, servicesCount: number) => {
 		},
 	});
 
-	const handleEdit = () => router.push(pageConfig.teamEdit(team.id));
+	const handleEdit = () => router.push(pageConfig.teams.teamEdit(team.id));
 
 	const handleOpenDelete = open;
 	const handleCloseDelete = close;

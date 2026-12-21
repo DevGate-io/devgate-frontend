@@ -11,7 +11,7 @@ const NewOrganizationPage = async () => {
 		user = await getCurrentUser();
 	} catch (error) {
 		console.error(error);
-		redirect(pageConfig.auth);
+		redirect(pageConfig.auth.login);
 	}
 
 	if (user.role !== Role.ADMIN) {

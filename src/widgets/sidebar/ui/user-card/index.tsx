@@ -39,7 +39,7 @@ export const UserCard: FC<UserCardProps> = ({ isCollapsed }) => {
 			<Menu.Dropdown>
 				<Menu.Item
 					component={Link}
-					href={pageConfig.profile}
+					href={pageConfig.users.profile}
 					leftSection={<UserCircleIcon size={18} weight='light' aria-hidden />}
 					onClick={handleProfileClick}
 				>

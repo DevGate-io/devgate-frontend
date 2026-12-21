@@ -33,7 +33,7 @@ export const AdminOrganizationView: FC<AdminOrganizationViewProps> = ({
 					actions={
 						<Button
 							component={Link}
-							href={pageConfig.setupOrganization}
+							href={pageConfig.onboarding.organization}
 							radius='md'
 							size='sm'
 						>

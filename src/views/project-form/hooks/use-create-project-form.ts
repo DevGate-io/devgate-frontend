@@ -46,7 +46,7 @@ export const useCreateProjectForm = () => {
 					message: PROJECT_FORM_LABELS.successMessage,
 				});
 				await queryClient.invalidateQueries([PROJECT_QUERY_KEYS.LIST]);
-				router.push(pageConfig.project(created.id));
+				router.push(pageConfig.projects.project(created.id));
 				router.refresh();
 			},
 			onError: (error) => {
@@ -66,7 +66,7 @@ export const useCreateProjectForm = () => {
 		form,
 		handlers: {
 			handleSubmit: (state: ProjectFormStateType) => mutation.mutate(state),
-			handleCancel: () => router.push(pageConfig.projects),
+			handleCancel: () => router.push(pageConfig.projects.list),
 		},
 		state: {
 			isLoading: mutation.isLoading,

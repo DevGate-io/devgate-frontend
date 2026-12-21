@@ -24,7 +24,7 @@ export const TemplatesView: FC<TemplatesViewProps> = ({ templates }) => {
 				title={TEMPLATES_LABELS.title}
 				description={TEMPLATES_LABELS.description}
 				actions={
-					<Button onClick={() => router.push(pageConfig.newTemplate)}>
+					<Button onClick={() => router.push(pageConfig.templates.newTemplate)}>
 						{TEMPLATES_LABELS.createTemplate}
 					</Button>
 				}

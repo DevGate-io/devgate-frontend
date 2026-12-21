@@ -14,7 +14,7 @@ export const SettingsLink: FC = () => {
 		<IconButton
 			ariaLabel={HEADER_LABELS.settings}
 			current={isCurrent}
-			href={pageConfig.settings}
+			href={pageConfig.settings.home}
 		>
 			<GearIcon size={20} weight='light' aria-hidden />
 		</IconButton>

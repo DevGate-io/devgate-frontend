@@ -27,7 +27,7 @@ export const UserRow: FC<UserRowProps> = ({ user, onEdit, onDelete }) => {
 				<span className={css.avatar} aria-hidden='true'>
 					{getNameInitials(user.fullName)}
 				</span>
-				<Link className={css.name} href={pageConfig.user(user.id)}>
+				<Link className={css.name} href={pageConfig.users.user(user.id)}>
 					{user.fullName}
 				</Link>
 			</td>

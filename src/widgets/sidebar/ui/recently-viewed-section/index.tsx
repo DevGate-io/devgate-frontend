@@ -30,7 +30,7 @@ export const RecentlyViewedSection: FC<RecentlyViewedSectionProps> = ({
 					<li key={entry.id}>
 						<Link
 							className={css.item}
-							href={pageConfig.service(entry.id)}
+							href={pageConfig.catalog.service(entry.id)}
 							onClick={handleClick}
 						>
 							<span

@@ -46,7 +46,7 @@ export const useUpdateTemplateForm = (template: TemplateType) => {
 					TEMPLATE_QUERY_KEYS.DETAIL,
 					updated.id,
 				]);
-				router.push(pageConfig.template(updated.id));
+				router.push(pageConfig.templates.template(updated.id));
 				router.refresh();
 			},
 			onError: (error) => {
@@ -66,7 +66,8 @@ export const useUpdateTemplateForm = (template: TemplateType) => {
 		form,
 		handlers: {
 			handleSubmit: (state: TemplateFormStateType) => mutation.mutate(state),
-			handleCancel: () => router.push(pageConfig.template(template.id)),
+			handleCancel: () =>
+				router.push(pageConfig.templates.template(template.id)),
 		},
 		state: {
 			isLoading: mutation.isLoading,

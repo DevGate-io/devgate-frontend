@@ -34,7 +34,7 @@ export const onResponseError = async (error: AxiosError) => {
 			return axios.request(originalRequest);
 		} catch {
 			await clearAuthCookies();
-			window.location.href = pageConfig.auth;
+			window.location.href = pageConfig.auth.login;
 		}
 	}
 

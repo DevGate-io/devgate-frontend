@@ -14,5 +14,5 @@ export const logout = async () => {
 	}
 
 	await clearAuthCookies();
-	redirect(pageConfig.auth);
+	redirect(pageConfig.auth.login);
 };

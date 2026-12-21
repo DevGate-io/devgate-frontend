@@ -22,10 +22,16 @@ export const ServiceUsageItem: FC<ServiceUsageItemProps> = ({
 				{service.initials}
 			</span>
 			<div className={css.text}>
-				<Link className={css.name} href={pageConfig.service(service.id)}>
+				<Link
+					className={css.name}
+					href={pageConfig.catalog.service(service.id)}
+				>
 					{service.name}
 				</Link>
-				<Link className={css.owner} href={pageConfig.team(service.ownerTeamId)}>
+				<Link
+					className={css.owner}
+					href={pageConfig.teams.team(service.ownerTeamId)}
+				>
 					{service.ownerTeamName}
 				</Link>
 			</div>

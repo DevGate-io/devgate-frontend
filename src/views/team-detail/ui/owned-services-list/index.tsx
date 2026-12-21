@@ -33,7 +33,7 @@ export const OwnedServicesList: FC<OwnedServicesListProps> = ({ services }) => {
 							<li key={service.id} className={css.item}>
 								<Link
 									className={css.link}
-									href={pageConfig.service(service.id)}
+									href={pageConfig.catalog.service(service.id)}
 								>
 									<span className={css.name}>{service.name}</span>
 									{service.description && (

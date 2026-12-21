@@ -36,7 +36,7 @@ export const ProjectCard: FC<ProjectCardProps> = ({
 					<h2 className={css.name}>
 						<Link
 							className={css.nameLink}
-							href={pageConfig.project(project.id)}
+							href={pageConfig.projects.project(project.id)}
 						>
 							{project.name}
 						</Link>

@@ -13,16 +13,16 @@ import { isTokenExpired } from '@/shared/lib/is-token-expired';
 
 const protectedPrefixes = [
 	pageConfig.base,
-	pageConfig.catalog,
-	pageConfig.templates,
-	pageConfig.teams,
-	pageConfig.projects,
-	pageConfig.admin,
-	pageConfig.users,
-	pageConfig.profile,
-	pageConfig.settings,
-	pageConfig.summaries,
-	pageConfig.setup,
+	pageConfig.catalog.list,
+	pageConfig.templates.list,
+	pageConfig.teams.list,
+	pageConfig.projects.list,
+	pageConfig.admin.home,
+	pageConfig.users.list,
+	pageConfig.users.profile,
+	pageConfig.settings.home,
+	pageConfig.summaries.list,
+	pageConfig.onboarding.setup,
 ];
 
 // `refreshedTokens` on the response → browser persists them for next requests;
@@ -49,11 +49,12 @@ const isProtected = (path: string) =>
 	);
 
 const isSummariesPath = (path: string) =>
-	path === pageConfig.summaries || path.startsWith(`${pageConfig.summaries}/`);
+	path === pageConfig.summaries.list ||
+	path.startsWith(`${pageConfig.summaries.list}/`);
 
 export const proxy = async (request: NextRequest) => {
 	const path = request.nextUrl.pathname;
-	const isAuthPath = path === pageConfig.auth;
+	const isAuthPath = path === pageConfig.auth.login;
 
 	let accessToken = request.cookies.get(ACCESS_TOKEN_KEY)?.value;
 	const refreshToken = request.cookies.get(REFRESH_TOKEN_KEY)?.value;
@@ -100,7 +101,7 @@ export const proxy = async (request: NextRequest) => {
 
 	if (isProtected(path) && !isAuthorized) {
 		return withAuthCookies(
-			NextResponse.redirect(new URL(pageConfig.auth, request.nextUrl)),
+			NextResponse.redirect(new URL(pageConfig.auth.login, request.nextUrl)),
 			refreshedTokens,
 			isAuthorized,
 		);

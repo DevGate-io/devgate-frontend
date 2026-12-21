@@ -25,7 +25,7 @@ export const useProjectHeaderSection = (project: ProjectType) => {
 				message: PROJECT_DETAIL_LABELS.deleteSuccessMessage,
 			});
 			await queryClient.invalidateQueries([PROJECT_QUERY_KEYS.LIST]);
-			router.push(pageConfig.projects);
+			router.push(pageConfig.projects.list);
 			router.refresh();
 		},
 		onError: (error) => {
@@ -42,7 +42,8 @@ export const useProjectHeaderSection = (project: ProjectType) => {
 
 	return {
 		handlers: {
-			handleEdit: () => router.push(pageConfig.projectEdit(project.id)),
+			handleEdit: () =>
+				router.push(pageConfig.projects.projectEdit(project.id)),
 			handleOpenDelete: openDelete,
 			handleCloseDelete: closeDelete,
 			handleConfirmDelete: () => {

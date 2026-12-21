@@ -20,7 +20,7 @@ export const useDeleteService = (serviceId: string) => {
 				message: DELETE_SERVICE_LABELS.successMessage,
 			});
 			await queryClient.invalidateQueries([SERVICE_QUERY_KEYS.LIST]);
-			router.push(pageConfig.catalog);
+			router.push(pageConfig.catalog.list);
 			router.refresh();
 		},
 		onError: (error) => {

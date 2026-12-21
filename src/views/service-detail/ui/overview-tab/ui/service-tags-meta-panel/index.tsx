@@ -42,7 +42,9 @@ export const ServiceTagsMetaPanel: FC<ServiceTagsMetaPanelProps> = ({
 					<dt className={css.metaLabel}>{SERVICE_DETAIL_LABELS.owner}</dt>
 					<dd className={css.metaValue}>
 						{ownerTeam ? (
-							<Link href={pageConfig.team(ownerTeam.id)}>{ownerTeam.name}</Link>
+							<Link href={pageConfig.teams.team(ownerTeam.id)}>
+								{ownerTeam.name}
+							</Link>
 						) : (
 							service.ownerTeamId
 						)}
@@ -52,7 +54,9 @@ export const ServiceTagsMetaPanel: FC<ServiceTagsMetaPanelProps> = ({
 					<dt className={css.metaLabel}>{SERVICE_DETAIL_LABELS.project}</dt>
 					<dd className={css.metaValue}>
 						{project ? (
-							<Link href={pageConfig.project(project.id)}>{project.name}</Link>
+							<Link href={pageConfig.projects.project(project.id)}>
+								{project.name}
+							</Link>
 						) : (
 							service.projectId
 						)}

@@ -12,7 +12,7 @@ const ProfilePage = async () => {
 		user = await getCurrentUser();
 	} catch (error) {
 		console.error(error);
-		redirect(pageConfig.auth);
+		redirect(pageConfig.auth.login);
 	}
 
 	const { teams, events } = await loadUserProfileData(user.id);

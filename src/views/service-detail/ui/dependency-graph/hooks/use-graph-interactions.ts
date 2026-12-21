@@ -48,7 +48,7 @@ export const useGraphInteractions = ({
 
 	const handleNodeClick = (rawNode: object) => {
 		const node = rawNode as GraphNodeRuntimeType;
-		router.push(pageConfig.service(node.id));
+		router.push(pageConfig.catalog.service(node.id));
 	};
 
 	const handleNodeHover = (rawNode: object | null) => {

@@ -42,7 +42,7 @@ export const ProjectPipelines: FC<ProjectPipelinesProps> = ({ services }) => {
 				actions={
 					<Button
 						component={Link}
-						href={pageConfig.catalog}
+						href={pageConfig.catalog.list}
 						color='lavender'
 						size='sm'
 					>

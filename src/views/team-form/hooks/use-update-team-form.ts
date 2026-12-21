@@ -43,7 +43,7 @@ export const useUpdateTeamForm = (team: TeamType) => {
 					TEAM_QUERY_KEYS.DETAIL,
 					updated.id,
 				]);
-				router.push(pageConfig.team(updated.id));
+				router.push(pageConfig.teams.team(updated.id));
 				router.refresh();
 			},
 			onError: (error) => {
@@ -63,7 +63,7 @@ export const useUpdateTeamForm = (team: TeamType) => {
 		form,
 		handlers: {
 			handleSubmit: (state: TeamFormStateType) => mutation.mutate(state),
-			handleCancel: () => router.push(pageConfig.team(team.id)),
+			handleCancel: () => router.push(pageConfig.teams.team(team.id)),
 		},
 		state: {
 			isLoading: mutation.isLoading,

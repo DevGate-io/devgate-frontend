@@ -19,7 +19,9 @@ export const useFirstUserRedirect = () => {
 				return;
 			}
 
-			const target = needRegister ? pageConfig.register : pageConfig.auth;
+			const target = needRegister
+				? pageConfig.auth.register
+				: pageConfig.auth.login;
 
 			if (pathname !== target) {
 				router.replace(target);

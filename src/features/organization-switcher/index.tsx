@@ -52,10 +52,10 @@ export const OrganizationSwitcher = () => {
 				{state.isAdmin && (
 					<>
 						<Menu.Divider />
-						<Menu.Item component={Link} href={pageConfig.adminOrganization}>
+						<Menu.Item component={Link} href={pageConfig.admin.organization}>
 							{ORGANIZATION_SWITCHER_LABELS.manage}
 						</Menu.Item>
-						<Menu.Item component={Link} href={pageConfig.adminOrganizationNew}>
+						<Menu.Item component={Link} href={pageConfig.admin.organizationNew}>
 							{ORGANIZATION_SWITCHER_LABELS.create}
 						</Menu.Item>
 					</>

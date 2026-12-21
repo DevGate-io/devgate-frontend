@@ -43,7 +43,7 @@ export const useCreateTeamForm = () => {
 					message: TEAM_FORM_LABELS.successMessage,
 				});
 				await queryClient.invalidateQueries([TEAM_QUERY_KEYS.LIST]);
-				router.push(pageConfig.team(created.id));
+				router.push(pageConfig.teams.team(created.id));
 				router.refresh();
 			},
 			onError: (error) => {
@@ -63,7 +63,7 @@ export const useCreateTeamForm = () => {
 		form,
 		handlers: {
 			handleSubmit: (state: TeamFormStateType) => mutation.mutate(state),
-			handleCancel: () => router.push(pageConfig.teams),
+			handleCancel: () => router.push(pageConfig.teams.list),
 		},
 		state: {
 			isLoading: mutation.isLoading,

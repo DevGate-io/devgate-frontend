@@ -20,7 +20,7 @@ const UserPage = async ({ params }: UserPageProps) => {
 		[user, viewer] = await Promise.all([getUserById(id), getCurrentUser()]);
 	} catch (error) {
 		console.error(error);
-		redirect(pageConfig.auth);
+		redirect(pageConfig.auth.login);
 	}
 
 	if (!user) {
