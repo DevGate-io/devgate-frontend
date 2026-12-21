@@ -1,7 +1,7 @@
 'use client';
 
 import { isEmail, useForm } from '@mantine/form';
-import { useEffect } from 'react';
+import { useEffect, useEffectEvent } from 'react';
 import type { Role } from '@/entities/user';
 import { ADMIN_USERS_MODAL_LABELS } from '@/views/admin-users/constants';
 
@@ -57,11 +57,15 @@ export const useUserFormModal = ({
 		},
 	});
 
+	const resetForm = useEffectEvent(() => {
+		form.reset();
+	});
+
 	useEffect(() => {
 		if (!opened) {
-			form.reset();
+			resetForm();
 		}
-	}, [opened, form]);
+	}, [opened]);
 
 	const handleSubmit = form.onSubmit((values) => {
 		onSubmit(values);
