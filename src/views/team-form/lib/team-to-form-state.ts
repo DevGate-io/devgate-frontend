@@ -6,5 +6,6 @@ export const teamToFormState = (team: TeamType): TeamFormStateType => {
 		name: team.name,
 		slug: team.slug,
 		description: team.description ?? '',
+		departmentId: team.departmentId ?? '',
 	};
 };

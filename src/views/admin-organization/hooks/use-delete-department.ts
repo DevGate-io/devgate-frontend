@@ -1,6 +1,7 @@
 'use client';
 
 import { notifications } from '@mantine/notifications';
+import { isAxiosError } from 'axios';
 import { useRouter } from 'next/navigation';
 import { useMutation, useQueryClient } from 'react-query';
 import { ORGANIZATION_QUERY_KEYS } from '@/shared/api/organizations/query-keys';
@@ -32,8 +33,8 @@ export const useDeleteDepartment = (organizationId: string) => {
 					color: 'danger',
 					title: ADMIN_ORGANIZATION_LABELS.errorTitle,
 					message:
-						error instanceof Error
-							? error.message
+						isAxiosError(error) && error.response?.status === 409
+							? DELETE_DEPARTMENT_LABELS.hasTeams
 							: ADMIN_ORGANIZATION_LABELS.errorMessage,
 				});
 			},

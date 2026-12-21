@@ -17,9 +17,14 @@ import css from './index.module.css';
 type TeamsViewProps = {
 	teams: TeamType[];
 	services: ServiceType[];
+	departmentNames: Record<string, string>;
 };
 
-export const TeamsView: FC<TeamsViewProps> = ({ teams, services }) => {
+export const TeamsView: FC<TeamsViewProps> = ({
+	teams,
+	services,
+	departmentNames,
+}) => {
 	const router = useRouter();
 	const servicesPerTeam = countServicesPerTeam(services);
 
@@ -51,6 +56,7 @@ export const TeamsView: FC<TeamsViewProps> = ({ teams, services }) => {
 								<TeamCard
 									team={team}
 									servicesCount={servicesPerTeam[team.id] ?? 0}
+									departmentName={departmentNames[team.departmentId ?? '']}
 								/>
 							</li>
 						))}

@@ -44,4 +44,5 @@ export const DELETE_DEPARTMENT_LABELS = {
 	confirm: 'Удалить',
 	successTitle: 'Отдел удалён',
 	successMessage: 'Структура организации обновлена.',
+	hasTeams: 'Сначала перенесите команды этого отдела и его подотделов.',
 } as const;

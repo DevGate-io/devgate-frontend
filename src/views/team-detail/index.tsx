@@ -12,17 +12,19 @@ import css from './index.module.css';
 type TeamDetailViewProps = {
 	team: TeamType;
 	ownedServices: ServiceType[];
+	departmentName?: string;
 };
 
 export const TeamDetailView: FC<TeamDetailViewProps> = ({
 	team,
 	ownedServices,
+	departmentName,
 }) => {
 	const summary = computeHealthSummary(ownedServices);
 
 	return (
 		<div className={css.root}>
-			<TeamHeaderSection team={team} />
+			<TeamHeaderSection team={team} departmentName={departmentName} />
 			<HealthSummaryPanel
 				summary={summary}
 				emptyLabel={TEAM_DETAIL_LABELS.healthEmpty}

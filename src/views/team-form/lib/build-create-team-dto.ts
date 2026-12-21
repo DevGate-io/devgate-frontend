@@ -9,5 +9,6 @@ export const buildCreateTeamDto = (
 		name: state.name.trim(),
 		slug: state.slug.trim(),
 		description: trimOrUndefined(state.description),
+		departmentId: state.departmentId,
 	};
 };

@@ -26,6 +26,7 @@ export const useCreateTeamForm = () => {
 		validate: {
 			name: TEAM_FORM_VALIDATORS.name.check,
 			slug: TEAM_FORM_VALIDATORS.slug.check,
+			departmentId: TEAM_FORM_VALIDATORS.departmentId,
 		},
 		initialValues: TEAM_FORM_DEFAULT_STATE,
 	});

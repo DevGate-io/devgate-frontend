@@ -3,7 +3,11 @@
 import { Button, Modal } from '@mantine/core';
 import { IconPencil, IconTrash } from '@tabler/icons-react';
 import type { FC } from 'react';
-import type { TeamType } from '@/entities/team';
+import {
+	getTeamDepartmentLabel,
+	TEAM_DEPARTMENT_LABELS,
+	type TeamType,
+} from '@/entities/team';
 import { formatDate } from '@/shared/lib/format-date';
 import { TEAM_DETAIL_LABELS } from '@/views/team-detail/constants';
 import { useTeamHeaderSection } from '@/views/team-detail/ui/team-header-section/hooks/use-team-header-section';
@@ -11,9 +15,13 @@ import css from './index.module.css';
 
 type TeamHeaderSectionProps = {
 	team: TeamType;
+	departmentName?: string;
 };
 
-export const TeamHeaderSection: FC<TeamHeaderSectionProps> = ({ team }) => {
+export const TeamHeaderSection: FC<TeamHeaderSectionProps> = ({
+	team,
+	departmentName,
+}) => {
 	const { handlers, state } = useTeamHeaderSection(team);
 
 	return (
@@ -30,8 +38,10 @@ export const TeamHeaderSection: FC<TeamHeaderSectionProps> = ({ team }) => {
 							<dd className={css.metaValue}>{team.slug}</dd>
 						</div>
 						<div className={css.metaItem}>
-							<dt className={css.metaLabel}>организация</dt>
-							<dd className={css.metaValue}>{team.organizationId}</dd>
+							<dt className={css.metaLabel}>{TEAM_DEPARTMENT_LABELS.label}</dt>
+							<dd className={css.metaValue}>
+								{getTeamDepartmentLabel(team.departmentId, departmentName)}
+							</dd>
 						</div>
 						<div className={css.metaItem}>
 							<dt className={css.metaLabel}>создана</dt>

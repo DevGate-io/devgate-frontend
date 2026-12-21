@@ -1,4 +1,6 @@
 import { notFound } from 'next/navigation';
+import { getDepartmentOptions } from '@/entities/organization/lib/get-department-options';
+import { organizationsServerRepository } from '@/shared/api/organizations/repository.server';
 import { servicesServerRepository } from '@/shared/api/services/repository.server';
 import { teamsServerRepository } from '@/shared/api/teams/repository.server';
 import { TeamDetailView } from '@/views/team-detail';
@@ -15,11 +17,21 @@ const TeamDetailPage = async ({ params }: TeamDetailPageProps) => {
 		notFound();
 	}
 
-	const ownedServices = await servicesServerRepository.list({
-		ownerTeamId: team.id,
-	});
+	const [ownedServices, organizations] = await Promise.all([
+		servicesServerRepository.list({ ownerTeamId: team.id }),
+		team.departmentId ? organizationsServerRepository.list() : [],
+	]);
+	const departmentName = getDepartmentOptions(organizations).find(
+		({ value }) => value === team.departmentId,
+	)?.label;
 
-	return <TeamDetailView team={team} ownedServices={ownedServices} />;
+	return (
+		<TeamDetailView
+			team={team}
+			ownedServices={ownedServices}
+			departmentName={departmentName}
+		/>
+	);
 };
 
 export default TeamDetailPage;

@@ -15,10 +15,24 @@ export type TeamMemberType = {
 
 export type TeamType = {
 	id: string;
-	organizationId: string;
+	departmentId: string | null;
 	name: string;
 	slug: string;
 	description?: string;
 	members: TeamMemberType[];
 	createdAt: string;
 };
+
+export const TEAM_DEPARTMENT_LABELS = {
+	label: 'Отдел',
+	unassigned: 'Не назначен',
+	unavailable: 'Отдел недоступен',
+} as const;
+
+export const getTeamDepartmentLabel = (
+	departmentId: TeamType['departmentId'],
+	departmentName?: string,
+) =>
+	departmentId
+		? (departmentName ?? TEAM_DEPARTMENT_LABELS.unavailable)
+		: TEAM_DEPARTMENT_LABELS.unassigned;

@@ -9,13 +9,14 @@ export type CreateTeamDtoType = {
 	name: string;
 	slug: string;
 	description?: string;
+	departmentId: string;
 };
 
 export type TeamsFiltersType = {
 	search?: string;
 };
 
-export type UpdateTeamDtoType = CreateTeamDtoType;
+export type UpdateTeamDtoType = Partial<CreateTeamDtoType>;
 
 export type UpdateTeamMemberRoleDtoType = {
 	role: TeamRole;

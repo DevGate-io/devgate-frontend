@@ -4,7 +4,7 @@ import { ActionIcon, Button, Modal } from '@mantine/core';
 import { IconPencil, IconTrash } from '@tabler/icons-react';
 import Link from 'next/link';
 import type { FC } from 'react';
-import type { TeamType } from '@/entities/team';
+import { getTeamDepartmentLabel, type TeamType } from '@/entities/team';
 import { pageConfig } from '@/shared/config/page.config';
 import { TEAMS_LABELS } from '@/views/teams/constants';
 import { useTeamCard } from '@/views/teams/hooks/use-team-card';
@@ -14,9 +14,14 @@ import css from './index.module.css';
 type TeamCardProps = {
 	team: TeamType;
 	servicesCount: number;
+	departmentName?: string;
 };
 
-export const TeamCard: FC<TeamCardProps> = ({ team, servicesCount }) => {
+export const TeamCard: FC<TeamCardProps> = ({
+	team,
+	servicesCount,
+	departmentName,
+}) => {
 	const { state, handlers } = useTeamCard(team, servicesCount);
 
 	return (
@@ -38,6 +43,10 @@ export const TeamCard: FC<TeamCardProps> = ({ team, servicesCount }) => {
 				)}
 
 				<TeamCardMeta
+					departmentName={getTeamDepartmentLabel(
+						team.departmentId,
+						departmentName,
+					)}
 					membersLabel={state.membersLabel}
 					ownersCount={state.ownersCount}
 					servicesLabel={state.servicesLabel}
