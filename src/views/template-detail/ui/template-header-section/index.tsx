@@ -1,6 +1,6 @@
 'use client';
 
-import { Badge, Button, Modal } from '@mantine/core';
+import { Badge, Button, Checkbox, Modal, Text } from '@mantine/core';
 import { IconPencil, IconTrash } from '@tabler/icons-react';
 import type { FC } from 'react';
 import type { TemplateType } from '@/entities/template';
@@ -72,13 +72,27 @@ export const TemplateHeaderSection: FC<TemplateHeaderSectionProps> = ({
 				opened={state.deleteOpened}
 				onClose={handlers.handleCloseDelete}
 				title={TEMPLATE_DETAIL_LABELS.deleteConfirmTitle}
-				size='sm'
+				size='md'
+				closeOnEscape={!state.isLoading}
+				closeOnClickOutside={!state.isLoading}
+				withCloseButton={!state.isLoading}
 			>
-				<p>{state.deleteConfirmMessage}</p>
+				<Text mb='md'>{state.deleteConfirmMessage}</Text>
+				<Checkbox
+					classNames={{ label: css.repositoryLabel }}
+					checked={state.deleteRepository}
+					onChange={(event) =>
+						handlers.handleDeleteRepositoryChange(event.currentTarget.checked)
+					}
+					label={state.deleteRepositoryLabel}
+					description={TEMPLATE_DETAIL_LABELS.deleteRepositoryDescription}
+					disabled={state.isLoading}
+				/>
 				<div className={css.modalActions}>
 					<Button
 						variant='subtle'
 						onClick={handlers.handleCloseDelete}
+						disabled={state.isLoading}
 						type='button'
 					>
 						{TEMPLATE_DETAIL_LABELS.cancel}
@@ -88,7 +102,9 @@ export const TemplateHeaderSection: FC<TemplateHeaderSectionProps> = ({
 						onClick={handlers.handleConfirmDelete}
 						loading={state.isLoading}
 					>
-						{TEMPLATE_DETAIL_LABELS.confirmDelete}
+						{state.deleteRepository
+							? TEMPLATE_DETAIL_LABELS.confirmDeleteWithRepository
+							: TEMPLATE_DETAIL_LABELS.confirmDelete}
 					</Button>
 				</div>
 			</Modal>

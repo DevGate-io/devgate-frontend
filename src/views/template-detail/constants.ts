@@ -17,14 +17,19 @@ export const TEMPLATE_DETAIL_LABELS = {
 	editTemplate: 'Редактировать',
 	deleteTemplate: 'Удалить шаблон',
 	deleteConfirmTitle: 'Удаление шаблона',
-	deleteConfirmMessage:
-		'Вы уверены, что хотите удалить шаблон «{name}»? Это действие нельзя отменить.',
+	deleteConfirmMessage: 'Удалить шаблон «{name}» из DevGate?',
+	deleteRepositoryLabel: 'Также удалить репозиторий «{repository}» из GitHub',
+	deleteRepositoryDescription:
+		'GitHub удалит репозиторий вместе с его содержимым.',
 	deleteSuccessTitle: 'Шаблон удалён',
 	deleteSuccessMessage: 'Шаблон удалён из каталога.',
+	deleteRepositorySuccessMessage:
+		'Шаблон удалён из DevGate, репозиторий удалён из GitHub.',
 	deleteErrorTitle: 'Не удалось удалить шаблон',
 	deleteError: 'Попробуйте ещё раз.',
 	cancel: 'Отмена',
-	confirmDelete: 'Удалить',
+	confirmDelete: 'Удалить из DevGate',
+	confirmDeleteWithRepository: 'Удалить из DevGate и GitHub',
 } as const;
 
 export const PARAMETER_KIND_LABEL: Record<string, string> = {

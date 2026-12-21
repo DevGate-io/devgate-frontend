@@ -51,8 +51,17 @@ export const templatesRepository = {
 		return response.data;
 	},
 
-	async delete(id: string): Promise<void> {
-		await apiClient.delete(`${API_URLS.templates}/${id}`);
+	async delete(id: string, repositoryToDelete?: string): Promise<void> {
+		const templatePath = `${API_URLS.templates}/${id}`;
+
+		if (repositoryToDelete === undefined) {
+			await apiClient.delete(templatePath);
+			return;
+		}
+
+		await apiClient.delete(`${templatePath}/repository`, {
+			params: { project: repositoryToDelete },
+		});
 	},
 
 	async run(id: string, dto: RunTemplateDtoType): Promise<ServiceType> {

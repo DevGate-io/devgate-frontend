@@ -3,12 +3,15 @@
 import { useDisclosure } from '@mantine/hooks';
 import { notifications } from '@mantine/notifications';
 import { useRouter } from 'next/navigation';
+import { useState } from 'react';
 import { useMutation, useQueryClient } from 'react-query';
 import type { TemplateType } from '@/entities/template';
+import { INTEGRATION_QUERY_KEYS } from '@/shared/api/integrations/query-keys';
 import { TEMPLATE_QUERY_KEYS } from '@/shared/api/templates/query-keys';
 import { templatesRepository } from '@/shared/api/templates/repository';
 import { pageConfig } from '@/shared/config/page.config';
 import { formatLabel } from '@/shared/lib/format-label';
+import { getApiErrorMessage } from '@/shared/lib/get-api-error-message';
 import { TEMPLATE_DETAIL_LABELS } from '@/views/template-detail/constants';
 
 export const useTemplateHeaderSection = (template: TemplateType) => {
@@ -16,16 +19,28 @@ export const useTemplateHeaderSection = (template: TemplateType) => {
 	const queryClient = useQueryClient();
 	const [deleteOpened, { open: openDelete, close: closeDelete }] =
 		useDisclosure(false);
+	const [deleteRepository, setDeleteRepository] = useState(false);
+	const repository = `${template.templateOwner}/${template.templateRepo}`;
 
 	const deleteMutation = useMutation(
-		() => templatesRepository.delete(template.id),
+		(includeRepository: boolean) =>
+			templatesRepository.delete(
+				template.id,
+				includeRepository ? repository : undefined,
+			),
 		{
-			onSuccess: async () => {
+			onSuccess: async (_, includeRepository) => {
+				closeDelete();
 				notifications.show({
 					color: 'green',
 					title: TEMPLATE_DETAIL_LABELS.deleteSuccessTitle,
-					message: TEMPLATE_DETAIL_LABELS.deleteSuccessMessage,
+					message: includeRepository
+						? TEMPLATE_DETAIL_LABELS.deleteRepositorySuccessMessage
+						: TEMPLATE_DETAIL_LABELS.deleteSuccessMessage,
 				});
+				if (includeRepository) {
+					await queryClient.invalidateQueries([INTEGRATION_QUERY_KEYS.REPOS]);
+				}
 				await queryClient.invalidateQueries([TEMPLATE_QUERY_KEYS.LIST]);
 				router.push(pageConfig.templates.list);
 				router.refresh();
@@ -34,10 +49,10 @@ export const useTemplateHeaderSection = (template: TemplateType) => {
 				notifications.show({
 					color: 'danger',
 					title: TEMPLATE_DETAIL_LABELS.deleteErrorTitle,
-					message:
-						error instanceof Error
-							? error.message
-							: TEMPLATE_DETAIL_LABELS.deleteError,
+					message: getApiErrorMessage(
+						error,
+						TEMPLATE_DETAIL_LABELS.deleteError,
+					),
 				});
 			},
 		},
@@ -47,16 +62,22 @@ export const useTemplateHeaderSection = (template: TemplateType) => {
 		handlers: {
 			handleEdit: () =>
 				router.push(pageConfig.templates.templateEdit(template.id)),
-			handleOpenDelete: openDelete,
-			handleCloseDelete: closeDelete,
-			handleConfirmDelete: () => {
-				closeDelete();
-				deleteMutation.mutate();
+			handleOpenDelete: () => {
+				setDeleteRepository(false);
+				openDelete();
 			},
+			handleCloseDelete: closeDelete,
+			handleConfirmDelete: () => deleteMutation.mutate(deleteRepository),
+			handleDeleteRepositoryChange: setDeleteRepository,
 		},
 		state: {
 			isLoading: deleteMutation.isLoading,
 			deleteOpened,
+			deleteRepository,
+			deleteRepositoryLabel: formatLabel(
+				TEMPLATE_DETAIL_LABELS.deleteRepositoryLabel,
+				{ repository },
+			),
 			deleteConfirmMessage: formatLabel(
 				TEMPLATE_DETAIL_LABELS.deleteConfirmMessage,
 				{ name: template.name },

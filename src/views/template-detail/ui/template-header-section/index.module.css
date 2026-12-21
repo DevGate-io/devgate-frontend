@@ -44,8 +44,13 @@
 	align-items: center;
 }
 
+.repositoryLabel {
+	overflow-wrap: anywhere;
+}
+
 .modalActions {
 	display: flex;
+	flex-wrap: wrap;
 	gap: 12px;
 	justify-content: flex-end;
 	margin-block-start: 16px;
